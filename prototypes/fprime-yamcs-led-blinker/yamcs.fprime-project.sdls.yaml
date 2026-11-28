@@ -1,3 +1,7 @@
+# This .yaml file configures the YAMCS server and mission control
+# This is also where commands are built into framesand encrypted before leaving ground
+
+
 services:
   - class: org.yamcs.archive.XtceTmRecorder
   - class: org.yamcs.archive.ParameterRecorder
