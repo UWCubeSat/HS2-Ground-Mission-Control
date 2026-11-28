@@ -106,7 +106,7 @@ dataLinks:
     class: org.yamcs.tctm.ccsds.UdpTcFrameLink
     host: localhost
     port: 50001 # to see the packets encrypted result in real time, use `sudo tcpdump -i lo -X port 50001` in a separate terminal
-    # or to write to a file: sudo tcpdump -i lo -nn -w gnd3_sdls_capture.pcap 'udp port 50001' and view with: ls -l gnd3_sdls_capture.pcap
+    # or to write to a file: sudo tcpdump -i lo -nn -w gnd3_sdls_capture.pcap 'udp port 50001' and view with: tcpdump -nn -X -r gnd3_sdls_capture.pcap
     spacecraftId: 68
     maxFrameLength: 1024
     errorDetection: CRC16
