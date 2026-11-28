@@ -39,14 +39,42 @@ dataLinks:
   #   port: 10025
   #   commandPostprocessorClassName: com.example.myproject.MyCommandPostprocessor
 
-  - name: tmtc
-    class: org.yamcs.mqtt.MqttPacketLink
-    brokers:
-      - tcp://127.0.0.1:1883
-    tmTopic: yamcs-tm
-    tcTopic: yamcs-tc
-    tmStream: tm_realtime
-    tcStream: tc_realtime
+  ############################### added for aes 256 gcm encryption 11/28
+  - name: tc_frames
+    class: org.yamcs.tctm.ccsds.UdpTcFrameLink
+    host: 127.0.0.1              # placeholder: where the encrypted frames get sent
+    port: 50001                  # placeholder
+    spacecraftId: 68
+    maxFrameLength: 1024
+    priorityScheme: FIFO
+    errorDetection: CRC16
+    encryption:
+      - spi: 1
+        class: org.yamcs.security.sdls.SecurityAssociationAes256Gcm128Factory
+        args:
+          keyFile: etc/sdls-presharedkey-256bit
+          seqNumWindow: 1
+    virtualChannels:
+      - vcId: 0
+        encryptionSpi: 1
+        service: "PACKET"
+        commandPostprocessorClassName: org.yamcs.tctm.GenericCommandPostprocessor
+        stream: "tc_realtime"
+
+        ####################################
+
+# commented out to not use mqtt for now whil testing aes 256 encryption
+  # - name: tmtc
+  #   class: org.yamcs.mqtt.MqttPacketLink
+  #   brokers:
+  #     - tcp://127.0.0.1:1883
+  #   tmTopic: yamcs-tm
+  #   tcTopic: yamcs-tc
+
+    # commented out 
+    #tmStream: tm_realtime
+    #tcStream: tc_realtime
+
     packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
     packetPreprocessorArgs:
       timestampOffset: -1
