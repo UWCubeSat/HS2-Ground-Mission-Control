@@ -1,2 +1,6 @@
+[pytest]
+pythonpath = src
+testpaths = src/test/python
+
 [tool.ruff]
 target-version = "py311"
