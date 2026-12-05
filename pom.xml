@@ -17,7 +17,6 @@
     Check https://mvnrepository.com/artifact/org.yamcs/yamcs-core
     -->
     <yamcsVersion>5.12.0</yamcsVersion>
-    <yamcsMqttVersion>0.2.2</yamcsMqttVersion>
   </properties>
 
   <dependencies>
@@ -32,11 +31,6 @@
       <groupId>org.yamcs</groupId>
       <artifactId>yamcs-web</artifactId>
       <version>${yamcsVersion}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.yamcs</groupId>
-      <artifactId>yamcs-mqtt</artifactId>
-      <version>${yamcsMqttVersion}</version>
     </dependency>
   </dependencies>
 
