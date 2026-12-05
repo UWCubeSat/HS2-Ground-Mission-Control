@@ -1,0 +1,26 @@
+# Grafana for Yamcs (fprime-yamcs). Start with:  docker compose up -d
+# Grafana UI: http://localhost:3000   (first login admin / admin, you will be asked to change it)
+#
+# network_mode: host lets Grafana reach Yamcs at http://localhost:8090 on Linux/WSL.
+# Docker Desktop (Windows/macOS): delete the network_mode line, uncomment "ports",
+# and use http://host.docker.internal:8090 as the Yamcs address instead.
+services:
+  grafana:
+    image: grafana/grafana:latest        # the Yamcs plugin needs Grafana 12.1.1 or later
+    container_name: grafana-yamcs
+    network_mode: host
+    # ports:
+    #   - "3000:3000"
+    environment:
+      # Yamcs app plugin (telemetry, commanding, command history, alarms) + generic REST datasource (events)
+      GF_INSTALL_PLUGINS: "jaops-yamcs-app,yesoreyeram-infinity-datasource"
+      # Uncomment ONLY if Grafana refuses to load the Yamcs plugin as unsigned:
+      # GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: "jaops-yamcs-app"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+    restart: unless-stopped
+
+volumes:
+  grafana-data:
