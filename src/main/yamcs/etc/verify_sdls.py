@@ -1,9 +1,17 @@
-import sys, struct, itertools
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+#run using: python3 verify_sdls.py gnd3_sdls_capture.pcap /path/tp/your/32bytekeyfile
+# after your pcap file has been captured use this to view it: tcpdump -nn -X -r gnd3_sdls_capture.pcap
+
+import contextlib
+import itertools
+import struct
+import sys
+
 from cryptography.exceptions import InvalidTag
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 pcap, keyfile = sys.argv[1], sys.argv[2]
-d = open(pcap, 'rb').read()
+with open(pcap, 'rb') as fh:
+    d = fh.read()
 e = '<' if d[:4] in (b'\xd4\xc3\xb2\xa1', b'\x4d\x3c\xb2\xa1') else '>'
 off, frames = 24, []
 while off + 16 <= len(d):
@@ -15,12 +23,12 @@ while off + 16 <= len(d):
         if len(f) >= 40: frames.append(f)
 print(len(frames), "frames found")
 
-raw = open(keyfile, 'rb').read()
+with open(keyfile, 'rb') as fh:
+    raw = fh.read()
 keys = []
 if len(raw) == 32: keys.append(("raw 32 bytes", raw))
-try:
+with contextlib.suppress(ValueError):
     if len(raw.strip()) == 64: keys.append(("hex text", bytes.fromhex(raw.strip().decode())))
-except Exception: pass
 if not keys: sys.exit("key file is not 32 raw bytes or 64 hex characters")
 
 def aads(mh, spi, iv):
