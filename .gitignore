@@ -19,4 +19,10 @@ docker/all.log
 
 **/.ruff_cache
 # Python virtual environments
-venv/
+#venv/
+
+# Generated / runtime files
+*venv/
+*yamcs-data/
+*coverage/
+*logs/
