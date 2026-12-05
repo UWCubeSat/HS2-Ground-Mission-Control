@@ -21,6 +21,8 @@ docker/all.log
 # Python virtual environments
 #venv/
 
+src/main/yamcs/etc/sdls-presharedkey-256bit
+
 # Generated / runtime files
 *venv/
 *yamcs-data/
