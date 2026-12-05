@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
 """
-This is the old DEPRECATED simulator.py file. 
-It has been replaced by the new simulator_mqtt.py file, which uses MQTT for telemetry and telecommand simulation.
+UDP simulator: replays testdata.ccsds to the TM port (default 10015) and
+counts commands received on the TC port (default 10025).
 """
 
 import argparse
