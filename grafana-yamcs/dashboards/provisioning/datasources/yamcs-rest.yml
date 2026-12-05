@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  # Generic REST/JSON datasource used to read Yamcs events over its HTTP API.
+  - name: Yamcs REST
+    uid: yamcs-rest
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: false
+    jsonData:
+      allowedHosts:
+        - http://localhost:8090
+        # - http://host.docker.internal:8090   # Docker Desktop
