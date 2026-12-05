@@ -63,28 +63,6 @@ dataLinks:
 
         ####################################
 
-# commented out to not use mqtt for now whil testing aes 256 encryption
-  # - name: tmtc
-  #   class: org.yamcs.mqtt.MqttPacketLink
-  #   brokers:
-  #     - tcp://127.0.0.1:1883
-  #   tmTopic: yamcs-tm
-  #   tcTopic: yamcs-tc
-
-    # commented out 
-    #tmStream: tm_realtime
-    #tcStream: tc_realtime
-
-    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
-    packetPreprocessorArgs:
-      timestampOffset: -1
-      seqCountOffset: 2
-    # other MQTT options
-    # other link options
-
-    # relevant info for connecting to leafspace:
-    # https://docs.yamcs.org/yamcs-mqtt/links/packet/
-
 mdb:
   # Configuration of the active loaders
   # Valid loaders are: sheet, xtce or fully qualified name of the class
@@ -100,7 +78,7 @@ streamConfig:
   tm:
     - name: "tm_realtime"
       processor: "realtime"
-      # The MQTT simulator emits the 22-byte HS2 housekeeping layout (APID 1),
+      # The telemetry simulator emits the 22-byte HS2 housekeeping layout (APID 1),
       # so decode with the HS2 container. /myproject/CCSDSPacket only yields the
       # /myproject/Spacecraft params for APID 100 packets from the Yamcs example sim.
       rootContainer: "/HS2/HS2HousekeepingPacket"
