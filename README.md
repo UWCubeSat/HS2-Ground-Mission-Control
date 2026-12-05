@@ -33,24 +33,13 @@ Delete all generated outputs and start over:
 This will also delete Yamcs data. Change the `dataDir` property in `yamcs.yaml` to another location on your file system if you don't want that.
 
 
-## Running Mosquitto (MQTT broker)
-
-Yamcs receives telemetry over MQTT (`tmtc` link in `yamcs.myproject.yaml`), so start the local broker on port 1883 before running Yamcs or `tools/pipeline_testing/MQTT_simulator.py`: `cd mosquitto && docker compose up -d` (stop it with `docker compose down`, view logs with `docker compose logs -f`).
-
-
 ## Telemetry
 
-To push CCSDS packets into YAMCS over MQTT, first install the paho.mqtt library:
+To push simulated HS2 housekeeping packets into Yamcs over UDP, run the telemetry simulator:
 ```
-python3 -m venv venv
-source venv/bin/activate
-pip3 install paho.mqtt
+python3 src/test/python/pipeline_testing/test_simulator.py --host 127.0.0.1 --port 10015
 ```
-And run the new MQTT script:
-```
-python3 src/main/simulator/mqtt_simulator.py
-```
-Make sure Mosquitto (MQTT Broker) is running.
+This needs a UDP telemetry link enabled in `yamcs.myproject.yaml` (the `udp-in` link, currently commented out).
 
 ## Telecommanding
 
@@ -223,4 +212,3 @@ python test_simulator.py --host 127.0.0.1 --port 10015 --rate 1 --verbose
 | Telemetry → Realtime | All 4 parameters updating at 1 Hz |
 | Telemetry → status | Cycling IDLE → ACTIVE → ERROR as expected |
 | Archive | Packets accumulating in the archive browser |
-
