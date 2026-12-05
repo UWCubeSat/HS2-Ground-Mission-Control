@@ -1,56 +1,39 @@
 # Ground Mission Control
 
-This repository holds the source code for HuskySat-2's ground control software. It is built upon a fork of the quickstart repository for YAMCS. Once complete, the software should be configured to meet our mission requirements, interface with 3rd party ground station providers, and convert F Prime command and telemetry dictionaries into YAMCS-compatible mission databases. 
+This repository holds the source code for HuskySat-2's ground control software. Yamcs is run through the `fprime-yamcs` launcher, which starts Yamcs as the ground system for an F Prime deployment in place of `fprime-gds`. Once complete, the software should be configured to meet our mission requirements and interface with 3rd party ground station providers.
 
 ## Prerequisites
 
-* Java 17+
-* Linux x64/aarch64, macOS x64/aarch64, or Windows x64
+* Python 3 with `pip`
+* Linux x64/arm64, macOS x64/arm64, or Windows x64 (these platforms get a bundled Java runtime automatically; on any other platform, install Java 17+ yourself)
 
-A copy of Maven is also required, however this gets automatically downloaded an installed by using the `./mvnw` shell script as detailed below.
+## Install
 
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install fprime-yamcs
+```
+
+`pip install fprime-yamcs` also installs the Yamcs jars (`fprime-yamcs-bundle`) and the Java runtime (`fprime-jre`), so Maven is not needed. The versions we have working are pinned in `prototypes/fprime-yamcs-led-blinker/requirements-working.txt`.
 
 ## Running Yamcs
 
-Here are some commands to get things started:
+From your F Prime deployment directory:
 
-Compile this project:
-
-    ./mvnw compile
-
-Start Yamcs on localhost:
-
-    ./mvnw yamcs:run
-
-Same as yamcs:run, but allows a debugger to attach at port 7896:
-
-    ./mvnw yamcs:debug
-    
-Delete all generated outputs and start over:
-
-    ./mvnw clean
-
-This will also delete Yamcs data. Change the `dataDir` property in `yamcs.yaml` to another location on your file system if you don't want that.
-
-
-## Telemetry
-
-To push simulated HS2 housekeeping packets into Yamcs over UDP, run the telemetry simulator:
+```bash
+fprime-yamcs
 ```
-python3 src/test/python/pipeline_testing/test_simulator.py --host 127.0.0.1 --port 10015
+
+By default it talks to the deployment over TCP on port 50000, the same way `fprime-gds` does. Use `--communication-selection udp` if the deployment exchanges UDP datagrams with Yamcs directly. Run `fprime-yamcs --help` for the full list of options.
+
+To encrypt and decrypt with SDLS (AES-256-GCM), pass a 32-byte key file. It must be the same file the deployment's `Svc.Ccsds.SdlsFileKeyManager` reads:
+
+```bash
+fprime-yamcs --yamcs-sdls-key-file path/to/sdls.key
 ```
-This needs a UDP telemetry link enabled in `yamcs.myproject.yaml` (the `udp-in` link, currently commented out).
 
-## Telecommanding
-
-This project defines a few example CCSDS telecommands. They are sent to UDP port 10025. The simulator.py script listens to this port. Commands  have no side effects. The script will only count them.
-
-
-## Bundling
-
-Running through Maven is useful during development, but it is not recommended for production environments. Instead bundle up your Yamcs application in a tar.gz file:
-
-    ./mvnw package
+Yamcs's web interface is served on its default port, http://localhost:8090.
 
 ## HS2 Ingest Pipeline
 
@@ -73,7 +56,7 @@ No external dependencies beyond pytest — everything uses Python stdlib.
 
 ---
 
-### Part 1: Validate an XTCE file
+### Part 1: Validate an XTCE file (Optional 12/4/2026 because of fprime-yamcs built in fprime dictionary converter.)
 
 ```bash
 python validate_xtce.py --input hs2_mission.xml
