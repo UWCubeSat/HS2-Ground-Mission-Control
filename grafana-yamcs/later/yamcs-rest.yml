@@ -1,0 +1,18 @@
+# this is in later bc it sets up the infinity data source that reads yamcs events
+# infinity plugin isnt added to gf_install_plugins, so grafana cant use this data source
+
+# at events stage: move it back into provisioning/datasources/yamcs-rest.yml and add the infinity plugin to gf_install_plugins and move yamcs-events.jsonn back into dashboards
+# and add yesoreyeram-infinity-datasource to the list of plugins in grafana-yamcs/docker-compose.yml
+
+apiVersion: 1
+datasources:
+  # Generic REST/JSON datasource used to read Yamcs events over its HTTP API.
+  - name: Yamcs REST
+    uid: yamcs-rest
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: false
+    jsonData:
+      allowedHosts:
+        - http://localhost:8090
+        # - http://host.docker.internal:8090   # Docker Desktop
