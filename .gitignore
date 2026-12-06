@@ -20,3 +20,5 @@ docker/all.log
 **/.ruff_cache
 # Python virtual environments
 venv/
+
+/mosquitto/data/*

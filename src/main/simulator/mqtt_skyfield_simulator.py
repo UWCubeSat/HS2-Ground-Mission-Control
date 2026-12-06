@@ -4,8 +4,28 @@ simulator_mqtt.py
 
 Simulates a spacecraft publishing binary CCSDS telemetry packets to an MQTT broker.
 
+Note: persistent same as clean_session=False so the booleans are inverted.
+persistent data stored in /mosquitto/data as listed in /mosquitto/config/mosquitto.conf
+persistent session should only be used for subscribers, not publishers
+
+
 Usage:
-    python simulator_mqtt.py --host 127.0.0.1 --port 1883 --topic satellite/telemetry --rate 1
+    python mqtt_skyfield_simulator.py --qos 1 --persistent --verbose
+
+--realtime if needed
+
+Killing mosquitto to test
+    sudo systemctl stop mosquitto
+
+
+QOS 1
+mosquitto -v
+1796552141: Received PUBLISH from satellite-sim (d0, q1, r0, m2, 'yamcs-tm', ... (22 bytes))
+1796552141: Sending PUBACK to satellite-sim (m2, rc0)
+
+git add .
+git commit -m "my changes"
+git push -u origin persistent-skyfield
 """
 
 from __future__ import annotations
@@ -19,6 +39,7 @@ import time
 from dataclasses import dataclass
 
 import paho.mqtt.client as mqtt
+from paho.mqtt.client import Client
 
 from main.python.skyfield_valid import SkyfieldManager
 
@@ -110,16 +131,16 @@ def generate_status(tick: int) -> int:
 
 
 # ---------------------------------------------------------------------------
-# MQTT Publisher
+# MQTT Publisher (GSTAT)
 # ---------------------------------------------------------------------------
 
 def publish_packet(
-    client: mqtt.Client, topic: str, packet: TelemetryPacket, qos: int = 0
+    client: Client, topic: str, packet: TelemetryPacket, qos: int = 0
 ) -> None:
     """Encode and publish a single raw binary telemetry packet over MQTT."""
     data = packet.encode()
     # paho-mqtt accepts raw `bytes` directly as the payload
-    info = client.publish(topic, payload=data, qos=qos)
+    info = client.publish(topic, payload=data, qos=qos) # Publish to GSTAT MQTT Broker -> GCDH (YAMCS)
     info.wait_for_publish()
 
     logger.debug(
@@ -133,6 +154,23 @@ def publish_packet(
         topic,
     )
 
+def on_disconnect(client, userdata, disconnect_flags, reason_code, properties):
+    if reason_code.is_failure:
+        logger.warning("Unexpected disconnection from MQTT broker (Reason: %s). Reconnecting automatically...", reason_code)
+    else:
+        logger.info("Disconnected cleanly from MQTT broker.")
+
+def connect_broker(client: Client, host: str, port: int, retry_interval: int = 3):
+    connected = False # script shouldn't crash if mosquitto is running
+    while not connected:
+        try:
+            logger.info("Attempting to connect to MQTT broker at %s:%d...", host, port)
+            client.connect(host, port, keepalive=60)
+            connected = True
+            logger.info("Successfully connected to MQTT broker.")
+        except Exception as exc:
+            logger.warning("Broker not available (%s). Retrying in 3 seconds...", exc)
+            time.sleep(3)
 
 def run_simulator(
     host: str,
@@ -149,7 +187,10 @@ def run_simulator(
     calsphere_1 = skyfield_manager.satellites[0]
     # Initialize MQTT v2 Client
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="satellite-sim")
-    client.connect(host, port, keepalive=60)
+    client.on_disconnect = on_disconnect
+    print(type(client))
+    connect_broker(client, host, port)
+    
     client.loop_start()  # Runs background network thread for ping/keepalive
 
     logger.info(
@@ -165,27 +206,34 @@ def run_simulator(
     tick = 0
     t0 = skyfield_manager.ts.now()
     try:
+        generated_packets = []
         while (count is None or tick < count):
-            if skyfield_manager.up_now_fast(calsphere_1, t0):
-                packet = TelemetryPacket(
-                    packet_id=tick,
-                    temperature=generate_temperature(tick),
-                    voltage=generate_voltage(tick),
-                    status=generate_status(tick),
-                    sequence=tick & 0x3FFF,
-                )
-                try:
-                    publish_packet(client, topic, packet, qos=qos)
-                except mqtt.MQTTException as exc:
-                    logger.error("Failed to publish packet %d: %s", tick, exc)
-                tick += 1
-                
+
+            # Satelitte generating data and storing until near GS
+            packet = TelemetryPacket(
+                packet_id=tick,
+                temperature=generate_temperature(tick),
+                voltage=generate_voltage(tick),
+                status=generate_status(tick),
+                sequence=tick & 0x3FFF,
+            )
+            generated_packets.append(packet)
+            tick += 1
+
             t0 = skyfield_manager.ts.now() if realtime else t0 + 5/1440
             logger.debug(
                 "%s at %s",
                 skyfield_manager.up_now_fast(calsphere_1, t0),
                 t0.utc_strftime('%H:%M:%S')
             )
+
+            if skyfield_manager.up_now_fast(calsphere_1, t0):
+                for packet in generated_packets:
+                    try:
+                        publish_packet(client, topic, packet, qos=qos) # sends to MQTT -> GSTAT
+                    except Exception as exc:
+                        logger.error("Failed to publish packet %d: %s", tick, exc)
+                generated_packets = []
             time.sleep(interval)
 
     except KeyboardInterrupt:
@@ -221,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rate", type=float, default=1.0, help="Packets per second (default: 1.0)")
     parser.add_argument("--count", type=int, default=None, help="Total packets to send (default: unlimited)")
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
-    parser.add_argument("--realtime", action="store_true", help="Enable debug logging")
+    parser.add_argument("--realtime", action="store_true", help="Enable real time logging")
     args = parser.parse_args(argv)
 
     _configure_logging(args.verbose)
