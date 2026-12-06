@@ -44,7 +44,7 @@ dataLinks:
     class: org.yamcs.tctm.ccsds.UdpTcFrameLink
     host: 127.0.0.1              # placeholder: where the encrypted frames get sent
     port: 50001                  # placeholder
-    spacecraftId: 68
+    spacecraftId: 68 #placeholder too
     maxFrameLength: 1024
     priorityScheme: FIFO
     errorDetection: CRC16

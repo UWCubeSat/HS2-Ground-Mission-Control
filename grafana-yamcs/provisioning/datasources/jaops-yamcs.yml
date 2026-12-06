@@ -1,0 +1,23 @@
+apiVersion: 1
+datasources:
+  - name: jaops-yamcs-datasource
+    uid: fg6cchxcdv9q8c
+    type: jaops-yamcs-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      hosts:
+        4f8d551f62f522313e25c88b5bdfee50:
+          name: primary yamcs
+          description: local sim
+          path: localhost:8090
+          authEnabled: false
+          tlsEnabled: false
+      endpoints:
+        new-endpoint-0:
+          name: sat 1
+          description: tm and tc
+          host: 4f8d551f62f522313e25c88b5bdfee50
+          instance: fprime-project
+          processor: ""
