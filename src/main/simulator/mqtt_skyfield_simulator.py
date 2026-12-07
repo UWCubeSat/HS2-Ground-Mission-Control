@@ -251,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--host", default="127.0.0.1", help="MQTT broker host (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=1883, help="MQTT broker port (default: 1883)")
     parser.add_argument("--topic", default="yamcs-tm", help="MQTT topic (default: satellite/telemetry)")
-    parser.add_argument("--qos", type=int, choices=[0, 1, 2], default=0, help="MQTT QoS level (default: 0)")
+    parser.add_argument("--qos", type=int, choices=[0, 1, 2], default=1, help="MQTT QoS level (default: 0)")
     parser.add_argument("--rate", type=float, default=1.0, help="Packets per second (default: 1.0)")
     parser.add_argument("--count", type=int, default=None, help="Total packets to send (default: unlimited)")
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
