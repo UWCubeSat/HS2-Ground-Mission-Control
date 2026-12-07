@@ -4,28 +4,15 @@ simulator_mqtt.py
 
 Simulates a spacecraft publishing binary CCSDS telemetry packets to an MQTT broker.
 
-Note: persistent same as clean_session=False so the booleans are inverted.
-persistent data stored in /mosquitto/data as listed in /mosquitto/config/mosquitto.conf
-persistent session should only be used for subscribers, not publishers
-
+Note:
+persistent session (clean_session=False) should only be used for subscribers, not publishers
+persistent data stored in var/lib/mosquitto/
+/mosquitto/config/mosquitto.conf is about when mosquitto is run through docker
 
 Usage:
-    python mqtt_skyfield_simulator.py --qos 1 --persistent --verbose
+    python mqtt_skyfield_simulator.py --qos 1 --verbose
 
 --realtime if needed
-
-Killing mosquitto to test
-    sudo systemctl stop mosquitto
-
-
-QOS 1
-mosquitto -v
-1796552141: Received PUBLISH from satellite-sim (d0, q1, r0, m2, 'yamcs-tm', ... (22 bytes))
-1796552141: Sending PUBACK to satellite-sim (m2, rc0)
-
-git add .
-git commit -m "my changes"
-git push -u origin persistent-skyfield
 """
 
 from __future__ import annotations
@@ -168,7 +155,7 @@ def connect_broker(client: Client, host: str, port: int, retry_interval: int = 3
             client.connect(host, port, keepalive=60)
             connected = True
             logger.info("Successfully connected to MQTT broker.")
-        except Exception as exc:
+        except (OSError, ValueError) as exc:
             logger.warning("Broker not available (%s). Retrying in 3 seconds...", exc)
             time.sleep(3)
 
@@ -188,7 +175,6 @@ def run_simulator(
     # Initialize MQTT v2 Client
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="satellite-sim")
     client.on_disconnect = on_disconnect
-    print(type(client))
     connect_broker(client, host, port)
     
     client.loop_start()  # Runs background network thread for ping/keepalive
@@ -231,7 +217,7 @@ def run_simulator(
                 for packet in generated_packets:
                     try:
                         publish_packet(client, topic, packet, qos=qos) # sends to MQTT -> GSTAT
-                    except Exception as exc:
+                    except (ValueError, RuntimeError, OSError) as exc:
                         logger.error("Failed to publish packet %d: %s", tick, exc)
                 generated_packets = []
             time.sleep(interval)

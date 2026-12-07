@@ -1,0 +1,270 @@
+From 34ceb3dca3231972af799735a9a15fc6f3acd18e Mon Sep 17 00:00:00 2001
+From: someonecantcode <btea@uw.edu>
+Date: Sun, 6 Dec 2026 17:06:35 -0800
+Subject: [PATCH] Add configurable cleanSession and persistent-session message
+ handling
+
+Default stays true, so existing deployments are unaffected. With cleanSession false the broker retains the subscription and queues QoS 1/2 messages while Yamcs is offline.
+
+Queued messages arrive right after CONNACK, before subscribe() registers the per-subscription listener, so a default callback forwards them to that listener. It also logs connection loss and resubscribes after an automatic reconnect.
+---
+ docs/links/_includes/mqtt-common-options.rst  |   5 +
+ pom.xml                                       |   2 +-
+ src/main/java/org/yamcs/mqtt/MqttUtils.java   | 119 +++++++++++++-----
+ .../org/yamcs/mqtt/MqttPacketLinkTest.java    |   2 +
+ .../java/org/yamcs/mqtt/MqttUtilsTest.java    |  35 ++++++
+ 5 files changed, 134 insertions(+), 29 deletions(-)
+ create mode 100644 src/test/java/org/yamcs/mqtt/MqttUtilsTest.java
+
+diff --git a/docs/links/_includes/mqtt-common-options.rst b/docs/links/_includes/mqtt-common-options.rst
+index 182a05d..5591068 100644
+--- a/docs/links/_includes/mqtt-common-options.rst
++++ b/docs/links/_includes/mqtt-common-options.rst
+@@ -30,3 +30,8 @@ keepAliveSecs (integer)
+ 	The keep-alive interval, in seconds, for the MQTT connection.
+ 	This is the maximum period between communications with the broker before the connection is considered lost.
+ 	Default: 60
++
++cleanSession (boolean)
++	If set to false, the broker keeps the subscription and queues QoS 1/2 messages while the client is offline.
++	Requires a stable ``clientId`` and broker-side persistent-session support; QoS 0 messages are never queued.
++	Default: true
+diff --git a/pom.xml b/pom.xml
+index 8fdb361..3d36bfa 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -5,7 +5,7 @@
+ 
+ 	<groupId>org.yamcs</groupId>
+ 	<artifactId>yamcs-mqtt</artifactId>
+-	<version>0.2.2</version>
++	<version>0.2.2-hs2</version>
+ 
+ 	<name>Yamcs MQTT</name>
+ 	<url>https://yamcs.org</url>
+diff --git a/src/main/java/org/yamcs/mqtt/MqttUtils.java b/src/main/java/org/yamcs/mqtt/MqttUtils.java
+index b6b1de6..5688343 100644
+--- a/src/main/java/org/yamcs/mqtt/MqttUtils.java
++++ b/src/main/java/org/yamcs/mqtt/MqttUtils.java
+@@ -4,12 +4,15 @@ import java.util.Arrays;
+ import java.util.List;
+ 
+ import org.eclipse.paho.client.mqttv3.IMqttActionListener;
++import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
+ import org.eclipse.paho.client.mqttv3.IMqttMessageListener;
+ import org.eclipse.paho.client.mqttv3.IMqttToken;
+ import org.eclipse.paho.client.mqttv3.MqttAsyncClient;
++import org.eclipse.paho.client.mqttv3.MqttCallbackExtended;
+ import org.eclipse.paho.client.mqttv3.MqttClient;
+ import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
+ import org.eclipse.paho.client.mqttv3.MqttException;
++import org.eclipse.paho.client.mqttv3.MqttMessage;
+ import org.yamcs.ConfigurationException;
+ import org.yamcs.Spec;
+ import org.yamcs.YConfiguration;
+@@ -48,7 +51,7 @@ public class MqttUtils {
+         }
+         connOpts.setConnectionTimeout(config.getInt("connectionTimeoutSecs"));
+         connOpts.setKeepAliveInterval(config.getInt("keepAliveSecs"));
+-        connOpts.setCleanSession(true);
++        connOpts.setCleanSession(config.getBoolean("cleanSession", true));
+ 
+         return connOpts;
+     }
+@@ -62,6 +65,7 @@ public class MqttUtils {
+         spec.addOption("connectionTimeoutSecs", OptionType.INTEGER).withDefault(5);
+         spec.addOption("autoReconnect", OptionType.BOOLEAN).withDefault(true);
+         spec.addOption("keepAliveSecs", OptionType.INTEGER).withDefault(60);
++        spec.addOption("cleanSession", OptionType.BOOLEAN).withDefault(true);
+         spec.requireTogether("username", "password");
+     }
+ 
+@@ -96,38 +100,16 @@ public class MqttUtils {
+             SubscriptionFailureCallback subscriptionFailureCallback)
+             throws MqttException {
+         log.info("Connecting to MQTT with clientId {} and options: {}", client.getClientId(), connOpts);
++        // Persistent sessions deliver queued messages right after CONNACK, before subscribe() registers
++        // the per-subscription listener. The default callback forwards those to the same listener.
++        client.setCallback(new ConnectionCallback(client, log, eventProducer, messageListener,
++                () -> subscribe(client, messageListener, topic, log, eventProducer, subscriptionFailureCallback)));
+ 
+         client.connect(connOpts, null, new IMqttActionListener() {
+             @Override
+             public void onSuccess(IMqttToken token) {
+                 log.info("Succesfully connected to MQTT");
+-                try {
+-                    client.subscribe(topic, 2, messageListener).setActionCallback(new IMqttActionListener() {
+-                        @Override
+-                        public void onSuccess(IMqttToken t) {
+-                            int[] granted = t.getGrantedQos();
+-                            if (granted.length != 1 || granted[0] > 2) {
+-                                String msg = "Subscription to " + topic + " failed; granted QoS: "
+-                                        + Arrays.asList(granted);
+-                                eventProducer.sendWarning(msg);
+-                                subscriptionFailureCallback.setSubscriptionFailure(new Exception(msg));
+-                            } else {
+-                                log.info("Succesfully subscribed to {}", topic);
+-                            }
+-                        }
+-
+-                        @Override
+-                        public void onFailure(IMqttToken t, Throwable e) {
+-                            String msg = "Subscription to " + topic + " failed: " + e.getMessage();
+-                            eventProducer.sendWarning(msg);
+-                            log.warn("{}", msg);
+-                            subscriptionFailureCallback.setSubscriptionFailure(e);
+-                        }
+-
+-                    });
+-                } catch (MqttException e) {
+-                    subscriptionFailureCallback.setSubscriptionFailure(e);
+-                }
++                subscribe(client, messageListener, topic, log, eventProducer, subscriptionFailureCallback);
+             }
+ 
+             @Override
+@@ -139,6 +121,87 @@ public class MqttUtils {
+         });
+     }
+ 
++    private static void subscribe(MqttAsyncClient client, IMqttMessageListener messageListener, String topic,
++            Log log, EventProducer eventProducer, SubscriptionFailureCallback subscriptionFailureCallback) {
++        try {
++            client.subscribe(topic, 2, messageListener).setActionCallback(new IMqttActionListener() {
++                @Override
++                public void onSuccess(IMqttToken t) {
++                    int[] granted = t.getGrantedQos();
++                    if (granted.length != 1 || granted[0] > 2) {
++                        String msg = "Subscription to " + topic + " failed; granted QoS: "
++                                + Arrays.asList(granted);
++                        eventProducer.sendWarning(msg);
++                        subscriptionFailureCallback.setSubscriptionFailure(new Exception(msg));
++                    } else {
++                        log.info("Succesfully subscribed to {}", topic);
++                        subscriptionFailureCallback.setSubscriptionFailure(null);
++                    }
++                }
++
++                @Override
++                public void onFailure(IMqttToken t, Throwable e) {
++                    String msg = "Subscription to " + topic + " failed: " + e.getMessage();
++                    eventProducer.sendWarning(msg);
++                    log.warn("{}", msg);
++                    subscriptionFailureCallback.setSubscriptionFailure(e);
++                }
++            });
++        } catch (MqttException e) {
++            String msg = "Subscription to " + topic + " failed: " + e.getMessage();
++            eventProducer.sendWarning(msg);
++            log.warn("{}", msg);
++            subscriptionFailureCallback.setSubscriptionFailure(e);
++        }
++    }
++
++    /**
++     * Reports lost connections, forwards queued messages that arrive before the per-subscription
++     * listener is registered, and resubscribes after an automatic reconnect.
++     */
++    static class ConnectionCallback implements MqttCallbackExtended {
++        final MqttAsyncClient client;
++        final Log log;
++        final EventProducer eventProducer;
++        final IMqttMessageListener messageListener;
++        final Runnable onReconnect;
++
++        ConnectionCallback(MqttAsyncClient client, Log log, EventProducer eventProducer,
++                IMqttMessageListener messageListener, Runnable onReconnect) {
++            this.client = client;
++            this.log = log;
++            this.eventProducer = eventProducer;
++            this.messageListener = messageListener;
++            this.onReconnect = onReconnect;
++        }
++
++        @Override
++        public void connectionLost(Throwable cause) {
++            String msg = "Lost MQTT connection with clientId " + client.getClientId() + ": "
++                    + (cause == null ? "unknown cause" : cause.getMessage());
++            eventProducer.sendWarning(msg);
++            log.warn("{}", msg);
++        }
++
++        @Override
++        public void connectComplete(boolean reconnect, String serverURI) {
++            if (reconnect && onReconnect != null) {
++                onReconnect.run();
++            }
++        }
++
++        @Override
++        public void messageArrived(String topic, MqttMessage message) throws Exception {
++            if (messageListener != null) {
++                messageListener.messageArrived(topic, message);
++            }
++        }
++
++        @Override
++        public void deliveryComplete(IMqttDeliveryToken token) {
++        }
++    }
++
+     public static void doDisable(MqttAsyncClient client) throws MqttException {
+         if (client.isConnected()) {
+             client.disconnect();
+diff --git a/src/test/java/org/yamcs/mqtt/MqttPacketLinkTest.java b/src/test/java/org/yamcs/mqtt/MqttPacketLinkTest.java
+index c02905c..279db6d 100644
+--- a/src/test/java/org/yamcs/mqtt/MqttPacketLinkTest.java
++++ b/src/test/java/org/yamcs/mqtt/MqttPacketLinkTest.java
+@@ -176,6 +176,8 @@ public class MqttPacketLinkTest {
+         m.put("connectionTimeoutSecs", 1);
+         m.put("autoReconnect", autoReconnect);
+         m.put("keepAliveSecs", 60);
++        m.put("tmConverterClassName", DefaultMqttToTmPacketConverter.class.getName());
++        m.put("tcConverterClassName", DefaultPreparedCommandToMqttConverter.class.getName());
+         m.put("tcTopic", "tc");
+         if (tmTopic != null) {
+             m.put("tmTopic", tmTopic);
+diff --git a/src/test/java/org/yamcs/mqtt/MqttUtilsTest.java b/src/test/java/org/yamcs/mqtt/MqttUtilsTest.java
+new file mode 100644
+index 0000000..a6de916
+--- /dev/null
++++ b/src/test/java/org/yamcs/mqtt/MqttUtilsTest.java
+@@ -0,0 +1,35 @@
++package org.yamcs.mqtt;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
++import org.junit.jupiter.api.Test;
++import org.yamcs.YConfiguration;
++
++class MqttUtilsTest {
++
++    @Test
++    void cleanSessionDefaultsToTrue() {
++        assertTrue(options(new HashMap<>()).isCleanSession());
++    }
++
++    @Test
++    void cleanSessionCanBeDisabled() {
++        Map<String, Object> config = new HashMap<>();
++        config.put("cleanSession", false);
++        assertFalse(options(config).isCleanSession());
++    }
++
++    static MqttConnectOptions options(Map<String, Object> config) {
++        config.putIfAbsent("brokers", List.of("tcp://localhost:1883"));
++        config.putIfAbsent("autoReconnect", true);
++        config.putIfAbsent("connectionTimeoutSecs", 5);
++        config.putIfAbsent("keepAliveSecs", 60);
++        return MqttUtils.getConnectionOptions(YConfiguration.wrap(config));
++    }
++}
+-- 
+2.46.0.windows.1
+
