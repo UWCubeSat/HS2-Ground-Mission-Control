@@ -33,6 +33,21 @@ Delete all generated outputs and start over:
 This will also delete Yamcs data. Change the `dataDir` property in `yamcs.yaml` to another location on your file system if you don't want that.
 
 
+## Building the patched MQTT plugin
+
+`pom.xml` depends on `org.yamcs:yamcs-mqtt:0.2.2-hs2`, a local build of
+[yamcs/yamcs-mqtt](https://github.com/yamcs/yamcs-mqtt) 0.2.2 with the `cleanSession` link option
+added. Maven Central only has 0.2.2, so install the patched build once per machine before compiling:
+
+    ./mosquitto/install-yamcs-mqtt.sh
+
+The script clones upstream `yamcs-mqtt-0.2.2` into a temp directory, applies
+`mosquitto/yamcs-mqtt-0.2.2-hs2.patch`, and runs `./mvnw install`. Re-run it after pulling changes to
+the patch. Skipping it fails the build with `Could not find artifact org.yamcs:yamcs-mqtt:jar:0.2.2-hs2`.
+
+The changes are also kept on the `hs2-persistent-session` branch of our `yamcs-mqtt` fork.
+
+
 ## Running Mosquitto (MQTT broker)
 
 Yamcs receives telemetry over MQTT (`tmtc` link in `yamcs.myproject.yaml`), so start the local broker on port 1883 before running Yamcs or `tools/pipeline_testing/MQTT_simulator.py`: `cd mosquitto && docker compose up -d` (stop it with `docker compose down`, view logs with `docker compose logs -f`).

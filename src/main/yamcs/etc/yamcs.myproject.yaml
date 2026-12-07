@@ -41,6 +41,10 @@ dataLinks:
 
   - name: tmtc
     class: org.yamcs.mqtt.MqttPacketLink
+    # Persistent session: stable clientId + cleanSession=false lets the broker queue
+    # QoS 1/2 packets while Yamcs is offline. Requires broker-side persistence.
+    clientId: yamcs-tmtc-sub
+    cleanSession: false
     brokers:
       - tcp://127.0.0.1:1883
     tmTopic: yamcs-tm
