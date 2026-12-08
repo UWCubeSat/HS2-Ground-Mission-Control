@@ -46,7 +46,8 @@ dataLinks:
     clientId: yamcs-tmtc-sub
     cleanSession: false
     brokers:
-      - tcp://127.0.0.1:1883
+      # MQTT_BROKER is set by docker/docker-compose.yml; Maven runs use the fallback.
+      - "${env.MQTT_BROKER:tcp://127.0.0.1:1883}"
     tmTopic: yamcs-tm
     tcTopic: yamcs-tc
     tmStream: tm_realtime
