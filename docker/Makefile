@@ -1,89 +1,137 @@
+# Containerized Yamcs, Mosquitto and simulators. An alternative to `./mvnw yamcs:run`;
+# the Maven workflow in the top-level README is unchanged. Run `make` for the list.
+# Written for GNU Make 3.81 (macOS default), so no .ONESHELL.
+
 SHELL := /bin/bash
-.ONESHELL:
-.SHELLFLAGS := -eu -o pipefail -c
-.DELETE_ON_ERROR:
-MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-PYTHON := $(shell command -v python3 2>/dev/null || echo python)
+COMPOSE        := docker compose
+COMPOSE_ALL    := docker compose --profile '*'
+YAMCS_URL      ?= http://localhost:8090
+YAMCS_INSTANCE ?= myproject
+MQTT_LINK      ?= tmtc
+SMOKE_COUNT    ?= 10
+
+# Extra flags for the simulator / pytest targets, e.g. make sim-mqtt ARGS="--rate 5 --verbose"
+ARGS ?=
 
 .DEFAULT_GOAL := help
 
-# Define function to print messages in different colors
 # Usage: $(call print_message,ANSI_COLOR_CODE,Your message here)
 define print_message
-	@printf "\033[$(1)m$(2)\033[0m\n"
+	@printf "\033[$(1)m%s\033[0m\n" "$(2)"
 endef
 
-.PHONY: all all-10hz clean yamcs-up yamcs-down yamcs-simulator yamcs-simulator-10hz yamcs-shell help
+.PHONY: help all up down clean status logs \
+        yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
+        mosquitto-up mosquitto-down mosquitto-logs mqtt-link-reset \
+        sim-mqtt sim-skyfield sim-udp test smoke-test build
 
-all: clean yamcs-up yamcs-simulator ## run all: clean, yamcs-up (yamcs-down) and yamcs-simulator
+##@ Everything
 
-all-10hz: clean yamcs-up yamcs-simulator-10hz ## run all: clean, yamcs-up (yamcs-down) and yamcs-simulator
+all: up sim-mqtt ## start Mosquitto + Yamcs, then run the MQTT simulator in the foreground
 
-yamcs-up: | yamcs-down ## bring up yamcs system
-	docker compose up -d
+up: mosquitto-up yamcs-up ## start Mosquitto and Yamcs in the background
 
-yamcs-down: ## bring down yamcs system
-	$(call print_message,33,Stopping any running docker-yamcs containers...)
-	docker compose down -v --remove-orphans
+down: ## stop and remove every container from this setup (data volumes are kept)
+	$(call print_message,33,Stopping all hs2-gmc containers...)
+	$(COMPOSE_ALL) down --remove-orphans
 
-yamcs-simulator: ## run yamcs simulator
-	$(call print_message,36,Connect via http://localhost:8090/ system may take about 50 seconds to startup)
-	cd .. && $(PYTHON) ./simulator.py
+clean: ## down, plus delete the Yamcs/Mosquitto data volumes and the built images
+	$(call print_message,33,Removing hs2-gmc containers, volumes and images...)
+	$(COMPOSE_ALL) down --volumes --remove-orphans --rmi local
+	$(call print_message,32,Done. Host target/ from Maven runs is untouched.)
 
-yamcs-simulator-10hz: ## run yamcs simulator at 10hz
-	$(call print_message,36,Connect via http://localhost:8090/ system may take about 50 seconds to startup)
-	cd .. && $(PYTHON) ./simulator.py --rate=10
+build: ## rebuild the Yamcs and Python images
+	$(COMPOSE_ALL) build yamcs sim-mqtt
 
-yamcs-simulator-down: ## stop the yamcs simulator
-	$(call print_message,33,Stopping the yamcs simulator...)
-	pkill -f simulator.py
-	$(call print_message,32,Simulator stopped successfully)
+status: ## show running containers and the Yamcs MQTT link status
+	@$(COMPOSE_ALL) ps
+	@printf "Yamcs link %s: " "$(MQTT_LINK)"; \
+	  curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" 2>/dev/null \
+	    | grep -oE '"(status|dataInCount)": *"?[A-Za-z0-9]+' | tr -d '"' | tr '\n' ' ' \
+	  || printf "Yamcs not reachable at %s" "$(YAMCS_URL)"; echo
 
-yamcs-simulator-restart: yamcs-simulator-down yamcs-simulator ## stop the yamcs simulator and start it again
+logs: ## follow logs from all running containers
+	$(COMPOSE_ALL) logs -f
 
-yamcs-shell: ## shell into yamcs container
-	docker compose up -d && docker compose exec yamcs bash
+##@ Yamcs
 
-clean: | yamcs-down ## remove yamcs build artifacts and docker resources created by this Makefile
-	$(call print_message,33,Cleaning up docker-yamcs resources (containers, volumes, networks)...)
-	docker compose rm -f -s -v
-	$(call print_message,33,Removing docker-yamcs image...)
-	docker image rm -f docker-yamcs 2>/dev/null || true
-	$(call print_message,33,Cleaning up yamcs build artifacts...)
-	rm -rf ../target
-	$(call print_message,32,Done!)
+yamcs-up: ## build and start Yamcs in the background (waits until the web UI answers)
+	$(call print_message,36,Building and starting Yamcs (first build downloads Maven deps and takes a few minutes)...)
+	$(COMPOSE) up -d --build --wait --wait-timeout 300 yamcs
+	$(call print_message,32,Yamcs is up: $(YAMCS_URL))
 
-wait-for-sent: | yamcs-up ## run make all and wait up to 10 minutes for "Sent:" in the output
-	@echo "Running make all and waiting for 'Sent:' in the output..." && \
-	nohup $(MAKE) all > all.log 2>&1 & \
-	pid=$$!; \
-	timeout=600; \
-	while ! grep -q "Sent:" all.log; do \
-		sleep 1; \
-		timeout=$$((timeout - 1)); \
-		if [ $$timeout -le 0 ]; then \
-			echo "Timeout waiting for 'Sent:' in the output"; \
-			kill $$pid; \
-			exit 1; \
-		fi; \
-	done; \
-	echo "Found 'Sent:' in the output"; \
-	kill $$pid
+yamcs-down: ## stop Yamcs
+	$(COMPOSE) rm -f -s yamcs
 
-TERM_WIDTH := $(shell tput cols 2>/dev/null || echo 80)
+yamcs-restart: yamcs-down yamcs-up ## rebuild and restart Yamcs (picks up config/MDB edits)
 
-define print_header
-	@printf '%*s\n' "$(TERM_WIDTH)" '' | tr ' ' '-'
-	@printf '%-*s\n' "$(TERM_WIDTH)" "$(1)"
-	@printf '%*s\n' "$(TERM_WIDTH)" '' | tr ' ' '-'
-endef
+yamcs-logs: ## follow Yamcs logs
+	$(COMPOSE) logs -f yamcs
 
+yamcs-shell: ## open a shell in the running Yamcs container
+	$(COMPOSE) exec yamcs bash
 
-help: ## display this help message
-	$(call print_header,"Makefile")
-	@awk 'BEGIN {FS = ":.*##"; printf "\033[36m%-30s\033[0m %s\n", "Target", "Description"} /^[a-zA-Z_-]+:.*?##/ {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST) | sort
+##@ Mosquitto (test broker)
 
-print-%: ## Print any variable (e.g., make print-PYTHON)
-	@echo $* = $($*)
+mosquitto-up: ## start the Mosquitto test broker on localhost:1883
+	$(COMPOSE) up -d --wait mosquitto
+	$(call print_message,32,Mosquitto is up on localhost:1883)
+
+mosquitto-down: ## stop Mosquitto
+	$(COMPOSE_ALL) rm -f -s mosquitto
+
+mosquitto-logs: ## follow Mosquitto logs
+	$(COMPOSE_ALL) logs -f mosquitto
+
+# The Yamcs MQTT link does not retry a failed first connection. If Yamcs (in Docker
+# or via Maven) started before the broker, bounce the link so it reconnects.
+mqtt-link-reset:
+	@status=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" 2>/dev/null \
+	    | grep -oE '"status": *"[A-Z]+"' | grep -oE '[A-Z]+' ); \
+	if [ -n "$$status" ] && [ "$$status" != "OK" ]; then \
+	  printf "\033[33m%s\033[0m\n" "Yamcs link $(MQTT_LINK) is $$status, re-enabling it..."; \
+	  curl -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):disable" >/dev/null; \
+	  curl -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):enable" >/dev/null; \
+	fi; true
+
+##@ Simulators (ARGS="..." adds flags; Ctrl+C stops)
+
+sim-mqtt: mosquitto-up mqtt-link-reset ## run mqtt_simulator.py against the Mosquitto container
+	$(call print_message,36,Publishing to Mosquitto topic yamcs-tm. Watch it in $(YAMCS_URL))
+	$(COMPOSE) run --rm sim-mqtt $(ARGS)
+
+sim-skyfield: mosquitto-up mqtt-link-reset ## run mqtt_skyfield_simulator.py (only sends while the satellite is over a station)
+	$(call print_message,36,Publishing to Mosquitto topic yamcs-tm when in view. Add ARGS=--verbose to see passes)
+	$(COMPOSE) run --rm sim-skyfield $(ARGS)
+
+sim-udp: ## run the deprecated UDP simulator.py (needs the udp-in link re-enabled in yamcs.myproject.yaml)
+	$(call print_message,33,Sending to yamcs:10015/udp. Yamcs only ingests it if the udp-in link is uncommented.)
+	$(COMPOSE) run --rm sim-udp $(ARGS)
+
+##@ Tests
+
+test: ## run the Python unit tests (src/test/python) in a container
+	$(COMPOSE) run --rm pytest $(ARGS)
+
+smoke-test: up ## end to end: send SMOKE_COUNT packets via the MQTT sim and check Yamcs received them
+	@$(MAKE) --no-print-directory mqtt-link-reset
+	@before=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
+	before=$${before:-0}; \
+	$(COMPOSE) run --rm sim-mqtt --rate 5 --count $(SMOKE_COUNT) || exit 1; \
+	sleep 2; \
+	after=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
+	after=$${after:-0}; got=$$((after - before)); \
+	if [ "$$got" -ge "$(SMOKE_COUNT)" ]; then \
+	  printf "\033[32m%s\033[0m\n" "PASS: Yamcs link $(MQTT_LINK) received $$got packets"; \
+	else \
+	  printf "\033[31m%s\033[0m\n" "FAIL: Yamcs link $(MQTT_LINK) received $$got of $(SMOKE_COUNT) packets"; exit 1; \
+	fi
+
+##@ Help
+
+help: ## show this help
+	@awk 'BEGIN {FS = ":.*##"; printf "Usage: make \033[36m<target>\033[0m [ARGS=\"...\"]\n"} \
+	  /^##@/ {printf "\n\033[1m%s\033[0m\n", substr($$0, 5)} \
+	  /^[a-zA-Z_-]+:.*##/ {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)

@@ -1,0 +1,9 @@
+# Only what the Yamcs image needs from the repository root.
+*
+!pom.xml
+!mvnw
+!.mvn
+!mosquitto/install-yamcs-mqtt.sh
+!mosquitto/yamcs-mqtt-0.2.2-hs2.patch
+!src/main/java
+!src/main/yamcs

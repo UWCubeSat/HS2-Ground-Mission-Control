@@ -8,21 +8,22 @@ on:
 
 jobs:
   build:
-    name: Build and Test
+    name: Docker smoke test
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y build-essential
-
-      - name: Run make all and wait for Sent
-        run: make wait-for-sent
+      - name: Start Mosquitto + Yamcs and send simulated telemetry
+        run: make smoke-test
         working-directory: ./docker
 
-      - name: Archive all.txt logs
+      - name: Show container logs
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          path: /quickstart/docker/all.txt
+        run: docker compose --profile '*' logs --no-color
+        working-directory: ./docker
+
+      - name: Tear down
+        if: always()
+        run: make down
+        working-directory: ./docker
