@@ -1,0 +1,3 @@
+paho-mqtt>=2.0
+skyfield
+pytest>=8.0.0

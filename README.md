@@ -43,17 +43,24 @@ The changes are also kept on the `hs2-persistent-session` branch of our `yamcs-m
 The `tmtc` link in [yamcs.myproject.yaml](src/main/yamcs/etc/yamcs.myproject.yaml) connects to `127.0.0.1:1883`. Start Mosquitto from the repository root.
 
 ```bash
-docker compose -f mosquitto/docker-compose.yml up -d
+make -C docker mosquitto-up
 ```
 
 To view logs or stop the broker, run:
 
 ```bash
-docker compose -f mosquitto/docker-compose.yml logs -f
-docker compose -f mosquitto/docker-compose.yml down
+make -C docker mosquitto-logs
+make -C docker mosquitto-down
 ```
 
 The local broker allows anonymous connections.
+
+## Running with Docker (alternative)
+
+Instead of Maven, Yamcs, the Mosquitto test broker, the simulators and the tests can all run in containers. See [docker/README.md](docker/README.md). In short, from `docker/`:
+
+    make all          # Mosquitto + Yamcs, then the MQTT simulator
+    make help         # every target
 
 ## Telemetry
 
