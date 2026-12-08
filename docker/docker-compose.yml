@@ -1,25 +1,101 @@
+# Alternate, containerized way to run Yamcs, Mosquitto and the simulators.
+# Use the Makefile in this folder rather than calling compose directly (`make help`).
+#
+# Plain `docker compose up` starts only Yamcs. Mosquitto (profile "test") and the
+# simulators/tests (profile "sim") start only when named, which the Makefile does.
+name: hs2-gmc
+
+x-python: &python
+  build: ./python
+  image: hs2-gmc-python
+  pull_policy: build
+  profiles: ["sim"]
+  working_dir: /app
+  volumes:
+    - ../:/app:ro
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  networks:
+    - hs2
 
 services:
   yamcs:
-    build: .
+    build:
+      context: ..
+      dockerfile: docker/yamcs/Dockerfile
+    image: hs2-gmc-yamcs
     hostname: yamcs
-    container_name: yamcs
-    command: "mvn yamcs:run"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8090"]
-      interval: 10s
-      timeout: 5s
-      retries: 30
-      start_period: 30s
-    volumes:
-      - ../:/yamcs
+    environment:
+      # Read by the `tmtc` link in yamcs.myproject.yaml. Maven runs leave it unset
+      # and fall back to tcp://127.0.0.1:1883.
+      MQTT_BROKER: ${MQTT_BROKER:-tcp://mosquitto:1883}
     ports:
       - "8090:8090"
       - "10015:10015/udp"
+    volumes:
+      - yamcs-data:/yamcs/target/yamcs/yamcs-data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8090/api"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
-      - quickstart
+      - hs2
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    profiles: ["test"]
+    hostname: mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ../mosquitto/config:/mosquitto/config:ro
+      # Docker-managed volume, so the container's mosquitto user (uid 1883)
+      # owns it and no root/1883-owned folders end up in the repo.
+      - mosquitto-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/broker/version", "-C", "1", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - hs2
+
+  # MQTT simulators publish to the Mosquitto container. Extra CLI flags are
+  # appended by `make sim-mqtt ARGS="..."`.
+  sim-mqtt:
+    <<: *python
+    entrypoint: ["python", "src/main/simulator/mqtt_simulator.py", "--host", "mosquitto"]
+
+  sim-skyfield:
+    <<: *python
+    entrypoint: ["python", "src/main/simulator/mqtt_skyfield_simulator.py", "--host", "mosquitto"]
+
+  # Deprecated UDP simulator: replays testdata.ccsds to yamcs:10015 and counts
+  # commands it receives on 10025.
+  sim-udp:
+    <<: *python
+    entrypoint:
+      - python
+      - src/main/simulator/simulator.py
+      - --testdata
+      - src/main/simulator/testdata.ccsds
+      - --tm_host
+      - yamcs
+      - --tc_host
+      - 0.0.0.0
+
+  pytest:
+    <<: *python
+    entrypoint: ["python", "-m", "pytest", "-p", "no:cacheprovider"]
+
+volumes:
+  yamcs-data:
+  mosquitto-data:
+
 networks:
-  quickstart:
+  hs2:
     driver: bridge
