@@ -1,97 +1,135 @@
 # Ground Mission Control
 
-This repository holds the source code for HuskySat-2's ground control software. It is built upon a fork of the quickstart repository for YAMCS. Once complete, the software should be configured to meet our mission requirements, interface with 3rd party ground station providers, and convert F Prime command and telemetry dictionaries into YAMCS-compatible mission databases. 
+HuskySat-2 uses Yamcs for ground control. This repository includes a local telemetry demo and a tool that converts the F Prime FlightComputer dictionary into a Yamcs mission database. The local Yamcs instance is called `myproject`. It loads the FlightComputer database, the housekeeping database, and the Yamcs examples. Third-party ground station integration is planned.
 
 ## Prerequisites
 
-* Java 17+
-* Linux x64/aarch64, macOS x64/aarch64, or Windows x64
+- JDK 17 or newer
+- Python 3.11 or newer for the simulators, converter, and tests
+- Docker with Compose for the local Mosquitto broker
 
-A copy of Maven is also required, however this gets automatically downloaded an installed by using the `./mvnw` shell script as detailed below.
-
+The Maven wrapper downloads Maven on first use. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
 ## Running Yamcs
 
-Here are some commands to get things started:
+Run these commands from the repository root. Start Mosquitto first if you are using the default MQTT link.
 
-Compile this project:
+| Command | Purpose |
+| --- | --- |
+| `./mvnw compile` | Compile the Java sources |
+| `./mvnw yamcs:run` | Start Yamcs with the [web UI](http://localhost:8090) available locally |
+| `./mvnw yamcs:debug` | Start Yamcs with a debugger port at 7896 |
+| `./mvnw clean` | Remove build output and the default local Yamcs data |
 
-    ./mvnw compile
-
-Start Yamcs on localhost:
-
-    ./mvnw yamcs:run
-
-Same as yamcs:run, but allows a debugger to attach at port 7896:
-
-    ./mvnw yamcs:debug
-    
-Delete all generated outputs and start over:
-
-    ./mvnw clean
-
-This will also delete Yamcs data. Change the `dataDir` property in `yamcs.yaml` to another location on your file system if you don't want that.
-
+Yamcs stores development data under `target/yamcs/yamcs-data` by default. Set an absolute `dataDir` in [yamcs.yaml](src/main/yamcs/etc/yamcs.yaml) to keep it across Maven cleans.
 
 ## Running Mosquitto (MQTT broker)
 
-Yamcs receives telemetry over MQTT (`tmtc` link in `yamcs.myproject.yaml`), so start the local broker on port 1883 before running Yamcs or `tools/pipeline_testing/MQTT_simulator.py`: `cd mosquitto && docker compose up -d` (stop it with `docker compose down`, view logs with `docker compose logs -f`).
+The `tmtc` link in [yamcs.myproject.yaml](src/main/yamcs/etc/yamcs.myproject.yaml) connects to `127.0.0.1:1883`. Start Mosquitto from the repository root.
 
+```bash
+docker compose -f mosquitto/docker-compose.yml up -d
+```
+
+To view logs or stop the broker, run:
+
+```bash
+docker compose -f mosquitto/docker-compose.yml logs -f
+docker compose -f mosquitto/docker-compose.yml down
+```
+
+The local broker allows anonymous connections.
 
 ## Telemetry
 
-To push CCSDS packets into YAMCS over MQTT, first install the paho.mqtt library:
+With Mosquitto and Yamcs running, open a second terminal at the repository root. Install the MQTT client and send 30 test packets.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install paho-mqtt
+python src/main/simulator/mqtt_simulator.py --rate 1 --count 30
 ```
-python3 -m venv venv
-source venv/bin/activate
-pip3 install paho.mqtt
-```
-And run the new MQTT script:
-```
-python3 src/main/simulator/mqtt_simulator.py
-```
-Make sure Mosquitto (MQTT Broker) is running.
+
+In the Yamcs web UI, select `myproject` and look for updates to `packet_id`, `temperature`, `voltage`, and `status` under `/HS2`. Omit `--count` to run until you press Ctrl+C.
+
+The simulator sends 22-byte CCSDS housekeeping packets with APID 1 to `yamcs-tm`. Yamcs decodes them on the `tm_realtime` stream using `/HS2/HS2HousekeepingPacket`.
 
 ## Telecommanding
 
-This project defines a few example CCSDS telecommands. They are sent to UDP port 10025. The simulator.py script listens to this port. Commands  have no side effects. The script will only count them.
+The generated FlightComputer definitions are available under `/FlightComputer_FlightComputer`. The active MQTT link uses `yamcs-tc` for outgoing telecommands. The UDP development links on ports 10015 and 10025 are commented out in the default configuration.
 
+Yamcs can encode the opcode, the number that tells FlightComputer which command to run. Sending commands to FlightComputer still requires the expected packet framing. Commands with bounded string arguments also need a length prefix in place of the current fixed-width encoding. An end-to-end test with FlightComputer is still needed to confirm delivery and acknowledgment.
+
+The legacy [UDP replay simulator](src/main/simulator/simulator.py) can listen on port 10025 and count example telecommands without executing them.
 
 ## Bundling
 
-Running through Maven is useful during development, but it is not recommended for production environments. Instead bundle up your Yamcs application in a tar.gz file:
+Build a Yamcs distribution archive under `target/` with `./mvnw package`.
 
-    ./mvnw package
+## Regenerate the FlightComputer database
+
+The F Prime build produces a dictionary of commands, arguments, telemetry channels, and events. The converter uses that dictionary to create an XTCE 1.2 file that Yamcs can load. In each command, the 32-bit big-endian opcode comes first, followed by the arguments.
+
+Use a built flight-software checkout and point `CDH_REPO` at it. The example assumes a sibling checkout named `HS2-CDH`. The output path below is the file loaded by the checked-in Yamcs instance.
+
+```bash
+CDH_REPO=../HS2-CDH
+python src/main/python/fprime_to_xtce.py \
+  --input "$CDH_REPO/build-artifacts/Linux/FlightComputer/dict/FlightComputerTopologyDictionary.json" \
+  --output src/main/yamcs/commands/commands.xml \
+  --validate
+
+python src/main/python/validate_xtce.py \
+  --input src/main/yamcs/commands/commands.xml
+```
+
+Both commands above check the XML structure. Use `xmlschema` for a strict check against the official XTCE 1.2 schema.
+
+```bash
+python -m pip install xmlschema
+python - <<'PY'
+import xmlschema
+
+schema = xmlschema.XMLSchema("https://www.omg.org/spec/XTCE/20180204/SpaceSystem.xsd")
+schema.validate("src/main/yamcs/commands/commands.xml")
+print("PASS: commands.xml is XTCE XSD-valid")
+PY
+```
+
+The [Sync CDH Commands workflow](.github/workflows/sync-cdh-commands.yml) can run on demand and is configured to run daily at 8 a.m. Pacific time. It checks out `UWCubeSat/HS2-FSW`, initializes the required F Prime submodules, builds the dictionary, regenerates and validates the XML, uploads the `hs2-cdh-xtce` artifact, and opens or updates a pull request when the generated file changes.
 
 ## HS2 Ingest Pipeline
 
-End-to-end validation and simulation tools for the F Prime → XTCE → Yamcs pipeline.
+Use these tools to check the housekeeping database and send simulated telemetry to Yamcs over UDP. Run the examples from the repository root.
 
 ### Files
-validate_xtce.py - Validates an XTCE XML file (well-formedness, sections, refs, duplicates)
-test_simulator.py - Sends binary CCSDS-framed telemetry packets to Yamcs over UDP
-hs2_mission.xml - Minimal but realistic XTCE file matching the simulator packet layout
-test_pipeline.py - pytest suite (39 tests covering validator + simulator)
-requirements_pipeline.txt - Python dependencies
+
+- [validate_xtce.py](src/main/python/validate_xtce.py) checks XML structure, references, and duplicates.
+- [test_simulator.py](src/test/python/pipeline_testing/test_simulator.py) sends CCSDS-framed telemetry over UDP.
+- [hs2_mission.xml](src/main/yamcs/mdb/hs2_mission.xml) defines the housekeeping packet layout.
+- [test_pipeline.py](src/test/python/pipeline_testing/test_pipeline.py) covers the validator and simulator.
+- [requirements_pipeline.txt](src/test/python/pipeline_testing/requirements_pipeline.txt) lists the pipeline test dependencies.
 
 ### Install
 
 ```bash
-pip install -r requirements_pipeline.txt
+python -m pip install -r src/test/python/pipeline_testing/requirements_pipeline.txt
 ```
 
-No external dependencies beyond pytest — everything uses Python stdlib.
+The validator and UDP simulator use Python's standard library. The tests also need pytest.
 
 ---
 
 ### Part 1: Validate an XTCE file
 
 ```bash
-python validate_xtce.py --input hs2_mission.xml
-python validate_xtce.py --input hs2_mission.xml --verbose
+python src/main/python/validate_xtce.py --input src/main/yamcs/mdb/hs2_mission.xml
+python src/main/python/validate_xtce.py --input src/main/yamcs/mdb/hs2_mission.xml --verbose
 ```
 
-Example output:
+A successful run prints this report.
+
 ```
 ============================================================
   XTCE Validation Report: hs2_mission.xml
@@ -109,24 +147,26 @@ Example output:
   [PASS] ✓ Container parameterRefs
   [PASS] ✓ Parameter type refs
   [PASS] ✓ Argument type refs
-  [PASS] ✓ Element counts         7 parameters, 2 commands, 1 sequence containers.
+  [PASS] ✓ Element counts
 ============================================================
   Overall: ALL CHECKS PASSED
 ============================================================
 ```
 
-Exit codes: `0` = all passed, `1` = checks failed, `2` = file not found.
+The validator exits with `0` when all checks pass, `1` when a check fails, or `2` when the file is missing.
 
 ---
 
 ### Part 2: Run the telemetry simulator
 
+This UDP simulator requires the UDP link in Part 4. For the default MQTT setup, use the simulator in the Telemetry section.
+
 ```bash
 # Send 1 packet/sec forever to Yamcs on localhost:10015
-python test_simulator.py --host 127.0.0.1 --port 10015 --rate 1
+python src/test/python/pipeline_testing/test_simulator.py --host 127.0.0.1 --port 10015 --rate 1
 
 # Send 50 packets at 2/sec with debug logging
-python test_simulator.py --host 127.0.0.1 --port 10015 --rate 2 --count 50 --verbose
+python src/test/python/pipeline_testing/test_simulator.py --host 127.0.0.1 --port 10015 --rate 2 --count 50 --verbose
 
 # Stop with Ctrl+C
 ```
@@ -148,12 +188,13 @@ python test_simulator.py --host 127.0.0.1 --port 10015 --rate 2 --count 50 --ver
 ### Part 3: Run the tests
 
 ```bash
-python -m pytest test_pipeline.py -v
+python -m pytest src/test/python/pipeline_testing/test_pipeline.py -v
 ```
 
-Expected: **39 passed**
+The UDP transmission tests require access to local loopback sockets.
 
-Test classes:
+The suite covers the following checks.
+
 - `TestWellFormedXML` — malformed, empty, non-XML inputs
 - `TestRootElement` — correct and wrong root tags
 - `TestRequiredSections` — missing TelemetryMetaData, ParameterSet, ContainerSet
@@ -166,39 +207,43 @@ Test classes:
 
 ---
 
-### Part 4: Loading hs2_mission.xml into Yamcs
+### Part 4: Use the housekeeping database with UDP
 
-#### 1. Place the XTCE file
+Yamcs already loads the housekeeping database. To use the UDP simulator, enable the UDP link and check that it feeds the housekeeping stream.
+
+#### 1. Locate the XTCE file
 
 ```
-yamcs/
+src/main/yamcs/
 └── mdb/
     └── hs2_mission.xml
 ```
 
-#### 2. Configure yamcs.instance.yaml
+#### 2. Enable the UDP telemetry link
+
+Enable or update the `udp-in` entry under `dataLinks` in [yamcs.myproject.yaml](src/main/yamcs/etc/yamcs.myproject.yaml). Keep the existing MDB entries.
 
 ```yaml
-mdb:
-  - type: xtce
-    spec: mdb/hs2_mission.xml
-
 dataLinks:
   - name: udp-in
     class: org.yamcs.tctm.UdpTmDataLink
     stream: tm_realtime
-    host: 0.0.0.0
     port: 10015
+    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+    packetPreprocessorArgs:
+      timestampOffset: -1
+      seqCountOffset: 2
 ```
 
-#### 3. Configure the packet processor
+#### 3. Check the telemetry stream
 
-In your processor config, tell Yamcs to decode incoming UDP frames as `HS2HousekeepingPacket`:
+The existing `tm_realtime` stream selects `HS2HousekeepingPacket` for decoding.
 
 ```yaml
 streamConfig:
   tm:
     - name: tm_realtime
+      processor: realtime
       rootContainer: /HS2/HS2HousekeepingPacket
 ```
 
@@ -210,7 +255,7 @@ streamConfig:
 ./mvnw yamcs:run
 
 # Terminal 2 — simulator
-python test_simulator.py --host 127.0.0.1 --port 10015 --rate 1 --verbose
+python src/test/python/pipeline_testing/test_simulator.py --host 127.0.0.1 --port 10015 --rate 1 --verbose
 ```
 
 #### 5. Verify in Yamcs Web UI (http://localhost:8090)
@@ -223,4 +268,3 @@ python test_simulator.py --host 127.0.0.1 --port 10015 --rate 1 --verbose
 | Telemetry → Realtime | All 4 parameters updating at 1 Hz |
 | Telemetry → status | Cycling IDLE → ACTIVE → ERROR as expected |
 | Archive | Packets accumulating in the archive browser |
-
