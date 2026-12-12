@@ -1,197 +1,215 @@
-# Ground Mission Control
+# HuskySat-2 Ground Mission Control
 
-This repository holds the source code for HuskySat-2's ground control software. Yamcs is run through the `fprime-yamcs` launcher, which starts Yamcs as the ground system for an F Prime deployment in place of `fprime-gds`. Once complete, the software should be configured to meet our mission requirements and interface with 3rd party ground station providers.
+Ground segment software for HuskySat-2 (HS2). It runs [Yamcs](https://yamcs.org) as the ground system through the `fprime-yamcs` launcher, in place of `fprime-gds`. Commands are encrypted with SDLS (AES-256-GCM) before they leave the ground. Telemetry and events are shown in the Yamcs web UI, and optionally in Grafana.
 
-## Prerequisites
+The ground team owns the **Yamcs <-> radio** interface: telemetry and telecommands going to and from Yamcs. The flight software and the radio chain (GNU Radio + bladeRF) are separate pieces; see [How the pieces connect](#how-the-pieces-connect).
 
-* Python 3 with `pip`
-* Linux x64/arm64, macOS x64/arm64, or Windows x64 (these platforms get a bundled Java runtime automatically; on any other platform, install Java 17+ yourself)
+**Status:** this repo currently runs end to end against the F Prime **LedBlinker prototype** (`prototypes/fprime-yamcs-led-blinker`). The HS2 flight dictionary and the third-party ground station integrations are not wired in yet. Add Grafana later. This is specifically for the LEDBlinker commands and FSR.
 
-## Install
+## Contents
+
+1. [How the pieces connect](#how-the-pieces-connect)
+2. [Repository map](#repository-map)
+3. [Requirements](#requirements)
+4. [Quick start](#quick-start)
+5. [Configuration](#configuration)
+6. [Deployment](#6-the-deployment-starts-automatically)
+7. [Tools, simulators and tests](#tools-simulators-and-tests)
+8. [Troubleshooting](#troubleshooting)
+
+## How the pieces connect
+
+```
+ F Prime deployment                  fprime-yamcs launcher                 Yamcs server
+ (LedBlinker, later HS2 FSW)         (started by you; it also starts the deployment)                      (started by the launcher)
+
+ LedBlinkerDeployment  <--- TCP 50000 --->  GDS comm bridge  <--- UDP --->  UDP_TM_IN        50000  (telemetry in)
+                                                                            UDP_TC_OUT       50001  (commands out, SDLS-encrypted)
+                                                                            UDP_TM_SPLIT_IN  50002  (split TlmChan packets)
+                                                                            Web UI / REST    8090
+```
+
+* The launcher starts Yamcs and two helper processes (`fprime-yamcs-events`, `fprime-yamcs-tlmchan`). You do not start those yourself.
+* In the radio demo, GNU Radio / the bladeRF replaces the TCP bridge to the deployment. Yamcs still sees the same UDP ports.
+* Every command is encrypted in `UDP_TC_OUT` using the pre-shared key file described in [SDLS key](#sdls-key).
+
+## Repository map
+
+| Path | What it is |
+|------|-----------|
+| `prototypes/fprime-yamcs-led-blinker/` | F Prime LedBlinker project. **Run everything for the prototype from this folder.** |
+| `prototypes/fprime-yamcs-led-blinker/yamcs-config/` | Yamcs config used with the launcher: `etc/yamcs.yaml` (server), `etc/yamcs.fprime-project.yaml` (links, SDLS, services), `mdb/fprime.xtce.xml` (base F Prime packet definitions) |
+| `prototypes/fprime-yamcs-led-blinker/old-yamcs-files/` | Older config copies, kept for reference only |
+| `prototypes/fprime-yamcs-led-blinker/LedBlinker/toggle_led.py` | Script that sends the LED command through the Yamcs API |
+| `prototypes/fprime-yamcs-led-blinker/requirements-working.txt` | Known-good Python package versions |
+| `src/main/yamcs/` | HS2 Yamcs instance (`myproject`): XTCE files in `mdb/`, CDH commands in `commands/`, SDLS link config and key location in `etc/`. Not loaded by the launcher by default. |
+| `src/main/python/` | `fprime_to_xtce.py` and `validate_xtce.py` command-line tools |
+| `src/main/simulator/` | `simulator.py`, a UDP simulator that replays `testdata.ccsds` |
+| `src/main/leaf_space/` | Placeholder files for the Leaf Space ground station integration (empty for now) |
+| `src/test/python/` | pytest suites and the HS2 telemetry simulator (`pipeline_testing/test_simulator.py`) |
+| `grafana-yamcs/` | Grafana provisioning files and compose file |
+| `.github/workflows/` | CI: ruff + pytest on every push, and a daily sync of CDH commands |
+
+## Requirements
+
+* Linux (tested on Ubuntu with Python 3.10). macOS and Windows x64 also work for Yamcs.
+* Python 3.10 or newer with `venv` and `pip`
+* `git`, and a C/C++ toolchain plus CMake (installed by the requirements file) to build the F Prime deployment
+* `openssl` (generates the SDLS key) and `tcpdump` (optional, to check encryption)
+* Docker (optional, only for Grafana)
+* Java is **not** needed: `fprime-yamcs` installs its own runtime (`fprime-jre`)
+
+## Quick start
+
+All commands are run from the prototype folder unless stated otherwise.
+
+### 1. Get the code
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install fprime-yamcs
+git clone <this repo's URL> ~/HS2-Ground-Mission-Control
+cd ~/HS2-Ground-Mission-Control/prototypes/fprime-yamcs-led-blinker
 ```
 
-`pip install fprime-yamcs` also installs the Yamcs jars (`fprime-yamcs-bundle`) and the Java runtime (`fprime-jre`), so Maven is not needed. The versions we have working are pinned in `prototypes/fprime-yamcs-led-blinker/requirements-working.txt`.
-
-## Running Yamcs
-
-From your F Prime deployment directory:
+The F Prime framework lives in `lib/fprime`. If you already have a working copy there, leave it alone. If the folder is empty, clone it:
 
 ```bash
-fprime-yamcs
+git clone https://github.com/nasa/fprime.git lib/fprime
 ```
 
-By default it talks to the deployment over TCP on port 50000, the same way `fprime-gds` does. Use `--communication-selection udp` if the deployment exchanges UDP datagrams with Yamcs directly. Run `fprime-yamcs --help` for the full list of options.
-
-To encrypt and decrypt with SDLS (AES-256-GCM), pass a 32-byte key file. It must be the same file the deployment's `Svc.Ccsds.SdlsFileKeyManager` reads:
+Only if the build in step 4 fails with framework or version errors: the dictionary in this repo was generated with framework commit `0d78cd40`, so switch the clone to that commit (`-C lib/fprime` runs the command inside that folder) and rebuild:
 
 ```bash
-fprime-yamcs --yamcs-sdls-key-file path/to/sdls.key
+git -C lib/fprime checkout 0d78cd40
 ```
 
-Yamcs's web interface is served on its default port, http://localhost:8090.
-
-## HS2 Ingest Pipeline
-
-End-to-end validation and simulation tools for the F Prime → XTCE → Yamcs pipeline.
-
-### Files
-validate_xtce.py - Validates an XTCE XML file (well-formedness, sections, refs, duplicates)
-test_simulator.py - Sends binary CCSDS-framed telemetry packets to Yamcs over UDP
-hs2_mission.xml - Minimal but realistic XTCE file matching the simulator packet layout
-test_pipeline.py - pytest suite (39 tests covering validator + simulator)
-requirements_pipeline.txt - Python dependencies
-
-### Install
+### 2. Create the Python environment
 
 ```bash
-pip install -r requirements_pipeline.txt
+python3 -m venv fprime-venv
+source fprime-venv/bin/activate
+pip install -r requirements-working.txt
 ```
 
-No external dependencies beyond pytest — everything uses Python stdlib.
+This installs `fprime-yamcs`, the Yamcs jars (`fprime-yamcs-bundle`), the Java runtime, `fprime-util`, and `yamcs-client`. Re-run `source fprime-venv/bin/activate` in every new terminal.
 
----
+### 3. Create the SDLS key
 
-### Part 1: Validate an XTCE file (Optional 12/4/2026 because of fprime-yamcs built in fprime dictionary converter.)
+The key is a secret. It is listed in `.gitignore` and must never be committed. Create it once (or copy the team's shared key; it must be the same 32-byte key the flight software uses):
 
 ```bash
-python validate_xtce.py --input hs2_mission.xml
-python validate_xtce.py --input hs2_mission.xml --verbose
+openssl rand -out ~/HS2-Ground-Mission-Control/src/main/yamcs/etc/sdls-presharedkey-256bit 32
 ```
 
-Example output:
-```
-============================================================
-  XTCE Validation Report: hs2_mission.xml
-============================================================
-  [PASS] ✓ Well-formed XML
-  [PASS] ✓ Root element
-  [PASS] ✓ TelemetryMetaData
-  [PASS] ✓ ParameterTypeSet
-  [PASS] ✓ ParameterSet
-  [PASS] ✓ ContainerSet
-  [PASS] ✓ CommandMetaData
-  [PASS] ✓ MetaCommandSet
-  [PASS] ✓ No duplicate parameters
-  [PASS] ✓ No duplicate commands
-  [PASS] ✓ Container parameterRefs
-  [PASS] ✓ Parameter type refs
-  [PASS] ✓ Argument type refs
-  [PASS] ✓ Element counts         7 parameters, 2 commands, 1 sequence containers.
-============================================================
-  Overall: ALL CHECKS PASSED
-============================================================
-```
+Then open `yamcs-config/etc/yamcs.fprime-project.yaml` and set `keyFile` (under `UDP_TC_OUT` -> `encryption`) to the **absolute path of that file on your machine**.
 
-Exit codes: `0` = all passed, `1` = checks failed, `2` = file not found.
-
----
-
-### Part 2: Run the telemetry simulator
+### 4. Build the LedBlinker deployment
 
 ```bash
-# Send 1 packet/sec forever to Yamcs on localhost:10015
-python test_simulator.py --host 127.0.0.1 --port 10015 --rate 1
-
-# Send 50 packets at 2/sec with debug logging
-python test_simulator.py --host 127.0.0.1 --port 10015 --rate 2 --count 50 --verbose
-
-# Stop with Ctrl+C
+fprime-util generate
+fprime-util build
 ```
 
-#### Packet layout (22 bytes, big-endian)
+The build takes a few minutes the first time. The launcher needs this build to exist so it has a deployment to start.
 
-| Offset | Bytes | Type    | Field       | Notes |
-|--------|-------|---------|-------------|-------|
-| 0      | 2     | uint16  | ccsds_word0 | version\|type\|sec_hdr\|apid |
-| 2      | 2     | uint16  | ccsds_word1 | seq flags \| seq count |
-| 4      | 2     | uint16  | ccsds_length| data bytes - 1 |
-| 6      | 4     | uint32  | packet_id   | monotonic counter |
-| 10     | 4     | float32 | temperature | degrees Celsius (~18–28 °C) |
-| 14     | 4     | float32 | voltage     | volts (~3.25–3.35 V) |
-| 18     | 4     | uint32  | status      | 0=IDLE, 1=ACTIVE, 2=ERROR |
-
----
-
-### Part 3: Run the tests
+### 5. Start Yamcs
 
 ```bash
-python -m pytest test_pipeline.py -v
+source fprime-venv/bin/activate
+fprime-yamcs --yamcs-config-dir ./yamcs-config
 ```
 
-Expected: **39 passed**
+Wait until the log shows the HTTP server is up, then open <http://localhost:8090> (use the machine's hostname or IP instead of `localhost` if your browser is on another computer).
 
-Test classes:
-- `TestWellFormedXML` — malformed, empty, non-XML inputs
-- `TestRootElement` — correct and wrong root tags
-- `TestRequiredSections` — missing TelemetryMetaData, ParameterSet, ContainerSet
-- `TestDuplicateParameters` — duplicate parameter and command names
-- `TestParameterRefs` — broken parameterRef and parameterTypeRef links
-- `TestFullValidation` — end-to-end validate() against real hs2_mission.xml
-- `TestPacketEncoding` — size, roundtrip, big-endian, edge values
-- `TestTelemetryGenerators` — value ranges for temperature/voltage/status
-- `TestUDPTransmission` — live loopback UDP send/receive with packet inspection
-
----
-
-### Part 4: Loading hs2_mission.xml into Yamcs
-
-#### 1. Place the XTCE file
-
-```
-yamcs/
-└── mdb/
-    └── hs2_mission.xml
-```
-
-#### 2. Configure yamcs.instance.yaml
-
-```yaml
-mdb:
-  - type: xtce
-    spec: mdb/hs2_mission.xml
-
-dataLinks:
-  - name: udp-in
-    class: org.yamcs.tctm.UdpTmDataLink
-    stream: tm_realtime
-    host: 0.0.0.0
-    port: 10015
-```
-
-#### 3. Configure the packet processor
-
-In your processor config, tell Yamcs to decode incoming UDP frames as `HS2HousekeepingPacket`:
-
-```yaml
-streamConfig:
-  tm:
-    - name: tm_realtime
-      rootContainer: /HS2/HS2HousekeepingPacket
-```
-
-#### 4. Start Yamcs, then start the simulator
+Check that Yamcs really loaded **your** config and not the launcher's built-in default. In another terminal:
 
 ```bash
-# Terminal 1 — compile and start Yamcs
-./mvnw compile
-./mvnw yamcs:run
-
-# Terminal 2 — simulator
-python test_simulator.py --host 127.0.0.1 --port 10015 --rate 1 --verbose
+ps -eo args | grep [j]ava | tr ' ' '\n' | grep -A1 -- --etc-dir
 ```
 
-#### 5. Verify in Yamcs Web UI (http://localhost:8090)
+The path after `--etc-dir` should end in `yamcs-config`. If it points into `fprime-venv/.../fprime_yamcs/...`, the config directory flag was not applied.
 
-| Where | What to check |
-|-------|---------------|
-| MDB → Parameters | `temperature`, `voltage`, `status`, `packet_id` all listed |
-| MDB → Containers | `HS2HousekeepingPacket` present with 7 entries |
-| MDB → Commands | `CMD_NO_OP`, `CMD_SET_LED` present |
-| Telemetry → Realtime | All 4 parameters updating at 1 Hz |
-| Telemetry → status | Cycling IDLE → ACTIVE → ERROR as expected |
-| Archive | Packets accumulating in the archive browser |
+### 6. The deployment starts automatically
+
+Like `fprime-gds`, `fprime-yamcs` launches the built deployment itself, so there is nothing to start in a second terminal. Watch the terminal from step 5: you should see the deployment's output and its connection to the bridge on port 50000.
+
+Only if the deployment does **not** start (or you want to run it yourself, for example on another machine), run it by hand in a second terminal. `fprime-yamcs --help` lists the flag that turns off the automatic launch (`fprime-gds` calls it `--no-app`):
+
+```bash
+find build-artifacts -type f -name LedBlinkerDeployment -perm -u+x   # prints the binary's path
+<that path> -a 127.0.0.1 -p 50000
+```
+
+(`-a` is the address of the TCP bridge and `-p` its port.)
+
+### 7. Check that it works
+
+In the Yamcs web UI, instance `fprime-project`:
+
+| Page | You should see |
+|------|----------------|
+| **Links** | `UDP_TM_IN`, `UDP_TM_SPLIT_IN` and `UDP_TC_OUT` listed as enabled, with telemetry counters rising |
+| **Events** | Startup events from the deployment |
+| **Telemetry / Parameters** | F Prime channels from the deployment updating, plus the Yamcs system parameters (`jvm`, `fs`) |
+
+### 8. Send a command
+
+Either use the web UI (**Commands** -> `/LedBlinker_LedBlinkerDeployment/LedBlinker/led/BLINKING_ON_OFF`, argument `onOff` = `ON` or `OFF`), or from a terminal:
+
+```bash
+python LedBlinker/toggle_led.py ON
+python LedBlinker/toggle_led.py OFF
+```
+
+Open **Commands -> Command History** to see the result. To prove the command left the ground encrypted:
+
+```bash
+sudo tcpdump -i lo -X port 50001      # run this BEFORE sending the command
+```
+
+You should see random-looking bytes, not readable command data. To check a saved capture against your key:
+
+```bash
+sudo tcpdump -i lo -nn -w capture.pcap 'udp port 50001'
+pip install cryptography
+python ../../src/main/yamcs/etc/verify_sdls.py capture.pcap ~/HS2-Ground-Mission-Control/src/main/yamcs/etc/sdls-presharedkey-256bit
+```
+
+### 9. Stop everything
+
+Press `Ctrl+C` in each terminal. Yamcs stores its data in `yamcs-data/` (ignored by git). Delete that folder to start with a clean archive.
+
+## Tools, simulators and tests
+
+Run these from the **repo root**. They use only the Python standard library plus `pytest` (and optionally `lxml`).
+
+```bash
+pip install pytest lxml
+python -m pytest           # 73 tests, a few seconds
+```
+
+CI (`.github/workflows/unit-tests.yml`) runs `ruff check .` and `pytest` on every push.
+
+| Tool | Command | Purpose |
+|------|---------|---------|
+| XTCE validator | `python src/main/python/validate_xtce.py --input src/main/yamcs/mdb/hs2_mission.xml` | Checks an XTCE file is well-formed and consistent |
+| F Prime -> XTCE converter | `python src/main/python/fprime_to_xtce.py --input <dictionary.json> --output <out.xml> --validate` | Converts an F Prime JSON dictionary. `fprime-yamcs` already has a built-in converter, so you rarely need this. |
+| HS2 telemetry simulator | `python src/test/python/pipeline_testing/test_simulator.py --host 127.0.0.1 --port 10015 --rate 1` | Sends synthetic 22-byte housekeeping packets to a Yamcs UDP port |
+| Yamcs sample simulator | `cd src/main/simulator && python simulator.py` | Replays `testdata.ccsds` to UDP 10015 and counts commands received on UDP 10025 |
+
+More detail: `src/test/python/xtce_testing/README_FPRIME_TO_XTCE.md` and `src/test/python/pipeline_testing/README_PIPELINE.md`.
+
+> **Note:** both simulators send to UDP port 10015, which belongs to the `myproject` instance in `src/main/yamcs/`. The launcher setup above only loads `fprime-project`, which listens on 50000/50002, so the simulators have nothing to talk to until that link is enabled. For live test data today, use the LedBlinker deployment, (or the Yamcs system parameters (`jvm`, `fs`) in Grafana once this read me is updated)
+
+## Troubleshooting
+
+| Symptom | Explanation and fix |
+|---------|---------------------|
+| Orange `UnexpectedSequenceCount` event after every command | Expected. Yamcs sends every command with sequence count 0, so F Prime's `ApidManager` logs the warning and resynchronizes its count (the APID 1 telemetry counter drops back to 1). |
+| `Cannot lock interval ... for parameter group 0` in the Yamcs log | Raised by the parameter archive filler (`RealtimeArchiveFiller`). Cause not yet confirmed (suspected: the two telemetry links writing to the archive at the same time). It concerns the archive, not the command path. |
+| Yamcs fails to start with a key/file error | `keyFile` in `yamcs.fprime-project.yaml` is wrong or the key file does not exist. See [step 3](#3-create-the-sdls-key). |
+| `serverId` change has no effect | You edited a file that is not loaded, or edited the instance file instead of `yamcs.yaml`. Use the `ps` check in [step 5](#5-start-yamcs). |
+| No telemetry, Links show 0 packets | Check the step 5 terminal for deployment errors (was it built in step 4?). If you run the deployment by hand, confirm it uses port 50000. |
+| `permission denied` running Docker | Use `sudo docker ...`, or add your user to the `docker` group and log in again. |
+| Grafana container name already in use | `sudo docker rm -f grafana-yamcs` and run it again. |
+| `docker compose` is not a command | Use the `docker run` command in the Grafana section. |
+| Grafana cannot reach Yamcs | The data source host must be reachable from the container: `localhost:8090` with `--network host`, `host.docker.internal:8090` otherwise. |
