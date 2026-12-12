@@ -68,11 +68,11 @@ dataLinks:
     class: org.yamcs.tctm.ccsds.UdpTmFrameLink
     port: 50000
     frameType: "TM"
-    spacecraftId: 68
-    frameLength: 1024
-    errorDetection: CRC16
+    spacecraftId: 67
+    frameLength: 2048
+    errorDetection: CRC32
     virtualChannels:
-      - vcId: 1
+      - vcId: 1 #change? must match the vcId in the F´ code, which is 1 for the default channel
         ocfPresent: false
         service: "PACKET"
         maxPacketLength: 65542  # CCSDS Space Packet maximum: 65536 data bytes + 6 header bytes
@@ -107,9 +107,9 @@ dataLinks:
     host: localhost
     port: 50001 # to see the packets encrypted result in real time, use `sudo tcpdump -i lo -X port 50001` in a separate terminal
     # or to write to a file: sudo tcpdump -i lo -nn -w gnd3_sdls_capture.pcap 'udp port 50001' and view with: ls -l gnd3_sdls_capture.pcap
-    spacecraftId: 68
+    spacecraftId: 67
     maxFrameLength: 1024
-    errorDetection: CRC16
+    errorDetection: CRC32
     encryption:
       - spi: 1
         class: org.yamcs.security.sdls.SecurityAssociationAes256Gcm128Factory
