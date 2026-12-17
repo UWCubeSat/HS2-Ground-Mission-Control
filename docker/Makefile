@@ -30,6 +30,7 @@ endef
 ##@ Everything
 
 all: up sim-mqtt ## start Mosquitto + Yamcs, then run the MQTT simulator in the foreground
+all-skyfield: up sim-skyfield
 
 up: mosquitto-up yamcs-up ## start Mosquitto and Yamcs in the background
 
