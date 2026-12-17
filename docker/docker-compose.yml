@@ -70,10 +70,6 @@ services:
     <<: *python
     entrypoint: ["python", "src/main/simulator/mqtt_simulator.py", "--host", "mosquitto"]
 
-  sim-skyfield:
-    <<: *python
-    entrypoint: ["python", "src/main/simulator/mqtt_skyfield_simulator.py", "--host", "mosquitto"]
-
   # Deprecated UDP simulator: replays testdata.ccsds to yamcs:10015 and counts
   # commands it receives on 10025.
   sim-udp:
