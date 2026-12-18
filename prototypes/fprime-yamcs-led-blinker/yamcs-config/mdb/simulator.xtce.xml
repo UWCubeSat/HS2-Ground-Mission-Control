@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local (software) parameters written by fsr_telemetry_sim.py through the Yamcs HTTP API.
+     No UDP link or packet container is needed. Parameter names:
+       /FSRSim/battery_level   /FSRSim/temperature   /FSRSim/voltage -->
+<SpaceSystem name="FSRSim" xmlns="http://www.omg.org/spec/XTCE/20180204"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TelemetryMetaData>
+    <ParameterTypeSet>
+      <FloatParameterType name="BatteryPercent_t" sizeInBits="32">
+        <UnitSet><Unit>%</Unit></UnitSet>
+      </FloatParameterType>
+      <FloatParameterType name="TemperatureC_t" sizeInBits="32">
+        <UnitSet><Unit>degC</Unit></UnitSet>
+      </FloatParameterType>
+      <FloatParameterType name="Voltage_t" sizeInBits="32">
+        <UnitSet><Unit>V</Unit></UnitSet>
+      </FloatParameterType>
+    </ParameterTypeSet>
+
+    <ParameterSet>
+      <Parameter name="battery_level" parameterTypeRef="BatteryPercent_t">
+        <ParameterProperties dataSource="local"/>
+      </Parameter>
+      <Parameter name="temperature" parameterTypeRef="TemperatureC_t">
+        <ParameterProperties dataSource="local"/>
+      </Parameter>
+      <Parameter name="voltage" parameterTypeRef="Voltage_t">
+        <ParameterProperties dataSource="local"/>
+      </Parameter>
+    </ParameterSet>
+  </TelemetryMetaData>
+</SpaceSystem>
