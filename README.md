@@ -1,6 +1,19 @@
 # Ground Mission Control
+<a href="https://github.com/UWCubeSat/HS2-Ground-Mission-Control/actions/workflows/unit-tests.yml">
+<img src="https://github.com/UWCubeSat/HS2-Ground-Mission-Control/actions/workflows/unit-tests.yml/badge.svg"></a>
 
 HuskySat-2 uses Yamcs for ground control. This repository includes a local telemetry demo and a tool that converts the F Prime FlightComputer dictionary into a Yamcs mission database. The local Yamcs instance is called `myproject`. It loads the FlightComputer database, the housekeeping database, and the Yamcs examples. Third-party ground station integration is planned.
+
+## Contents
+
+- [Prerequisites](#prerequisites)
+- [Setup](#setup)
+- [Running](#running)
+- [Telemetry](#telemetry)
+- [Telecommanding](#telecommanding)
+- [Regenerate the FlightComputer database](#regenerate-the-flightcomputer-database)
+- [Bundling](#bundling)
+- [HS2 Ingest Pipeline](#hs2-ingest-pipeline)
 
 ## Prerequisites
 
@@ -10,26 +23,17 @@ HuskySat-2 uses Yamcs for ground control. This repository includes a local telem
 
 The Maven wrapper downloads Maven on first use. On Windows, use `mvnw.cmd` in place of `./mvnw`.
 
-## Running Yamcs
+## Setup
 
-Run these commands from the repository root. Start Mosquitto first if you are using the default MQTT link.
-
-| Command | Purpose |
-| --- | --- |
-| `./mvnw compile` | Compile the Java sources |
-| `./mvnw yamcs:run` | Start Yamcs with the [web UI](http://localhost:8090) available locally |
-| `./mvnw yamcs:debug` | Start Yamcs with a debugger port at 7896 |
-| `./mvnw clean` | Remove build output and the default local Yamcs data |
-
-Yamcs stores development data under `target/yamcs/yamcs-data` by default. Set an absolute `dataDir` in [yamcs.yaml](src/main/yamcs/etc/yamcs.yaml) to keep it across Maven cleans.
-
-## Building the patched MQTT plugin
+### Build the patched MQTT plugin
 
 `pom.xml` depends on `org.yamcs:yamcs-mqtt:0.2.2-hs2`, a local build of
 [yamcs/yamcs-mqtt](https://github.com/yamcs/yamcs-mqtt) 0.2.2 with the `cleanSession` link option
 added. Maven Central only has 0.2.2, so install the patched build once per machine before compiling:
 
-    ./mosquitto/install-yamcs-mqtt.sh
+```bash
+./mosquitto/install-yamcs-mqtt.sh
+```
 
 The script clones upstream `yamcs-mqtt-0.2.2` into a temp directory, applies
 `mosquitto/yamcs-mqtt-0.2.2-hs2.patch`, and runs `./mvnw install`. Re-run it after pulling changes to
@@ -37,8 +41,11 @@ the patch. Skipping it fails the build with `Could not find artifact org.yamcs:y
 
 The changes are also kept on the `hs2-persistent-session` branch of our `yamcs-mqtt` fork.
 
+## Running
 
-## Running Mosquitto (MQTT broker)
+Run these commands from the repository root. Start Mosquitto first if you are using the default MQTT link.
+
+### Mosquitto (MQTT broker)
 
 The `tmtc` link in [yamcs.myproject.yaml](src/main/yamcs/etc/yamcs.myproject.yaml) connects to `127.0.0.1:1883`. Start Mosquitto from the repository root.
 
@@ -55,12 +62,25 @@ make -C docker mosquitto-down
 
 The local broker allows anonymous connections.
 
-## Running with Docker (alternative)
+### Yamcs
+
+| Command | Purpose |
+| --- | --- |
+| `./mvnw compile` | Compile the Java sources |
+| `./mvnw yamcs:run` | Start Yamcs with the [web UI](http://localhost:8090) available locally |
+| `./mvnw yamcs:debug` | Start Yamcs with a debugger port at 7896 |
+| `./mvnw clean` | Remove build output and the default local Yamcs data |
+
+Yamcs stores development data under `target/yamcs/yamcs-data` by default. Set an absolute `dataDir` in [yamcs.yaml](src/main/yamcs/etc/yamcs.yaml) to keep it across Maven cleans.
+
+### Docker (alternative)
 
 Instead of Maven, Yamcs, the Mosquitto test broker, the simulators and the tests can all run in containers. See [docker/README.md](docker/README.md). In short, from `docker/`:
 
-    make all          # Mosquitto + Yamcs, then the MQTT simulator
-    make help         # every target
+```bash
+make all          # Mosquitto + Yamcs, then the MQTT simulator
+make help         # every target
+```
 
 ## Telemetry
 
@@ -75,7 +95,7 @@ python src/main/simulator/mqtt_simulator.py --rate 1 --count 30
 
 In the Yamcs web UI, select `myproject` and look for updates to `packet_id`, `temperature`, `voltage`, and `status` under `/HS2`. Omit `--count` to run until you press Ctrl+C.
 
-The simulator sends 22-byte CCSDS housekeeping packets with APID 1 to `yamcs-tm`. Yamcs decodes them on the `tm_realtime` stream using `/HS2/HS2HousekeepingPacket`.
+The simulator sends 22-byte CCSDS housekeeping packets with APID 1 to `yamcs-tm`. Yamcs decodes them on the `tm_realtime` stream using `/HS2/HS2HousekeepingPacket`. To send telemetry over UDP instead, see the [HS2 Ingest Pipeline](#hs2-ingest-pipeline).
 
 ## Telecommanding
 
@@ -84,10 +104,6 @@ The generated FlightComputer definitions are available under `/FlightComputer_Fl
 Yamcs can encode the opcode, the number that tells FlightComputer which command to run. Sending commands to FlightComputer still requires the expected packet framing. Commands with bounded string arguments also need a length prefix in place of the current fixed-width encoding. An end-to-end test with FlightComputer is still needed to confirm delivery and acknowledgment.
 
 The legacy [UDP replay simulator](src/main/simulator/simulator.py) can listen on port 10025 and count example telecommands without executing them.
-
-## Bundling
-
-Build a Yamcs distribution archive under `target/` with `./mvnw package`.
 
 ## Regenerate the FlightComputer database
 
@@ -120,6 +136,10 @@ PY
 ```
 
 The [Sync CDH Commands workflow](.github/workflows/sync-cdh-commands.yml) can run on demand and is configured to run daily at 8 a.m. Pacific time. It checks out `UWCubeSat/HS2-FSW`, initializes the required F Prime submodules, builds the dictionary, regenerates and validates the XML, uploads the `hs2-cdh-xtce` artifact, and opens or updates a pull request when the generated file changes.
+
+## Bundling
+
+Build a Yamcs distribution archive under `target/` with `./mvnw package`.
 
 ## HS2 Ingest Pipeline
 
