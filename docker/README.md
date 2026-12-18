@@ -26,7 +26,8 @@ Run everything from this folder. `make` on its own lists all targets.
 
 Start the test broker and Yamcs, then stream simulated telemetry:
 
-    make all                 # = make up + make sim-mqtt; Ctrl+C stops the simulator
+    make all                       # = make up + make sim-mqtt; Ctrl+C stops the simulator
+    make all ARGS="--skyfield"     # skyfield mqtt option
 
 Open http://localhost:8090. Stop everything with `make down`.
 

@@ -25,7 +25,7 @@ endef
 .PHONY: help all up down clean status logs \
         yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
         mosquitto-up mosquitto-down mosquitto-logs mqtt-link-reset \
-        sim-mqtt sim-skyfield sim-udp test smoke-test build
+        sim-mqtt sim-udp test smoke-test build
 
 ##@ Everything
 
@@ -101,10 +101,6 @@ mqtt-link-reset:
 sim-mqtt: mosquitto-up mqtt-link-reset ## run mqtt_simulator.py against the Mosquitto container
 	$(call print_message,36,Publishing to Mosquitto topic yamcs-tm. Watch it in $(YAMCS_URL))
 	$(COMPOSE) run --rm sim-mqtt $(ARGS)
-
-sim-skyfield: mosquitto-up mqtt-link-reset ## run mqtt_skyfield_simulator.py (only sends while the satellite is over a station)
-	$(call print_message,36,Publishing to Mosquitto topic yamcs-tm when in view. Add ARGS=--verbose to see passes)
-	$(COMPOSE) run --rm sim-skyfield $(ARGS)
 
 sim-udp: ## run the deprecated UDP simulator.py (needs the udp-in link re-enabled in yamcs.myproject.yaml)
 	$(call print_message,33,Sending to yamcs:10015/udp. Yamcs only ingests it if the udp-in link is uncommented.)
