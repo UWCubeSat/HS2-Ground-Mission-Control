@@ -1,10 +1,8 @@
 # HuskySat-2 Ground Mission Control
 
-Ground segment software for HuskySat-2 (HS2). It runs [Yamcs](https://yamcs.org) as the ground system through the `fprime-yamcs` launcher, in place of `fprime-gds`. Commands are encrypted with SDLS (AES-256-GCM) before they leave the ground. Telemetry and events are shown in the Yamcs web UI, and optionally in Grafana.
+Ground segment software for HuskySat-2 (HS2). It runs [Yamcs](https://yamcs.org) as the ground system through the `fprime-yamcs` launcher, in place of `fprime-gds`. Commands are encrypted with SDLS (AES-256-GCM) before they leave the ground. Telemetry and events are shown in the Yamcs web UI.
 
-The ground team owns the **Yamcs <-> radio** interface: telemetry and telecommands going to and from Yamcs. The flight software and the radio chain (GNU Radio + bladeRF) are separate pieces; see [How the pieces connect](#how-the-pieces-connect).
-
-**Status:** this repo currently runs end to end against the F Prime **LedBlinker prototype** (`prototypes/fprime-yamcs-led-blinker`). The HS2 flight dictionary and the third-party ground station integrations are not wired in yet. Add Grafana later. This is specifically for the LEDBlinker commands and FSR.
+**Status:** this repo currently runs end to end against the F Prime **LedBlinker prototype** (`prototypes/fprime-yamcs-led-blinker`). The third-party ground station integrations are not wired in yet. Add Grafana later. This is specifically for the LEDBlinker commands and FSR.
 
 ## Contents
 
@@ -17,7 +15,7 @@ The ground team owns the **Yamcs <-> radio** interface: telemetry and telecomman
 7. [Tools, simulators and tests](#tools-simulators-and-tests)
 8. [Troubleshooting](#troubleshooting)
 
-## How the pieces connect
+## How the pieces connect :D
 
 ```
  F Prime deployment                  fprime-yamcs launcher                 Yamcs server
@@ -66,7 +64,7 @@ All commands are run from the prototype folder unless stated otherwise.
 ### 1. Get the code
 
 ```bash
-git clone <this repo's URL> ~/HS2-Ground-Mission-Control
+git clone <this branch's URL> ~/HS2-Ground-Mission-Control
 cd ~/HS2-Ground-Mission-Control/prototypes/fprime-yamcs-led-blinker
 ```
 
