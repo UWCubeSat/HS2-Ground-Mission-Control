@@ -45,6 +45,13 @@ startup. Remove it from hs2_mission.xml, since commands.xml is the
 source of truth.
 ```
 
+## AI attribution
+
+Don't attribute AI agents: no `Co-authored-by` trailers or credits for them in commits, PRs, or code.
+
+- Strip or omit any `Co-authored-by` or assistant/agent lines before committing or opening a PR.
+- Don't add comments or headers crediting AI tools or models in code or documentation.
+
 ## Naming conventions
 
 Use `snake_case` for:
