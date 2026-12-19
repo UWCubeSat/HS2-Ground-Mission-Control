@@ -27,4 +27,4 @@ src/main/yamcs/etc/sdls-presharedkey-256bit
 *venv/
 *yamcs-data/
 *coverage/
-*logs/
+*logs/grafana-yamcs/.env
