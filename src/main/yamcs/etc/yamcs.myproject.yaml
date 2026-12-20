@@ -39,6 +39,28 @@ dataLinks:
   #   port: 10025
   #   commandPostprocessorClassName: com.example.myproject.MyCommandPostprocessor
 
+  # AES-256-GCM (SDLS) encrypted TC frames
+  - name: tc_frames
+    class: org.yamcs.tctm.ccsds.UdpTcFrameLink
+    host: 127.0.0.1              # placeholder: where the encrypted frames get sent
+    port: 50001                  # placeholder
+    spacecraftId: 68             # placeholder
+    maxFrameLength: 1024
+    priorityScheme: FIFO
+    errorDetection: CRC16
+    encryption:
+      - spi: 1
+        class: org.yamcs.security.sdls.SecurityAssociationAes256Gcm128Factory
+        args:
+          keyFile: etc/sdls-presharedkey-256bit
+          seqNumWindow: 1
+    virtualChannels:
+      - vcId: 0
+        encryptionSpi: 1
+        service: "PACKET"
+        commandPostprocessorClassName: org.yamcs.tctm.GenericCommandPostprocessor
+        stream: "tc_realtime"
+  
   - name: tmtc
     class: org.yamcs.mqtt.MqttPacketLink
     # Persistent session: stable clientId + cleanSession=false lets the broker queue
