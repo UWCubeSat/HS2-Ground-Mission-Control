@@ -18,3 +18,6 @@
 **/.ruff_cache
 # Python virtual environments
 venv/
+
+# SDLS pre-shared key (never commit)
+src/main/yamcs/etc/sdls-presharedkey-256bit
