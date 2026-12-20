@@ -1,0 +1,6 @@
+# Enables the Yamcs app plugin that the image installs.
+apiVersion: 1
+
+apps:
+  - type: jaops-yamcs-app
+    disabled: false

@@ -1,0 +1,5 @@
+/* cheeky u dub theme */
+body.theme-dark, .theme-dark :is([class*="dashboard-controls-chrome"], [class*="page-wrapper-primary"]) { background: #150c26 !important; }
+.theme-dark header { background: #21143d !important; border-bottom: 2px solid #b7a57a !important; }
+.theme-dark :is([data-testid*="Panel header"], [data-testid*="Sidebar container"], [data-testid*="mega-menu"]) { background: #1d1233 !important; border-color: #4b2e83 !important; }
+.theme-dark [data-testid*="Panel header"] h2 { color: #b7a57a !important; }

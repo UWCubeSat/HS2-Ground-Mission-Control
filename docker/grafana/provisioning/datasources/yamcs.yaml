@@ -1,0 +1,27 @@
+# Connects Grafana to Yamcs. Re-read on every start: `make grafana-restart`.
+apiVersion: 1
+
+datasources:
+  - name: Yamcs
+    uid: yamcs
+    type: jaops-yamcs-datasource
+    access: proxy
+    isDefault: true
+    # Changes made in the UI would be overwritten on restart, so edit this file instead.
+    editable: false
+    jsonData:
+      hosts:
+        yamcs:
+          name: Yamcs
+          # host:port, set by docker-compose.yml (default yamcs:8090)
+          path: $YAMCS_ADDRESS
+          tlsEnabled: false
+          tlsInsecure: false
+          authEnabled: false
+          protobuf: true
+      endpoints:
+        myproject_realtime:
+          name: myproject realtime
+          host: yamcs
+          instance: myproject
+          processor: realtime
