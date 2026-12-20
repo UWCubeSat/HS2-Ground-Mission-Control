@@ -75,10 +75,10 @@ Yamcs stores development data under `target/yamcs/yamcs-data` by default. Set an
 
 ### Docker (alternative)
 
-Instead of Maven, Yamcs, the Mosquitto test broker, the simulators and the tests can all run in containers. See [docker/README.md](docker/README.md). In short, from `docker/`:
+Instead of Maven, Yamcs, the Mosquitto test broker, Grafana (with the Yamcs plugin), the simulators and the tests can all run in containers. See [docker/README.md](docker/README.md). In short, from `docker/`:
 
 ```bash
-make all          # Mosquitto + Yamcs, then the MQTT simulator
+make all          # Mosquitto + Yamcs + Grafana, then the MQTT simulator
 make help         # every target
 ```
 

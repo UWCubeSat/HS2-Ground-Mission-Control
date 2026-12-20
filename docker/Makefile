@@ -1,4 +1,4 @@
-# Containerized Yamcs, Mosquitto and simulators. An alternative to `./mvnw yamcs:run`;
+# Containerized Yamcs, Mosquitto, Grafana and simulators. An alternative to `./mvnw yamcs:run`;
 # the Maven workflow in the top-level README is unchanged. Run `make` for the list.
 # Written for GNU Make 3.81 (macOS default), so no .ONESHELL.
 
@@ -10,6 +10,8 @@ COMPOSE_ALL    := docker compose --profile '*'
 YAMCS_URL      ?= http://localhost:8090
 YAMCS_INSTANCE ?= myproject
 MQTT_LINK      ?= tmtc
+GRAFANA_PORT   ?= 3000
+export GRAFANA_PORT
 SMOKE_COUNT    ?= 10
 
 # Extra flags for the simulator / pytest targets, e.g. make sim-mqtt ARGS="--rate 5 --verbose"
@@ -25,25 +27,26 @@ endef
 .PHONY: help all up down clean status logs \
         yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
         mosquitto-up mosquitto-down mosquitto-logs mqtt-link-reset \
+        grafana-up grafana-down grafana-restart grafana-logs grafana-shell \
         sim-mqtt sim-udp test smoke-test build
 
 ##@ Everything
 
-all: up sim-mqtt ## start Mosquitto + Yamcs, then run the MQTT simulator in the foreground
+all: up sim-mqtt ## start Mosquitto + Yamcs + Grafana, then run the MQTT simulator in the foreground
 
-up: mosquitto-up yamcs-up ## start Mosquitto and Yamcs in the background
+up: mosquitto-up yamcs-up grafana-up ## start Mosquitto, Yamcs and Grafana in the background
 
 down: ## stop and remove every container from this setup (data volumes are kept)
 	$(call print_message,33,Stopping all hs2-gmc containers...)
 	$(COMPOSE_ALL) down --remove-orphans
 
-clean: ## down, plus delete the Yamcs/Mosquitto data volumes and the built images
+clean: ## down, plus delete the Yamcs/Mosquitto/Grafana data volumes and the built images
 	$(call print_message,33,Removing hs2-gmc containers, volumes and images...)
 	$(COMPOSE_ALL) down --volumes --remove-orphans --rmi local
 	$(call print_message,32,Done. Host target/ from Maven runs is untouched.)
 
-build: ## rebuild the Yamcs and Python images
-	$(COMPOSE_ALL) build yamcs sim-mqtt
+build: ## rebuild the Yamcs, Grafana and Python images
+	$(COMPOSE_ALL) build yamcs grafana sim-mqtt
 
 status: ## show running containers and the Yamcs MQTT link status
 	@$(COMPOSE_ALL) ps
@@ -96,6 +99,24 @@ mqtt-link-reset:
 	  curl -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):enable" >/dev/null; \
 	fi; true
 
+##@ Grafana
+
+grafana-up: ## build and start Grafana with the Yamcs plugin (waits until it answers)
+	$(call print_message,36,Building and starting Grafana...)
+	$(COMPOSE) up -d --build --wait --wait-timeout 180 grafana
+	$(call print_message,32,Grafana is up: http://localhost:$(GRAFANA_PORT))
+
+grafana-down: ## stop Grafana (dashboards and users are kept)
+	$(COMPOSE_ALL) rm -f -s grafana
+
+grafana-restart: grafana-down grafana-up ## restart Grafana (picks up grafana.ini and provisioning edits)
+
+grafana-logs: ## follow Grafana logs
+	$(COMPOSE_ALL) logs -f grafana
+
+grafana-shell: ## open a shell in the running Grafana container
+	$(COMPOSE_ALL) exec grafana bash
+
 ##@ Simulators (ARGS="..." adds flags; Ctrl+C stops)
 
 sim-mqtt: mosquitto-up mqtt-link-reset ## run mqtt_simulator.py against the Mosquitto container
@@ -111,7 +132,7 @@ sim-udp: ## run the deprecated UDP simulator.py (needs the udp-in link re-enable
 test: ## run the Python unit tests (src/test/python) in a container
 	$(COMPOSE) run --rm pytest $(ARGS)
 
-smoke-test: up ## end to end: send SMOKE_COUNT packets via the MQTT sim and check Yamcs received them
+smoke-test: mosquitto-up yamcs-up ## end to end: send SMOKE_COUNT packets via the MQTT sim and check Yamcs received them
 	@$(MAKE) --no-print-directory mqtt-link-reset
 	@before=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
 	before=$${before:-0}; \

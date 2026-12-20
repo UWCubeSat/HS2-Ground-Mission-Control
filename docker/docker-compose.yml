@@ -1,8 +1,9 @@
-# Alternate, containerized way to run Yamcs, Mosquitto and the simulators.
+# Alternate, containerized way to run Yamcs, Mosquitto, Grafana and the simulators.
 # Use the Makefile in this folder rather than calling compose directly (`make help`).
 #
-# Plain `docker compose up` starts only Yamcs. Mosquitto (profile "test") and the
-# simulators/tests (profile "sim") start only when named, which the Makefile does.
+# Plain `docker compose up` starts only Yamcs. Mosquitto (profile "test"), Grafana
+# (profile "grafana") and the simulators/tests (profile "sim") start only when named,
+# which the Makefile does.
 name: hs2-gmc
 
 x-python: &python
@@ -64,6 +65,34 @@ services:
     networks:
       - hs2
 
+  grafana:
+    build: ./grafana
+    image: hs2-gmc-grafana
+    profiles: ["grafana"]
+    hostname: grafana
+    environment:
+      # Read by grafana/provisioning/datasources/yamcs.yaml.
+      YAMCS_ADDRESS: ${YAMCS_ADDRESS:-yamcs:8090}
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./grafana/grafana.ini:/etc/grafana/grafana.ini:ro
+      - ./grafana/custom.css:/usr/share/grafana/public/custom.css:ro
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/plugins:/etc/grafana/provisioning/plugins:ro
+      # Users, dashboards and other state created in the UI.
+      - grafana-data:/var/lib/grafana
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - hs2
+
   # MQTT simulators publish to the Mosquitto container. Extra CLI flags are
   # appended by `make sim-mqtt ARGS="..."`.
   sim-mqtt:
@@ -91,6 +120,7 @@ services:
 volumes:
   yamcs-data:
   mosquitto-data:
+  grafana-data:
 
 networks:
   hs2:

@@ -1,7 +1,7 @@
 # Docker setup
 
-An alternate, containerized way to run Yamcs, the Mosquitto test broker, the
-simulators and the Python tests. The normal Maven workflow (`./mvnw yamcs:run`
+An alternate, containerized way to run Yamcs, the Mosquitto test broker, Grafana,
+the simulators and the Python tests. The normal Maven workflow (`./mvnw yamcs:run`
 from the repository root) is unchanged; use whichever you prefer.
 
 ## Prerequisites
@@ -16,20 +16,24 @@ Run everything from this folder. `make` on its own lists all targets.
 
 | Path | Purpose |
 |------|---------|
-| `docker-compose.yml` | Services: `yamcs`, `mosquitto`, `sim-mqtt`, `sim-skyfield`, `sim-udp`, `pytest` |
+| `docker-compose.yml` | Services: `yamcs`, `mosquitto`, `grafana`, `sim-mqtt`, `sim-skyfield`, `sim-udp`, `pytest` |
 | `Makefile` | The commands below |
 | `yamcs/Dockerfile` | Yamcs image: Maven + Java 17, builds the patched yamcs-mqtt with `../mosquitto/install-yamcs-mqtt.sh`, compiles the project and runs `mvn yamcs:run` |
+| `grafana/Dockerfile` | Grafana image with the [JAOPS Yamcs plugin](https://grafana.com/grafana/plugins/jaops-yamcs-app/) installed; both versions are pinned here |
+| `grafana/grafana.ini` | Grafana config, meant to be edited |
+| `grafana/custom.css` | UW purple and gold colors on Grafana's dark theme |
+| `grafana/provisioning/` | Yamcs datasource and plugin setup, loaded when Grafana starts |
 | `python/Dockerfile`, `python/requirements.txt` | Python 3.11 image for the simulators and pytest |
 | `../mosquitto/config/mosquitto.conf` | Broker config, shared with non-Docker use (anonymous, port 1883, persistent sessions) |
 
 ## Common commands
 
-Start the test broker and Yamcs, then stream simulated telemetry:
+Start the test broker, Yamcs and Grafana, then stream simulated telemetry:
 
     make all                       # = make up + make sim-mqtt; Ctrl+C stops the simulator
     make all ARGS="--skyfield"     # skyfield mqtt option
 
-Open http://localhost:8090. Stop everything with `make down`.
+Open http://localhost:8090 (Yamcs) or http://localhost:3000 (Grafana). Stop everything with `make down`.
 
 ### 1. Simulators
 
@@ -80,11 +84,42 @@ Yamcs data is kept in the `yamcs-data` Docker volume across restarts. It is
 separate from `target/` on your machine, so the container and Maven runs don't
 interfere (only one can hold port 8090 at a time).
 
+### 4. Grafana
+
+    make grafana-up          # build image, start, wait until it answers
+    make grafana-logs
+    make grafana-restart     # apply edits to grafana.ini, custom.css or provisioning/
+    make grafana-shell
+    make grafana-down
+
+Open http://localhost:3000 and log in with `admin` / `admin`; Grafana asks for a new
+password on first login. The `Yamcs` datasource is already connected to the `myproject`
+realtime processor. To plot telemetry, add a panel, choose the `Yamcs` datasource and
+type part of a parameter name, e.g. `HS2` for `/HS2/temperature`. The parameter list only
+shows the first 100 matches, so before you type it contains only `FlightComputer` entries.
+
+To change the Grafana config, edit `grafana/grafana.ini` and run `make grafana-restart`.
+No rebuild is needed. `admin_user` and `admin_password` only apply the first time
+Grafana starts with an empty data volume.
+
+To change the look, edit `grafana/custom.css`, run `make grafana-restart` and hard-refresh
+the page (Cmd/Ctrl+Shift+R), since browsers cache the file for up to an hour. After
+bumping the Grafana version, check that the styles still apply.
+
+To change the Yamcs connection, edit `grafana/provisioning/datasources/yamcs.yaml`. For
+a Maven-run Yamcs on your machine, override the address instead:
+`YAMCS_ADDRESS=host.docker.internal:8090 make grafana-up`.
+
+If port 3000 is taken, use `GRAFANA_PORT=3001 make grafana-up`.
+
+Dashboards and users are kept in the `grafana-data` Docker volume across restarts.
+Plugins installed from the Grafana UI are not; add those to `grafana/Dockerfile`.
+
 ### Tests
 
     make test                # pytest on src/test/python in a container
     make test ARGS="-k skyfield -v"
-    make smoke-test          # up + send 10 packets via sim-mqtt + check Yamcs counted them
+    make smoke-test          # Mosquitto + Yamcs, send 10 packets via sim-mqtt + check Yamcs counted them
 
 ### Housekeeping
 
