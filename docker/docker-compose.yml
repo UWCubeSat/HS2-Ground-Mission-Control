@@ -80,6 +80,8 @@ services:
       - ./grafana/custom.css:/usr/share/grafana/public/custom.css:ro
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
       - ./grafana/provisioning/plugins:/etc/grafana/provisioning/plugins:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
       # Users, dashboards and other state created in the UI.
       - grafana-data:/var/lib/grafana
     healthcheck:

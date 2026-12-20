@@ -1,0 +1,14 @@
+# Loads every .json file in grafana/dashboards/. Subfolders become Grafana folders.
+apiVersion: 1
+
+providers:
+  - name: repo
+    type: file
+    # Pick up added, changed and deleted files without a restart.
+    updateIntervalSeconds: 10
+    # Keep the files in the repo as the source of truth: the UI can't overwrite these
+    # dashboards, it offers the JSON to copy back into the file instead.
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/dashboards
+      foldersFromFilesStructure: true

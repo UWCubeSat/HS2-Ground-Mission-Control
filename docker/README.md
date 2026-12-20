@@ -22,7 +22,8 @@ Run everything from this folder. `make` on its own lists all targets.
 | `grafana/Dockerfile` | Grafana image with the [JAOPS Yamcs plugin](https://grafana.com/grafana/plugins/jaops-yamcs-app/) installed; both versions are pinned here |
 | `grafana/grafana.ini` | Grafana config, meant to be edited |
 | `grafana/custom.css` | UW purple and gold colors on Grafana's dark theme |
-| `grafana/provisioning/` | Yamcs datasource and plugin setup, loaded when Grafana starts |
+| `grafana/dashboards/` | Drop dashboard `.json` files here to load them into Grafana |
+| `grafana/provisioning/` | Yamcs datasource, plugin and dashboard-folder setup, loaded when Grafana starts |
 | `python/Dockerfile`, `python/requirements.txt` | Python 3.11 image for the simulators and pytest |
 | `../mosquitto/config/mosquitto.conf` | Broker config, shared with non-Docker use (anonymous, port 1883, persistent sessions) |
 
@@ -97,6 +98,28 @@ password on first login. The `Yamcs` datasource is already connected to the `myp
 realtime processor. To plot telemetry, add a panel, choose the `Yamcs` datasource and
 type part of a parameter name, e.g. `HS2` for `/HS2/temperature`. The parameter list only
 shows the first 100 matches, so before you type it contains only `FlightComputer` entries.
+
+#### Loading dashboards from the repo
+
+Put a dashboard `.json` file in `grafana/dashboards/`. Grafana loads it within about 10
+seconds, no restart needed, and picks up later edits the same way. Subfolders become
+Grafana folders. If a dashboard doesn't appear, look for an error in `make grafana-logs`.
+
+To get the file for a dashboard you built in the UI, open it and choose the export icon >
+Export as code > Download file. Leave "Share dashboard with another instance" off so it
+stays linked to the `Yamcs` datasource.
+
+Dashboards loaded this way can't be saved from the UI. To change one, edit it in Grafana,
+then copy the JSON it offers into the file. Two things to watch for:
+
+* A file replaces any dashboard in Grafana with the same ID, including the one it was
+  exported from.
+* Deleting the file deletes the dashboard from Grafana too.
+
+`hs2-dashboard.json` opens first when you go to Grafana. To use another dashboard, set
+`home_page` in `grafana/grafana.ini` to `/d/<dashboard ID>` and run `make grafana-restart`.
+
+#### Configuration
 
 To change the Grafana config, edit `grafana/grafana.ini` and run `make grafana-restart`.
 No rebuild is needed. `admin_user` and `admin_password` only apply the first time

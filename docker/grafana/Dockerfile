@@ -1,6 +1,6 @@
 # Grafana with the JAOPS Yamcs plugin (datasource + commanding/alarms/links panels).
-# Only the plugin is baked in. grafana.ini, custom.css and provisioning/ are mounted at run time
-# (see docker-compose.yml), so config edits need a restart but no rebuild.
+# Only the plugin is baked in. grafana.ini, custom.css, provisioning/ and dashboards/ are
+# mounted at run time (see docker-compose.yml), so editing them needs no rebuild.
 ARG GRAFANA_VERSION=13.3.3
 FROM grafana/grafana:${GRAFANA_VERSION}
 
