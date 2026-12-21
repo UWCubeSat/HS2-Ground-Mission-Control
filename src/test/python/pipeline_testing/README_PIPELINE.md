@@ -11,7 +11,7 @@ End-to-end validation and simulation tools for the F Prime → XTCE → Yamcs pi
 | `validate_xtce.py` | Validates an XTCE XML file (well-formedness, sections, refs, duplicates) |
 | `test_simulator.py` | Sends binary CCSDS-framed telemetry packets to Yamcs over UDP |
 | `hs2_mission.xml` | Minimal but realistic XTCE file matching the simulator packet layout |
-| `test_pipeline.py` | pytest suite (39 tests covering validator + simulator) |
+| `test_pipeline.py` | pytest suite (47 tests covering validator + simulator) |
 | `requirements_pipeline.txt` | Python dependencies |
 
 ---
@@ -51,7 +51,7 @@ Example output:
   [PASS] ✓ Container parameterRefs
   [PASS] ✓ Parameter type refs
   [PASS] ✓ Argument type refs
-  [PASS] ✓ Element counts         7 parameters, 2 commands, 1 sequence containers.
+  [PASS] ✓ Element counts         7 parameters, 2 commands, 1 sequence containers, 1 space systems.
 ============================================================
   Overall: ALL CHECKS PASSED
 ============================================================
@@ -93,7 +93,7 @@ python test_simulator.py --host 127.0.0.1 --port 10015 --rate 2 --count 50 --ver
 python -m pytest test_pipeline.py -v
 ```
 
-Expected: **39 passed**
+Expected: **47 passed**
 
 Test classes:
 - `TestWellFormedXML` — malformed, empty, non-XML inputs
@@ -102,6 +102,7 @@ Test classes:
 - `TestDuplicateParameters` — duplicate parameter and command names
 - `TestParameterRefs` — broken parameterRef and parameterTypeRef links
 - `TestFullValidation` — end-to-end validate() against real hs2_mission.xml
+- `TestNestedSpaceSystems` — per-SpaceSystem duplicates and absolute/relative references, as written by `fprime_to_xtce.py`
 - `TestPacketEncoding` — size, roundtrip, big-endian, edge values
 - `TestTelemetryGenerators` — value ranges for temperature/voltage/status
 - `TestUDPTransmission` — live loopback UDP send/receive with packet inspection

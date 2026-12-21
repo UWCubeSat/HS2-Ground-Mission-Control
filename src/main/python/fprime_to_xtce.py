@@ -4,6 +4,10 @@ fprime_to_xtce.py
 Converts F Prime deployment dictionary JSON files into XTCE XML
 compatible with Yamcs mission database loading.
 
+Each dotted F Prime name ("CdhCore.cmdDisp.CMD_NO_OP") is placed in nested
+SpaceSystems (/<deployment>/CdhCore/cmdDisp/CMD_NO_OP), which Yamcs shows as
+folders. Shared types stay in the root SpaceSystem.
+
 Usage:
     python fprime_to_xtce.py --input dictionary.json --output mission.xml
     python fprime_to_xtce.py --input dictionary.json --output mission.xml --validate --verbose
@@ -697,49 +701,119 @@ def _safe_param_name(name: str) -> str:
     return name.replace(".", "_").replace(" ", "_").replace("-", "_")
 
 
-def _add_telemetry_meta(
-    space_system: ET.Element,
-    dictionary: FPrimeDictionary,
-) -> None:
-    tlm_meta = ET.SubElement(space_system, _xtce("TelemetryMetaData"))
+# ---------------------------------------------------------------------------
+# SpaceSystem tree
+# ---------------------------------------------------------------------------
+#
+# F Prime names commands, channels and events "<module>.<instance>.<NAME>",
+# e.g. "CdhCore.cmdDisp.CMD_NO_OP". Each dotted prefix becomes a nested
+# <SpaceSystem>, so Yamcs shows them as folders: /<deployment>/CdhCore/cmdDisp/
+# holds CMD_NO_OP. Shared parameter and argument types stay in the root
+# SpaceSystem, and items in nested systems refer to them by absolute path.
 
-    # ParameterTypeSet
-    type_set = ET.SubElement(tlm_meta, _xtce("ParameterTypeSet"))
+# XTCE fixes the order of these children (only the elements written here).
+_CHILD_ORDER: dict[str, tuple[str, ...]] = {
+    "SpaceSystem": ("Header", "TelemetryMetaData", "CommandMetaData", "SpaceSystem"),
+    "TelemetryMetaData": ("ParameterTypeSet", "ParameterSet", "ContainerSet"),
+    "CommandMetaData": ("ArgumentTypeSet", "MetaCommandSet"),
+}
+
+
+def _local_tag(el: ET.Element) -> str:
+    return el.tag.rpartition("}")[2]
+
+
+def _child(parent: ET.Element, tag: str) -> ET.Element:
+    """Return parent's <tag> child, creating it in XTCE schema order if missing."""
+    existing = parent.find(_xtce(tag))
+    if existing is not None:
+        return existing
+    order = _CHILD_ORDER[_local_tag(parent)]
+    rank = order.index(tag)
+    index = next(
+        (i for i, sibling in enumerate(parent) if order.index(_local_tag(sibling)) > rank),
+        len(parent),
+    )
+    el = ET.Element(_xtce(tag))
+    parent.insert(index, el)
+    return el
+
+
+def split_qualified_name(name: str) -> tuple[tuple[str, ...], str]:
+    """Split 'CdhCore.cmdDisp.CMD_NO_OP' into (('CdhCore', 'cmdDisp'), 'CMD_NO_OP')."""
+    parts = [_safe_param_name(part) for part in name.split(".") if part]
+    if not parts:
+        return (), _safe_param_name(name)
+    return tuple(parts[:-1]), parts[-1]
+
+
+class _SpaceSystemTree:
+    """Creates nested <SpaceSystem> elements under the root as they are needed."""
+
+    def __init__(self, root: ET.Element) -> None:
+        self.root = root
+        self._systems: dict[tuple[str, ...], ET.Element] = {(): root}
+
+    def get(self, path: tuple[str, ...]) -> ET.Element:
+        system = self._systems.get(path)
+        if system is None:
+            # Nested systems come last among a SpaceSystem's children.
+            system = ET.SubElement(self.get(path[:-1]), _xtce("SpaceSystem"), {"name": path[-1]})
+            self._systems[path] = system
+        return system
+
+    def type_ref(self, path: tuple[str, ...], type_name: str) -> str:
+        """Reference a root-level type from the SpaceSystem at path."""
+        if not path:
+            return type_name
+        return f"/{self.root.get('name')}/{type_name}"
+
+    def __len__(self) -> int:
+        return len(self._systems)
+
+
+def _add_telemetry_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) -> None:
+    # Shared ParameterTypeSet in the root
+    type_set = _child(_child(tree.root, "TelemetryMetaData"), "ParameterTypeSet")
     _add_telemetry_parameter_types(type_set, dictionary.telemetry, dictionary.events)
 
-    # ParameterSet
-    param_set = ET.SubElement(tlm_meta, _xtce("ParameterSet"))
-    seen: set[str] = set()
+    seen: set[tuple[tuple[str, ...], str]] = set()
+
+    def add_parameter(
+        path: tuple[str, ...], pname: str, fprime_type: FPrimeType, description: str
+    ) -> bool:
+        if (path, pname) in seen:
+            return False
+        seen.add((path, pname))
+        tlm_meta = _child(tree.get(path), "TelemetryMetaData")
+        p = ET.SubElement(_child(tlm_meta, "ParameterSet"), _xtce("Parameter"))
+        p.set("name", pname)
+        p.set("parameterTypeRef", tree.type_ref(path, _xtce_type_name(fprime_type)))
+        if description:
+            desc = ET.SubElement(p, _xtce("LongDescription"))
+            desc.text = description
+        return True
 
     for tlm in dictionary.telemetry:
-        pname = _safe_param_name(tlm.name)
-        if pname in seen:
-            logger.warning("Duplicate telemetry parameter name '%s', skipping", pname)
-            continue
-        seen.add(pname)
-        p = ET.SubElement(param_set, _xtce("Parameter"))
-        p.set("name", pname)
-        p.set("parameterTypeRef", _xtce_type_name(tlm.fprime_type))
-        if tlm.description:
-            desc = ET.SubElement(p, _xtce("LongDescription"))
-            desc.text = tlm.description
+        path, pname = split_qualified_name(tlm.name)
+        if not add_parameter(path, pname, tlm.fprime_type, tlm.description):
+            logger.warning("Duplicate telemetry parameter name '%s', skipping", tlm.name)
 
     for evt in dictionary.events:
+        path, ename = split_qualified_name(evt.name)
         for ep in evt.params:
-            epname = _safe_param_name(f"{evt.name}_{ep.name}")
-            if epname in seen:
-                continue
-            seen.add(epname)
-            p = ET.SubElement(param_set, _xtce("Parameter"))
-            p.set("name", epname)
-            p.set("parameterTypeRef", _xtce_type_name(ep.fprime_type))
+            add_parameter(path, _safe_param_name(f"{ename}_{ep.name}"), ep.fprime_type, "")
 
-    # ContainerSet — one sequence container per telemetry channel
-    container_set = ET.SubElement(tlm_meta, _xtce("ContainerSet"))
+    # ContainerSet — one sequence container per telemetry channel, next to its parameter
+    containers: set[tuple[tuple[str, ...], str]] = set()
     for tlm in dictionary.telemetry:
-        pname = _safe_param_name(tlm.name)
+        path, pname = split_qualified_name(tlm.name)
         container_name = f"{pname}_Container"
-        sc = ET.SubElement(container_set, _xtce("SequenceContainer"))
+        if (path, container_name) in containers:
+            continue
+        containers.add((path, container_name))
+        tlm_meta = _child(tree.get(path), "TelemetryMetaData")
+        sc = ET.SubElement(_child(tlm_meta, "ContainerSet"), _xtce("SequenceContainer"))
         sc.set("name", container_name)
         if tlm.description:
             ld = ET.SubElement(sc, _xtce("LongDescription"))
@@ -751,32 +825,26 @@ def _add_telemetry_meta(
     logger.info(
         "Built TelemetryMetaData: %d parameters, %d containers",
         len(seen),
-        len(dictionary.telemetry),
+        len(containers),
     )
 
 
-def _add_command_meta(
-    space_system: ET.Element,
-    dictionary: FPrimeDictionary,
-) -> None:
-    cmd_meta = ET.SubElement(space_system, _xtce("CommandMetaData"))
-
-    # ArgumentTypeSet
-    arg_type_set = ET.SubElement(cmd_meta, _xtce("ArgumentTypeSet"))
+def _add_command_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) -> None:
+    # Shared ArgumentTypeSet in the root
+    arg_type_set = _child(_child(tree.root, "CommandMetaData"), "ArgumentTypeSet")
     _add_argument_types(arg_type_set, dictionary.commands)
 
-    # MetaCommandSet
-    meta_cmd_set = ET.SubElement(cmd_meta, _xtce("MetaCommandSet"))
-    seen: set[str] = set()
+    seen: set[tuple[tuple[str, ...], str]] = set()
 
     for cmd in dictionary.commands:
-        cname = _safe_param_name(cmd.name)
-        if cname in seen:
-            logger.warning("Duplicate command name '%s', skipping", cname)
+        path, cname = split_qualified_name(cmd.name)
+        if (path, cname) in seen:
+            logger.warning("Duplicate command name '%s', skipping", cmd.name)
             continue
-        seen.add(cname)
+        seen.add((path, cname))
 
-        mc = ET.SubElement(meta_cmd_set, _xtce("MetaCommand"))
+        cmd_meta = _child(tree.get(path), "CommandMetaData")
+        mc = ET.SubElement(_child(cmd_meta, "MetaCommandSet"), _xtce("MetaCommand"))
         mc.set("name", cname)
         mc.set("abstract", "false")
 
@@ -804,7 +872,7 @@ def _add_command_meta(
             for p in cmd.params:
                 arg = ET.SubElement(arg_list, _xtce("Argument"))
                 arg.set("name", _safe_param_name(p.name))
-                arg.set("argumentTypeRef", _arg_type_ref(p.fprime_type))
+                arg.set("argumentTypeRef", tree.type_ref(path, _arg_type_ref(p.fprime_type)))
                 if p.description:
                     ld = ET.SubElement(arg, _xtce("LongDescription"))
                     ld.text = p.description
@@ -852,8 +920,10 @@ def _make_root(deployment_name: str) -> ET.Element:
 
 def build_xtce(dictionary: FPrimeDictionary) -> ET.Element:
     root = _make_root(dictionary.deployment_name)
-    _add_telemetry_meta(root, dictionary)
-    _add_command_meta(root, dictionary)
+    tree = _SpaceSystemTree(root)
+    _add_telemetry_meta(tree, dictionary)
+    _add_command_meta(tree, dictionary)
+    logger.info("Built %d SpaceSystems under /%s", len(tree), root.get("name"))
     return root
 
 
@@ -877,6 +947,44 @@ def write_xml(root: ET.Element, output_path: Path) -> None:
 # Validation
 # ---------------------------------------------------------------------------
 
+def _space_systems(root: ET.Element) -> list[tuple[str, ET.Element]]:
+    """Return (qualified path, element) for the root and every nested SpaceSystem."""
+    systems: list[tuple[str, ET.Element]] = []
+
+    def walk(system: ET.Element, path: str) -> None:
+        systems.append((path, system))
+        for child in system.findall(_xtce("SpaceSystem")):
+            walk(child, f"{path}/{child.get('name', '')}")
+
+    walk(root, f"/{root.get('name', '')}")
+    return systems
+
+
+def _own_elements(system: ET.Element) -> list[ET.Element]:
+    """Elements that belong to this SpaceSystem, not to SpaceSystems nested in it."""
+    own: list[ET.Element] = []
+    stack = [child for child in system if child.tag != _xtce("SpaceSystem")]
+    while stack:
+        el = stack.pop()
+        own.append(el)
+        stack.extend(el)
+    return own
+
+
+def _qualify(ref: str, system_path: str) -> str:
+    """Turn an XTCE name reference into a qualified name, as seen from system_path."""
+    if ref.startswith("/"):
+        return ref
+    parts = system_path.strip("/").split("/")
+    *steps, name = ref.split("/")
+    for step in steps:
+        if step == "..":
+            parts = parts[:-1]
+        elif step != ".":
+            parts.append(step)
+    return "/" + "/".join([*parts, name])
+
+
 def validate_xtce(path: Path) -> bool:
     from xml.etree import ElementTree as _ET
 
@@ -899,102 +1007,102 @@ def validate_xtce(path: Path) -> bool:
         )
         ok = False
 
-    # Check for duplicate parameter names
-    param_names: list[str] = [
-        el.get("name", "")
-        for el in root.iter(_xtce("Parameter"))
-    ]
-    duplicates = {n for n in param_names if param_names.count(n) > 1}
-    if duplicates:
-        logger.error("Duplicate parameter names detected: %s", duplicates)
-        ok = False
+    systems = [(sys_path, _own_elements(system)) for sys_path, system in _space_systems(root)]
 
-    # Check for duplicate MetaCommand names
-    cmd_names: list[str] = [
-        el.get("name", "")
-        for el in root.iter(_xtce("MetaCommand"))
-    ]
-    dup_cmds = {n for n in cmd_names if cmd_names.count(n) > 1}
-    if dup_cmds:
-        logger.error("Duplicate MetaCommand names detected: %s", dup_cmds)
-        ok = False
-
-        # Collect defined parameter and argument types
-    parameter_types = {
-        el.get("name")
-        for el in root.iter()
-        if el.tag.startswith(f"{{{XTCE_NS}}}")
-        and el.tag.endswith("ParameterType")
+    # Collect qualified names. Names only need to be unique within one SpaceSystem.
+    defined: dict[str, list[str]] = {
+        "Parameter": [],
+        "MetaCommand": [],
+        "ParameterType": [],
+        "ArgumentType": [],
     }
+    for sys_path, elements in systems:
+        for el in elements:
+            tag = _local_tag(el)
+            if tag in ("Parameter", "MetaCommand"):
+                kind = tag
+            elif tag.endswith("ParameterType"):
+                kind = "ParameterType"
+            elif tag.endswith("ArgumentType"):
+                kind = "ArgumentType"
+            else:
+                continue
+            defined[kind].append(f"{sys_path}/{el.get('name', '')}")
 
-    argument_types = {
-        el.get("name")
-        for el in root.iter()
-        if el.tag.startswith(f"{{{XTCE_NS}}}")
-        and el.tag.endswith("ArgumentType")
-    }
-
-    # Validate telemetry parameter references
-    for param in root.iter(_xtce("Parameter")):
-        ref = param.get("parameterTypeRef")
-        if not ref or ref not in parameter_types:
-            logger.error(
-                "Parameter '%s' references undefined type '%s'",
-                param.get("name"),
-                ref,
-            )
+    for kind, label in (("Parameter", "parameter"), ("MetaCommand", "MetaCommand")):
+        names = defined[kind]
+        duplicates = {n for n in names if names.count(n) > 1}
+        if duplicates:
+            logger.error("Duplicate %s names detected: %s", label, sorted(duplicates))
             ok = False
 
-    # Validate command argument references
-    for arg in root.iter(_xtce("Argument")):
-        ref = arg.get("argumentTypeRef")
-        if not ref or ref not in argument_types:
-            logger.error(
-                "Argument '%s' references undefined type '%s'",
-                arg.get("name"),
-                ref,
-            )
-            ok = False
+    parameters = set(defined["Parameter"])
+    parameter_types = set(defined["ParameterType"])
+    argument_types = set(defined["ArgumentType"])
 
-    # Validate nested array and struct type references
-    for el in root.iter():
-        if el.tag in (
-            _xtce("ArrayParameterType"),
-            _xtce("AggregateParameterType"),
-        ):
-            valid_types = parameter_types
-        elif el.tag in (
-            _xtce("ArrayArgumentType"),
-            _xtce("AggregateArgumentType"),
-        ):
-            valid_types = argument_types
-        else:
-            continue
+    def resolves(ref: str | None, sys_path: str, valid: set[str]) -> bool:
+        return bool(ref) and _qualify(ref, sys_path) in valid
 
-        if el.tag in (
-            _xtce("ArrayParameterType"),
-            _xtce("ArrayArgumentType"),
-        ):
-            ref = el.get("arrayTypeRef")
-            if not ref or ref not in valid_types:
-                logger.error(
-                    "Array type '%s' references undefined element type '%s'",
-                    el.get("name"),
-                    ref,
-                )
-                ok = False
+    for sys_path, elements in systems:
+        for el in elements:
+            tag = _local_tag(el)
 
-        else:
-            for member in el.findall(_xtce("MemberList") + "/" + _xtce("Member")):
-                ref = member.get("typeRef")
-                if not ref or ref not in valid_types:
+            # Telemetry parameter and container references
+            if tag == "Parameter":
+                ref = el.get("parameterTypeRef")
+                if not resolves(ref, sys_path, parameter_types):
                     logger.error(
-                        "Struct '%s' member '%s' references undefined type '%s'",
+                        "Parameter '%s/%s' references undefined type '%s'",
+                        sys_path,
                         el.get("name"),
-                        member.get("name"),
                         ref,
                     )
                     ok = False
+            elif tag == "ParameterRefEntry":
+                ref = el.get("parameterRef")
+                if not resolves(ref, sys_path, parameters):
+                    logger.error(
+                        "Container entry in '%s' references undefined parameter '%s'",
+                        sys_path,
+                        ref,
+                    )
+                    ok = False
+
+            # Command argument references
+            elif tag == "Argument":
+                ref = el.get("argumentTypeRef")
+                if not resolves(ref, sys_path, argument_types):
+                    logger.error(
+                        "Argument '%s' in '%s' references undefined type '%s'",
+                        el.get("name"),
+                        sys_path,
+                        ref,
+                    )
+                    ok = False
+
+            # Nested array and struct type references
+            elif tag in ("ArrayParameterType", "ArrayArgumentType"):
+                valid = parameter_types if tag == "ArrayParameterType" else argument_types
+                ref = el.get("arrayTypeRef")
+                if not resolves(ref, sys_path, valid):
+                    logger.error(
+                        "Array type '%s' references undefined element type '%s'",
+                        el.get("name"),
+                        ref,
+                    )
+                    ok = False
+            elif tag in ("AggregateParameterType", "AggregateArgumentType"):
+                valid = parameter_types if tag == "AggregateParameterType" else argument_types
+                for member in el.findall(_xtce("MemberList") + "/" + _xtce("Member")):
+                    ref = member.get("typeRef")
+                    if not resolves(ref, sys_path, valid):
+                        logger.error(
+                            "Struct '%s' member '%s' references undefined type '%s'",
+                            el.get("name"),
+                            member.get("name"),
+                            ref,
+                        )
+                        ok = False
 
     if ok:
         logger.info("Validation passed.")
