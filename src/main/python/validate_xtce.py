@@ -264,6 +264,8 @@ def check_type_refs(root: ET.Element) -> tuple[bool, str]:
         "BinaryParameterType",
         "ArrayParameterType",
         "AggregateParameterType",
+        "AbsoluteTimeParameterType",
+        "RelativeTimeParameterType",
     )
     defined_types, broken = _check_refs(root, "Parameter", "parameterTypeRef", type_tags)
 
@@ -282,6 +284,9 @@ def check_argument_type_refs(root: ET.Element) -> tuple[bool, str]:
         "BooleanArgumentType",
         "ArrayArgumentType",
         "AggregateArgumentType",
+        "BinaryArgumentType",
+        "AbsoluteTimeArgumentType",
+        "RelativeTimeArgumentType",
     )
     defined_types, broken = _check_refs(root, "Argument", "argumentTypeRef", arg_type_tags)
 
