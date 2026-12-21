@@ -7,3 +7,5 @@
 !mosquitto/yamcs-mqtt-0.2.2-hs2.patch
 !src/main/java
 !src/main/yamcs
+# SDLS key is mounted at runtime, never baked into the image.
+src/main/yamcs/etc/sdls-presharedkey-256bit

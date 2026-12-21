@@ -41,6 +41,16 @@ the patch. Skipping it fails the build with `Could not find artifact org.yamcs:y
 
 The changes are also kept on the `hs2-persistent-session` branch of our `yamcs-mqtt` fork.
 
+### Generate the SDLS key
+
+The `tc_frames` link in [yamcs.myproject.yaml](src/main/yamcs/etc/yamcs.myproject.yaml) reads a 32-byte
+AES-256 pre-shared key from `src/main/yamcs/etc/sdls-presharedkey-256bit`. The key is gitignored and
+never committed, so generate one for local development (Docker's `make yamcs-up` does this automatically):
+
+```bash
+make -C docker sdls-key
+```
+
 ## Running
 
 Run these commands from the repository root. Start Mosquitto first if you are using the default MQTT link.
