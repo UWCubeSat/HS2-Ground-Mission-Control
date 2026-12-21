@@ -14,6 +14,9 @@ GRAFANA_PORT   ?= 3000
 export GRAFANA_PORT
 SMOKE_COUNT    ?= 10
 
+# Local development key for the SDLS tc_frames link. Gitignored, never committed.
+SDLS_KEY       ?= ../src/main/yamcs/etc/sdls-presharedkey-256bit
+
 # Extra flags for the simulator / pytest targets, e.g. make sim-mqtt ARGS="--rate 5 --verbose"
 ARGS ?=
 
@@ -25,7 +28,7 @@ define print_message
 endef
 
 .PHONY: help all up down clean status logs \
-        yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
+        sdls-key yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
         mosquitto-up mosquitto-down mosquitto-logs mqtt-link-reset \
         grafana-up grafana-down grafana-restart grafana-logs grafana-shell \
         sim-mqtt sim-udp test smoke-test build
@@ -60,7 +63,21 @@ logs: ## follow logs from all running containers
 
 ##@ Yamcs
 
-yamcs-up: ## build and start Yamcs in the background (waits until the web UI answers)
+sdls-key: ## generate a random SDLS pre-shared key for local dev if one is missing
+	@if [ -f "$(SDLS_KEY)" ]; then \
+	  if [ "$$(wc -c < "$(SDLS_KEY)")" -ne 32 ]; then \
+	    printf "\033[31m%s\033[0m\n" "Existing $(SDLS_KEY) is not 32 bytes; refusing to overwrite it. Replace it with a raw 32-byte key or remove it to generate one."; \
+	    exit 1; \
+	  fi; \
+	else \
+	  umask 077; \
+	  mkdir -p "$$(dirname "$(SDLS_KEY)")"; \
+	  head -c 32 /dev/urandom > "$(SDLS_KEY)"; \
+	  chmod 600 "$(SDLS_KEY)"; \
+	  printf "\033[33m%s\033[0m\n" "Generated $(SDLS_KEY) (gitignored; do not commit)"; \
+	fi
+
+yamcs-up: sdls-key ## build and start Yamcs in the background (waits until the web UI answers)
 	$(call print_message,36,Building and starting Yamcs (first build downloads Maven deps and takes a few minutes)...)
 	$(COMPOSE) up -d --build --wait --wait-timeout 300 yamcs
 	$(call print_message,32,Yamcs is up: $(YAMCS_URL))

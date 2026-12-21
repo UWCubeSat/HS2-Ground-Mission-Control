@@ -72,10 +72,17 @@ localhost:1883, so a Maven-run Yamcs can use it too.
 ### 3. Yamcs
 
     make yamcs-up            # build image, start, wait for the web UI
+    make sdls-key            # generate the local SDLS key (yamcs-up does this if missing)
     make yamcs-logs
     make yamcs-restart       # rebuild after editing config, MDB or Java code
     make yamcs-shell
     make yamcs-down
+
+Yamcs needs `src/main/yamcs/etc/sdls-presharedkey-256bit` for the encrypted `tc_frames` link. The
+file is gitignored and generated with 32 random bytes by `make sdls-key`; `make yamcs-up` (and
+`make all` / `make smoke-test`) run it automatically if the key is missing. It is mounted into the
+container read-only rather than baked into the image. For a shared or deployed instance, provide
+your own key at that path instead of generating one.
 
 The container sets `MQTT_BROKER=tcp://mosquitto:1883` for the `tmtc` link. To use
 another broker, override it: `MQTT_BROKER=tcp://host.docker.internal:1883 make yamcs-up`.
