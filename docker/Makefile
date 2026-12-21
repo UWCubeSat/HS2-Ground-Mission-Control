@@ -28,7 +28,7 @@ define print_message
 endef
 
 .PHONY: help all up down clean status logs \
-        sdls-key yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
+        yamcs-mqtt-install sdls-key yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
         mosquitto-up mosquitto-down mosquitto-logs mqtt-link-reset \
         grafana-up grafana-down grafana-restart grafana-logs grafana-shell \
         sim-mqtt sim-udp test smoke-test build
@@ -62,6 +62,15 @@ logs: ## follow logs from all running containers
 	$(COMPOSE_ALL) logs -f
 
 ##@ Yamcs
+
+# Host `./mvnw` runs need org.yamcs:yamcs-mqtt:0.2.2-hs2 in ~/.m2. The Yamcs image
+# builds it (clone + inline patch + mvn install) while compiling, so copy it out of there.
+yamcs-mqtt-install: ## copy the patched yamcs-mqtt from the Yamcs image into ~/.m2 (for host ./mvnw runs)
+	$(COMPOSE) build yamcs
+	@mkdir -p "$(HOME)/.m2/repository/org/yamcs"
+	docker run --rm --entrypoint tar hs2-gmc-yamcs -C /root/.m2/repository/org/yamcs -cf - yamcs-mqtt \
+	  | tar -xf - -C "$(HOME)/.m2/repository/org/yamcs"
+	@printf "\033[32m%s\033[0m\n" "Installed yamcs-mqtt-0.2.2-hs2 into $(HOME)/.m2"
 
 sdls-key: ## generate a random SDLS pre-shared key for local dev if one is missing
 	@if [ -f "$(SDLS_KEY)" ]; then \

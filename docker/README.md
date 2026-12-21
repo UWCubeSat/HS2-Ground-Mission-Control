@@ -18,14 +18,15 @@ Run everything from this folder. `make` on its own lists all targets.
 |------|---------|
 | `docker-compose.yml` | Services: `yamcs`, `mosquitto`, `grafana`, `sim-mqtt`, `sim-skyfield`, `sim-udp`, `pytest` |
 | `Makefile` | The commands below |
-| `yamcs/Dockerfile` | Yamcs image: Maven + Java 17, builds the patched yamcs-mqtt with `../mosquitto/install-yamcs-mqtt.sh`, compiles the project and runs `mvn yamcs:run` |
+| `yamcs/Dockerfile` | Yamcs image: Maven + Java 17, builds the patched yamcs-mqtt with `yamcs/install-yamcs-mqtt.sh`, compiles the project and runs `mvn yamcs:run` |
+| `yamcs/install-yamcs-mqtt.sh`, `yamcs/yamcs-mqtt-0.2.2-hs2.patch` | Builds `org.yamcs:yamcs-mqtt:0.2.2-hs2` (not on Maven Central): clone upstream 0.2.2, apply the patch, `mvn install` |
 | `grafana/Dockerfile` | Grafana image with the [JAOPS Yamcs plugin](https://grafana.com/grafana/plugins/jaops-yamcs-app/) installed; both versions are pinned here |
 | `grafana/grafana.ini` | Grafana config, meant to be edited |
 | `grafana/custom.css` | UW purple and gold colors on Grafana's dark theme |
 | `grafana/dashboards/` | Drop dashboard `.json` files here to load them into Grafana |
 | `grafana/provisioning/` | Yamcs datasource, plugin and dashboard-folder setup, loaded when Grafana starts |
 | `python/Dockerfile`, `python/requirements.txt` | Python 3.11 image for the simulators and pytest |
-| `../mosquitto/config/mosquitto.conf` | Broker config, shared with non-Docker use (anonymous, port 1883, persistent sessions) |
+| `mosquitto/config/mosquitto.conf` | Broker config mounted into the `mosquitto` service (anonymous, port 1883, persistent sessions) |
 
 ## Common commands
 
@@ -72,6 +73,7 @@ localhost:1883, so a Maven-run Yamcs can use it too.
 ### 3. Yamcs
 
     make yamcs-up            # build image, start, wait for the web UI
+    make yamcs-mqtt-install  # copy the patched yamcs-mqtt from the image into ~/.m2 for host ./mvnw runs
     make sdls-key            # generate the local SDLS key (yamcs-up does this if missing)
     make yamcs-logs
     make yamcs-restart       # rebuild after editing config, MDB or Java code

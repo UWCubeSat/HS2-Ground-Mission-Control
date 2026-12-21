@@ -32,12 +32,15 @@ The Maven wrapper downloads Maven on first use. On Windows, use `mvnw.cmd` in pl
 added. Maven Central only has 0.2.2, so install the patched build once per machine before compiling:
 
 ```bash
-./mosquitto/install-yamcs-mqtt.sh
+make -C docker yamcs-mqtt-install
 ```
 
-The script clones upstream `yamcs-mqtt-0.2.2` into a temp directory, applies
-`mosquitto/yamcs-mqtt-0.2.2-hs2.patch`, and runs `./mvnw install`. Re-run it after pulling changes to
-the patch. Skipping it fails the build with `Could not find artifact org.yamcs:yamcs-mqtt:jar:0.2.2-hs2`.
+The target builds the Yamcs image, which runs
+[docker/yamcs/install-yamcs-mqtt.sh](docker/yamcs/install-yamcs-mqtt.sh): it clones upstream
+`yamcs-mqtt-0.2.2`, applies [docker/yamcs/yamcs-mqtt-0.2.2-hs2.patch](docker/yamcs/yamcs-mqtt-0.2.2-hs2.patch)
+and runs `./mvnw install`, then copies the resulting artifact into `~/.m2`. Re-run it after pulling
+changes to the patch. Skipping it fails the build with
+`Could not find artifact org.yamcs:yamcs-mqtt:jar:0.2.2-hs2`.
 
 The changes are also kept on the `hs2-persistent-session` branch of our `yamcs-mqtt` fork.
 
