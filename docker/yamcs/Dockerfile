@@ -9,11 +9,12 @@ RUN apt-get update \
 WORKDIR /yamcs
 
 # pom.xml needs the patched org.yamcs:yamcs-mqtt:0.2.2-hs2, which is not on Maven
-# Central. Build it with the same script used outside Docker.
+# Central. install-yamcs-mqtt.sh clones upstream, applies the patch and mvn-installs it.
+# Copied under docker/yamcs/ so the script finds the patch next to itself, as in the repo.
 COPY pom.xml mvnw ./
 COPY .mvn ./.mvn
-COPY mosquitto/install-yamcs-mqtt.sh mosquitto/yamcs-mqtt-0.2.2-hs2.patch ./mosquitto/
-RUN bash mosquitto/install-yamcs-mqtt.sh
+COPY docker/yamcs/install-yamcs-mqtt.sh docker/yamcs/yamcs-mqtt-0.2.2-hs2.patch ./docker/yamcs/
+RUN bash docker/yamcs/install-yamcs-mqtt.sh
 
 # Resolve dependencies in their own layer so source/config edits rebuild in seconds.
 RUN mvn -B -q dependency:go-offline

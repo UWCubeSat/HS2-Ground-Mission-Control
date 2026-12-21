@@ -61,7 +61,7 @@ services:
     ports:
       - "1883:1883"
     volumes:
-      - ../mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/config:/mosquitto/config:ro
       # Docker-managed volume, so the container's mosquitto user (uid 1883)
       # owns it and no root/1883-owned folders end up in the repo.
       - mosquitto-data:/mosquitto/data
