@@ -12,7 +12,7 @@ compatible with Yamcs mission database loading.
 | `fprime_to_xtce.py` | Main converter script |
 | `sample_dictionary.json` | Sample F Prime JSON input |
 | `example_mission.xml` | Generated XTCE output from the sample |
-| `test_fprime_to_xtce.py` | pytest test suite (33 tests) |
+| `test_fprime_to_xtce.py` | pytest test suite (47 tests) |
 | `requirements.txt` | Python dependencies |
 
 ---
@@ -70,7 +70,7 @@ python fprime_to_xtce.py --input dictionary.json --output mission.xml --validate
 python -m pytest test_fprime_to_xtce.py -v
 ```
 
-Expected: **33 passed**
+Expected: **47 passed**
 
 ---
 
@@ -93,20 +93,32 @@ Expected: **33 passed**
 
 ### XTCE Structure Generated
 
+F Prime names such as `CdhCore.cmdDisp.CMD_NO_OP` are split on the dots. Each
+prefix becomes a nested `SpaceSystem`, so Yamcs shows one folder per module and
+component instance (`/<deployment>/CdhCore/cmdDisp/CMD_NO_OP`). Names without a
+dot stay in the root.
+
 ```
-SpaceSystem
+SpaceSystem <deployment>
 ├── Header
 ├── TelemetryMetaData
-│   ├── ParameterTypeSet      ← all unique parameter types (incl. enums)
-│   ├── ParameterSet          ← one Parameter per telemetry channel + event params
-│   └── ContainerSet          ← one SequenceContainer per telemetry channel
-└── CommandMetaData
-    ├── ArgumentTypeSet       ← all unique argument types (incl. enums)
-    └── MetaCommandSet        ← one MetaCommand per command
-        ├── ArgumentList      ← formal parameters
-        ├── CommandContainer  ← argument refs
-        └── AncillaryDataSet  ← opcode (dec + hex), commandKind
+│   └── ParameterTypeSet      ← all unique parameter types (incl. enums)
+├── CommandMetaData
+│   └── ArgumentTypeSet       ← all unique argument types (incl. enums)
+└── SpaceSystem <module>      ← e.g. CdhCore
+    └── SpaceSystem <instance>    ← e.g. cmdDisp
+        ├── TelemetryMetaData
+        │   ├── ParameterSet      ← this component's channels + event params
+        │   └── ContainerSet      ← one SequenceContainer per channel
+        └── CommandMetaData
+            └── MetaCommandSet    ← this component's commands
+                ├── AncillaryDataSet  ← opcode (dec + hex), commandKind
+                ├── ArgumentList      ← formal parameters
+                └── CommandContainer  ← opcode, then argument refs
 ```
+
+Parameters and arguments in nested systems refer to the shared types by
+absolute path, e.g. `parameterTypeRef="/<deployment>/Unsigned_32Type"`.
 
 ---
 
@@ -169,5 +181,5 @@ mdb:
 | `array` types | Mapped to `string`, warning logged |
 | `struct` types | Mapped to `string`, warning logged |
 | Unknown type kinds | Mapped to `string`, warning logged |
-| Duplicate command/parameter names | Second occurrence skipped, warning logged |
+| Duplicate command/parameter names in the same component | Second occurrence skipped, warning logged |
 | Missing required fields | Field skipped, warning logged |

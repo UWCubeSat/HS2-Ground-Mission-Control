@@ -18,8 +18,11 @@ from main.python.fprime_to_xtce import (
     build_xtce,
     load_json,
     parse_dictionary,
+    split_qualified_name,
+    validate_xtce,
     write_xml,
 )
+from main.python.validate_xtce import validate
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -227,7 +230,8 @@ def test_command_enum_arg_type(full_dict: dict) -> None:
     ]
     status_arg = root.find(f".//{_xtce('Argument')}[@name='status']")
     assert status_arg is not None
-    assert status_arg.get("argumentTypeRef") == enum_arg_types[0].get("name")
+    # The command lives in the "sys" SpaceSystem, so it refers to the root type by path.
+    assert status_arg.get("argumentTypeRef") == f"/FullMission/{enum_arg_types[0].get('name')}"
 
 
 # ---------------------------------------------------------------------------
@@ -353,7 +357,7 @@ def test_xml_opcode_precedes_arguments(
     command = full_dict["commands"][index]
     command["opcode"] = opcode
     root = build_xtce(parse_dictionary(full_dict))
-    name = command["name"].replace(".", "_")
+    name = command["name"].split(".")[-1]
     container = root.find(f".//{_xtce('CommandContainer')}[@name='{name}_CC']")
     assert container is not None
     entries = container.find(_xtce("EntryList"))
@@ -392,7 +396,7 @@ def test_argument_list_for_parameterized_command(full_dict: dict) -> None:
     d = parse_dictionary(full_dict)
     root = build_xtce(d)
     meta_cmds = {el.get("name"): el for el in root.iter(_xtce("MetaCommand"))}
-    cmd_rate = meta_cmds.get("sys_CMD_SET_RATE")
+    cmd_rate = meta_cmds.get("CMD_SET_RATE")
     assert cmd_rate is not None
     arg_list = cmd_rate.find(_xtce("ArgumentList"))
     assert arg_list is not None
@@ -405,12 +409,12 @@ def test_bool_argument_type(full_dict: dict) -> None:
     d = parse_dictionary(full_dict)
     root = build_xtce(d)
     meta_cmds = {el.get("name"): el for el in root.iter(_xtce("MetaCommand"))}
-    send_file = meta_cmds.get("sys_CMD_SEND_FILE")
+    send_file = meta_cmds.get("CMD_SEND_FILE")
     assert send_file is not None
     arg_list = send_file.find(_xtce("ArgumentList"))
     args = {a.get("name"): a for a in arg_list.findall(_xtce("Argument"))}
     assert "flag" in args
-    assert args["flag"].get("argumentTypeRef") == "Arg_BooleanType"
+    assert args["flag"].get("argumentTypeRef") == "/FullMission/Arg_BooleanType"
 
 
 def test_float_parameter_type(full_dict: dict) -> None:
@@ -474,3 +478,166 @@ def test_write_xml_is_parseable(tmp_path: Path, full_dict: dict) -> None:
     write_xml(root, out)
     tree = ET.parse(out)
     assert tree.getroot() is not None
+
+
+# ---------------------------------------------------------------------------
+# 7. SpaceSystem grouping (one folder per F Prime module and component)
+# ---------------------------------------------------------------------------
+
+def _system(root: ET.Element, *names: str) -> ET.Element:
+    """Return the nested SpaceSystem root/names[0]/names[1]/..., failing if absent."""
+    system = root
+    for name in names:
+        found = system.find(f"{_xtce('SpaceSystem')}[@name='{name}']")
+        assert found is not None, f"SpaceSystem {'/'.join(names)} missing at {name}"
+        system = found
+    return system
+
+
+def _own(system: ET.Element, tag: str) -> list[ET.Element]:
+    """<tag> elements of this SpaceSystem, excluding nested SpaceSystems."""
+    return [
+        el
+        for section in system
+        if section.tag != _xtce("SpaceSystem")
+        for el in section.iter(_xtce(tag))
+    ]
+
+
+@pytest.fixture
+def grouped_dict() -> dict:
+    u32 = {"kind": "integer", "name": "U32", "signed": False, "size": 32}
+    return {
+        "metadata": {"deploymentName": "FlightComputer_FlightComputer"},
+        "commands": [
+            {"name": "CdhCore.cmdDisp.CMD_NO_OP", "opcode": 0x01000000, "formalParams": []},
+            {
+                "name": "FlightComputer.tlmSend.SET_LEVEL",
+                "opcode": 0x10009000,
+                "formalParams": [{"name": "level", "type": u32}],
+            },
+            {"name": "DataProducts.dpMgr.CLEAR_EVENT_THROTTLE", "opcode": 0x04001000, "formalParams": []},
+            {"name": "DataProducts.dpWriter.CLEAR_EVENT_THROTTLE", "opcode": 0x04002000, "formalParams": []},
+            {"name": "TOP_LEVEL_CMD", "opcode": 7, "formalParams": [{"name": "n", "type": u32}]},
+        ],
+        "telemetryChannels": [
+            {"name": "FlightComputer.tlmSend.SendLevel", "id": 1, "type": u32},
+        ],
+        "events": [
+            {
+                "name": "FlightComputer.tlmSend.PacketSent",
+                "id": 2,
+                "formalParams": [{"name": "packetId", "type": u32}],
+            },
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("CdhCore.cmdDisp.CMD_NO_OP", (("CdhCore", "cmdDisp"), "CMD_NO_OP")),
+        ("sys.Temperature", (("sys",), "Temperature")),
+        ("CMD_NO_OP", ((), "CMD_NO_OP")),
+        ("My Module.my-comp.X", (("My_Module", "my_comp"), "X")),
+    ],
+)
+def test_split_qualified_name(name: str, expected: tuple) -> None:
+    assert split_qualified_name(name) == expected
+
+
+def test_commands_grouped_by_component(grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    tlm_send = _system(root, "FlightComputer", "tlmSend")
+    assert [mc.get("name") for mc in _own(tlm_send, "MetaCommand")] == ["SET_LEVEL"]
+    cmd_disp = _system(root, "CdhCore", "cmdDisp")
+    assert [mc.get("name") for mc in _own(cmd_disp, "MetaCommand")] == ["CMD_NO_OP"]
+
+
+def test_same_command_name_in_two_components_kept(grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    opcodes = {}
+    for component in ("dpMgr", "dpWriter"):
+        [mc] = _own(_system(root, "DataProducts", component), "MetaCommand")
+        assert mc.get("name") == "CLEAR_EVENT_THROTTLE"
+        cc = mc.find(_xtce("CommandContainer"))
+        opcodes[component] = cc.find(_xtce("EntryList"))[0].get("binaryValue")
+    assert opcodes == {"dpMgr": "04001000", "dpWriter": "04002000"}
+
+
+def test_duplicate_command_in_same_component_skipped(grouped_dict: dict) -> None:
+    grouped_dict["commands"].append(
+        {"name": "CdhCore.cmdDisp.CMD_NO_OP", "opcode": 99, "formalParams": []}
+    )
+    root = build_xtce(parse_dictionary(grouped_dict))
+    [mc] = _own(_system(root, "CdhCore", "cmdDisp"), "MetaCommand")
+    opcode = next(ad for ad in mc.iter(_xtce("AncillaryData")) if ad.get("name") == "opcode")
+    assert opcode.text == str(0x01000000)
+
+
+def test_unqualified_command_stays_in_root(grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    [mc] = _own(root, "MetaCommand")
+    assert mc.get("name") == "TOP_LEVEL_CMD"
+    [arg] = mc.iter(_xtce("Argument"))
+    assert arg.get("argumentTypeRef") == "Arg_Unsigned_32Type"
+
+
+def test_types_only_in_root_and_referenced_by_path(grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    root_types = {
+        el.get("name")
+        for el in root.find(_xtce("TelemetryMetaData")).find(_xtce("ParameterTypeSet"))
+    } | {
+        el.get("name")
+        for el in root.find(_xtce("CommandMetaData")).find(_xtce("ArgumentTypeSet"))
+    }
+    prefix = "/FlightComputer_FlightComputer/"
+    nested = root.findall(f".//{_xtce('SpaceSystem')}")
+    assert nested
+    for system in nested:
+        assert system.find(_xtce("TelemetryMetaData") + "/" + _xtce("ParameterTypeSet")) is None
+        assert system.find(_xtce("CommandMetaData") + "/" + _xtce("ArgumentTypeSet")) is None
+        refs = [p.get("parameterTypeRef") for p in _own(system, "Parameter")]
+        refs += [a.get("argumentTypeRef") for a in _own(system, "Argument")]
+        for ref in refs:
+            assert ref.startswith(prefix), ref
+            assert ref.removeprefix(prefix) in root_types
+
+
+def test_telemetry_and_event_parameters_grouped(grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    tlm_send = _system(root, "FlightComputer", "tlmSend")
+    names = [p.get("name") for p in _own(tlm_send, "Parameter")]
+    assert names == ["SendLevel", "PacketSent_packetId"]
+    [container] = _own(tlm_send, "SequenceContainer")
+    assert container.get("name") == "SendLevel_Container"
+    [entry] = container.iter(_xtce("ParameterRefEntry"))
+    assert entry.get("parameterRef") == "SendLevel"
+
+
+def test_space_system_children_in_schema_order(grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    order = ["Header", "TelemetryMetaData", "CommandMetaData", "SpaceSystem"]
+    for system in [root, *root.iter(_xtce("SpaceSystem"))]:
+        tags = [child.tag.rpartition("}")[2] for child in system]
+        assert tags == sorted(tags, key=order.index), (system.get("name"), tags)
+
+
+def test_generated_grouped_xtce_passes_validators(tmp_path: Path, grouped_dict: dict) -> None:
+    out = tmp_path / "commands.xml"
+    write_xml(build_xtce(parse_dictionary(grouped_dict)), out)
+    assert validate_xtce(out) is True
+    report = validate(out)
+    assert report.passed, [r for r in report.results if not r.passed]
+
+
+def test_validate_xtce_catches_broken_nested_ref(tmp_path: Path, grouped_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(grouped_dict))
+    arg = next(
+        a for a in _system(root, "FlightComputer", "tlmSend").iter(_xtce("Argument"))
+    )
+    arg.set("argumentTypeRef", "/FlightComputer_FlightComputer/Arg_Missing")
+    out = tmp_path / "broken.xml"
+    write_xml(root, out)
+    assert validate_xtce(out) is False

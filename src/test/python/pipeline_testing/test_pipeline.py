@@ -30,6 +30,7 @@ from test_simulator import (
 )
 
 from main.python.validate_xtce import (
+    check_argument_type_refs,
     check_counts,
     check_duplicate_commands,
     check_duplicate_parameters,
@@ -382,6 +383,122 @@ class TestFullValidation:
         ok, msg = check_counts(root)
         assert ok is True
         assert "parameters" in msg
+
+
+NESTED_XTCE = """\
+<?xml version='1.0' encoding='UTF-8'?>
+<xtce:SpaceSystem xmlns:xtce="http://www.omg.org/space/xtce" name="FC">
+  <xtce:TelemetryMetaData>
+    <xtce:ParameterTypeSet>
+      <xtce:IntegerParameterType name="uint32Type" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+    </xtce:ParameterTypeSet>
+  </xtce:TelemetryMetaData>
+  <xtce:CommandMetaData>
+    <xtce:ArgumentTypeSet>
+      <xtce:IntegerArgumentType name="argU32Type" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+      </xtce:IntegerArgumentType>
+    </xtce:ArgumentTypeSet>
+  </xtce:CommandMetaData>
+  <xtce:SpaceSystem name="Core">
+    <xtce:SpaceSystem name="cmdDisp">
+      <xtce:TelemetryMetaData>
+        <xtce:ParameterSet>
+          <xtce:Parameter name="count" parameterTypeRef="/FC/uint32Type"/>
+        </xtce:ParameterSet>
+        <xtce:ContainerSet>
+          <xtce:SequenceContainer name="count_Container">
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="count"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+        </xtce:ContainerSet>
+      </xtce:TelemetryMetaData>
+      <xtce:CommandMetaData>
+        <xtce:MetaCommandSet>
+          <xtce:MetaCommand name="CMD_NO_OP" abstract="false">
+            <xtce:ArgumentList>
+              <xtce:Argument name="n" argumentTypeRef="/FC/argU32Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="CMD_NO_OP_CC"><xtce:EntryList/></xtce:CommandContainer>
+          </xtce:MetaCommand>
+        </xtce:MetaCommandSet>
+      </xtce:CommandMetaData>
+    </xtce:SpaceSystem>
+    <xtce:SpaceSystem name="health">
+      <xtce:TelemetryMetaData>
+        <xtce:ParameterSet>
+          <xtce:Parameter name="count" parameterTypeRef="../../uint32Type"/>
+        </xtce:ParameterSet>
+      </xtce:TelemetryMetaData>
+      <xtce:CommandMetaData>
+        <xtce:MetaCommandSet>
+          <xtce:MetaCommand name="CMD_NO_OP" abstract="false">
+            <xtce:CommandContainer name="CMD_NO_OP_CC"><xtce:EntryList/></xtce:CommandContainer>
+          </xtce:MetaCommand>
+        </xtce:MetaCommandSet>
+      </xtce:CommandMetaData>
+    </xtce:SpaceSystem>
+  </xtce:SpaceSystem>
+</xtce:SpaceSystem>
+"""
+
+
+class TestNestedSpaceSystems:
+    """fprime_to_xtce.py writes one nested SpaceSystem per F Prime component."""
+
+    def _root(self, tmp_path: Path, xml: str = NESTED_XTCE):
+        _, _, root = check_well_formed(_write_xml(tmp_path, xml))
+        return root
+
+    def test_nested_xtce_passes_all(self, tmp_path: Path) -> None:
+        report = validate(_write_xml(tmp_path, NESTED_XTCE))
+        assert report.passed is True, [r for r in report.results if not r.passed]
+
+    def test_sections_found_in_nested_systems(self, tmp_path: Path) -> None:
+        report = validate(_write_xml(tmp_path, NESTED_XTCE))
+        names = {"ParameterSet", "ContainerSet", "MetaCommandSet"}
+        assert all(r.passed for r in report.results if r.name in names)
+
+    def test_same_name_in_different_systems_is_not_duplicate(self, tmp_path: Path) -> None:
+        root = self._root(tmp_path)
+        assert check_duplicate_parameters(root)[0] is True
+        assert check_duplicate_commands(root)[0] is True
+
+    def test_duplicate_within_one_nested_system_detected(self, tmp_path: Path) -> None:
+        xml = NESTED_XTCE.replace(
+            '<xtce:Parameter name="count" parameterTypeRef="../../uint32Type"/>',
+            '<xtce:Parameter name="count" parameterTypeRef="../../uint32Type"/>\n'
+            '          <xtce:Parameter name="count" parameterTypeRef="../../uint32Type"/>',
+        )
+        ok, msg = check_duplicate_parameters(self._root(tmp_path, xml))
+        assert ok is False
+        assert "/FC/Core/health/count" in msg
+
+    def test_absolute_and_relative_type_refs_resolve(self, tmp_path: Path) -> None:
+        root = self._root(tmp_path)
+        assert check_type_refs(root)[0] is True
+        assert check_argument_type_refs(root)[0] is True
+        assert check_parameter_refs(root)[0] is True
+
+    def test_broken_absolute_type_ref_detected(self, tmp_path: Path) -> None:
+        xml = NESTED_XTCE.replace('argumentTypeRef="/FC/argU32Type"', 'argumentTypeRef="/FC/noSuchType"')
+        ok, msg = check_argument_type_refs(self._root(tmp_path, xml))
+        assert ok is False
+        assert "/FC/noSuchType" in msg
+
+    def test_container_ref_to_other_system_detected(self, tmp_path: Path) -> None:
+        # "count" exists in both components, but "missing" exists in neither.
+        xml = NESTED_XTCE.replace('parameterRef="count"', 'parameterRef="../health/missing"')
+        ok, msg = check_parameter_refs(self._root(tmp_path, xml))
+        assert ok is False
+        assert "../health/missing" in msg
+
+    def test_counts_include_space_systems(self, tmp_path: Path) -> None:
+        _ok, msg = check_counts(self._root(tmp_path))
+        assert "4 space systems" in msg
 
 
 # ============================================================================

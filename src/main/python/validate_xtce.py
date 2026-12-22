@@ -31,6 +31,57 @@ def _xtce(root: ET.Element, tag: str) -> str:
     return f"{namespace}{separator}{tag}"
 
 
+def _space_systems(root: ET.Element) -> list[tuple[str, ET.Element]]:
+    """Return (qualified path, element) for the root and every nested SpaceSystem."""
+    tag = _xtce(root, "SpaceSystem")
+    systems: list[tuple[str, ET.Element]] = []
+
+    def walk(system: ET.Element, path: str) -> None:
+        systems.append((path, system))
+        for child in system.findall(tag):
+            walk(child, f"{path}/{child.get('name', '')}")
+
+    walk(root, f"/{root.get('name', '')}")
+    return systems
+
+
+def _own_elements(system: ET.Element) -> list[ET.Element]:
+    """Elements that belong to this SpaceSystem, not to SpaceSystems nested in it."""
+    nested = system.tag  # nested SpaceSystems share the root's tag
+    own: list[ET.Element] = []
+    stack = [child for child in system if child.tag != nested]
+    while stack:
+        el = stack.pop()
+        own.append(el)
+        stack.extend(el)
+    return own
+
+
+def _defined(root: ET.Element, tags: tuple[str, ...]) -> list[tuple[str, ET.Element]]:
+    """Qualified names ('/Root/Sub/name') of the <tags> elements in every SpaceSystem."""
+    wanted = {_xtce(root, tag) for tag in tags}
+    return [
+        (f"{sys_path}/{el.get('name', '')}", el)
+        for sys_path, system in _space_systems(root)
+        for el in _own_elements(system)
+        if el.tag in wanted and el.get("name")
+    ]
+
+
+def _qualify(ref: str, system_path: str) -> str:
+    """Turn an XTCE name reference into a qualified name, as seen from system_path."""
+    if ref.startswith("/"):
+        return ref
+    parts = system_path.strip("/").split("/")
+    *steps, name = ref.split("/")
+    for step in steps:
+        if step == "..":
+            parts = parts[:-1]
+        elif step != ".":
+            parts.append(step)
+    return "/" + "/".join([*parts, name])
+
+
 # ---------------------------------------------------------------------------
 # Result types
 # ---------------------------------------------------------------------------
@@ -100,7 +151,12 @@ def check_root_element(root: ET.Element) -> tuple[bool, str]:
 
 
 def check_required_sections(root: ET.Element) -> list[ValidationResult]:
-    """Check that TelemetryMetaData and CommandMetaData exist with sub-sections."""
+    """
+    Check that TelemetryMetaData and CommandMetaData exist with sub-sections.
+
+    A section counts as present if any SpaceSystem in the file has it, since
+    nested SpaceSystems can hold parameters and commands the root does not.
+    """
     results: list[ValidationResult] = []
 
     required: list[tuple[str, str | None]] = [
@@ -112,16 +168,15 @@ def check_required_sections(root: ET.Element) -> list[ValidationResult]:
         ("CommandMetaData/MetaCommandSet", "CommandMetaData"),
     ]
 
-    for path_str, parent_str in required:
+    systems = [system for _, system in _space_systems(root)]
+
+    for path_str, _parent_str in required:
         parts = path_str.split("/")
-        node: ET.Element | None = root
-        for part in parts:
-            if node is None:
-                break
-            node = node.find(_xtce(root, part))
+        xpath = "/".join(_xtce(root, part) for part in parts)
+        found = any(system.find(xpath) is not None for system in systems)
 
         short = parts[-1]
-        if node is not None:
+        if found:
             results.append(ValidationResult(short, True, f"<{short}> section present."))
         else:
             results.append(
@@ -131,37 +186,29 @@ def check_required_sections(root: ET.Element) -> list[ValidationResult]:
     return results
 
 
-def check_duplicate_parameters(root: ET.Element) -> tuple[bool, str]:
-    """Detect duplicate parameter names in ParameterSet."""
-    names: list[str] = [
-        el.get("name", "")
-        for el in root.iter(_xtce(root, "Parameter"))
-    ]
+def _check_duplicates(root: ET.Element, tag: str) -> tuple[list[str], set[str]]:
+    """Return all qualified names of <tag> elements and the ones defined twice."""
+    names = [name for name, _ in _defined(root, (tag,))]
     seen: set[str] = set()
     duplicates: set[str] = set()
     for n in names:
         if n in seen:
             duplicates.add(n)
         seen.add(n)
+    return names, duplicates
 
+
+def check_duplicate_parameters(root: ET.Element) -> tuple[bool, str]:
+    """Detect parameters defined twice in the same SpaceSystem."""
+    names, duplicates = _check_duplicates(root, "Parameter")
     if not duplicates:
         return True, f"No duplicate parameter names found ({len(names)} parameters)."
     return False, f"Duplicate parameter names: {sorted(duplicates)}"
 
 
 def check_duplicate_commands(root: ET.Element) -> tuple[bool, str]:
-    """Detect duplicate MetaCommand names."""
-    names: list[str] = [
-        el.get("name", "")
-        for el in root.iter(_xtce(root, "MetaCommand"))
-    ]
-    seen: set[str] = set()
-    duplicates: set[str] = set()
-    for n in names:
-        if n in seen:
-            duplicates.add(n)
-        seen.add(n)
-
+    """Detect MetaCommands defined twice in the same SpaceSystem."""
+    names, duplicates = _check_duplicates(root, "MetaCommand")
     if not duplicates:
         return True, f"No duplicate command names found ({len(names)} commands)."
     return False, f"Duplicate MetaCommand names: {sorted(duplicates)}"
@@ -172,28 +219,43 @@ def check_parameter_refs(root: ET.Element) -> tuple[bool, str]:
     Verify every parameterRef inside a SequenceContainer/EntryList
     points to a defined Parameter.
     """
-    defined: set[str] = {
-        el.get("name", "")
-        for el in root.iter(_xtce(root, "Parameter"))
-    }
+    defined = {name for name, _ in _defined(root, ("Parameter",))}
     broken: list[str] = []
 
-    for ref_el in root.iter(_xtce(root, "ParameterRefEntry")):
-        ref = ref_el.get("parameterRef", "")
-        if ref and ref not in defined:
-            broken.append(ref)
+    for sys_path, system in _space_systems(root):
+        for ref_el in _own_elements(system):
+            if ref_el.tag != _xtce(root, "ParameterRefEntry"):
+                continue
+            ref = ref_el.get("parameterRef", "")
+            if ref and _qualify(ref, sys_path) not in defined:
+                broken.append(ref)
 
     if not broken:
         return True, "All parameterRef entries resolve to defined parameters."
     return False, f"Unresolved parameterRef(s): {broken}"
 
 
+def _check_refs(
+    root: ET.Element, ref_tag: str, ref_attr: str, type_tags: tuple[str, ...]
+) -> tuple[set[str], list[str]]:
+    """Return the defined type names and the <ref_tag ref_attr=...> refs that miss them."""
+    defined_types = {name for name, _ in _defined(root, type_tags)}
+    broken: list[str] = []
+    for sys_path, system in _space_systems(root):
+        for el in _own_elements(system):
+            if el.tag != _xtce(root, ref_tag):
+                continue
+            ref = el.get(ref_attr, "")
+            if ref and _qualify(ref, sys_path) not in defined_types:
+                broken.append(f"{sys_path}/{el.get('name')} → {ref}")
+    return defined_types, broken
+
+
 def check_type_refs(root: ET.Element) -> tuple[bool, str]:
     """
     Verify every parameterTypeRef on a Parameter points to a defined type.
     """
-    defined_types: set[str] = set()
-    type_tags = [
+    type_tags = (
         "IntegerParameterType",
         "FloatParameterType",
         "BooleanParameterType",
@@ -202,18 +264,10 @@ def check_type_refs(root: ET.Element) -> tuple[bool, str]:
         "BinaryParameterType",
         "ArrayParameterType",
         "AggregateParameterType",
-    ]
-    for tag in type_tags:
-        for el in root.iter(_xtce(root, tag)):
-            name = el.get("name")
-            if name:
-                defined_types.add(name)
-
-    broken: list[str] = []
-    for param in root.iter(_xtce(root, "Parameter")):
-        ref = param.get("parameterTypeRef", "")
-        if ref and ref not in defined_types:
-            broken.append(f"{param.get('name')} → {ref}")
+        "AbsoluteTimeParameterType",
+        "RelativeTimeParameterType",
+    )
+    defined_types, broken = _check_refs(root, "Parameter", "parameterTypeRef", type_tags)
 
     if not broken:
         return True, f"All parameterTypeRef entries resolve ({len(defined_types)} types defined)."
@@ -222,8 +276,7 @@ def check_type_refs(root: ET.Element) -> tuple[bool, str]:
 
 def check_argument_type_refs(root: ET.Element) -> tuple[bool, str]:
     """Verify every argumentTypeRef on an Argument points to a defined type."""
-    defined_types: set[str] = set()
-    arg_type_tags = [
+    arg_type_tags = (
         "IntegerArgumentType",
         "FloatArgumentType",
         "EnumeratedArgumentType",
@@ -231,18 +284,11 @@ def check_argument_type_refs(root: ET.Element) -> tuple[bool, str]:
         "BooleanArgumentType",
         "ArrayArgumentType",
         "AggregateArgumentType",
-    ]
-    for tag in arg_type_tags:
-        for el in root.iter(_xtce(root, tag)):
-            name = el.get("name")
-            if name:
-                defined_types.add(name)
-
-    broken: list[str] = []
-    for arg in root.iter(_xtce(root, "Argument")):
-        ref = arg.get("argumentTypeRef", "")
-        if ref and ref not in defined_types:
-            broken.append(f"{arg.get('name')} → {ref}")
+        "BinaryArgumentType",
+        "AbsoluteTimeArgumentType",
+        "RelativeTimeArgumentType",
+    )
+    defined_types, broken = _check_refs(root, "Argument", "argumentTypeRef", arg_type_tags)
 
     if not broken:
         return True, f"All argumentTypeRef entries resolve ({len(defined_types)} arg types defined)."
@@ -254,9 +300,10 @@ def check_counts(root: ET.Element) -> tuple[bool, str]:
     params = list(root.iter(_xtce(root, "Parameter")))
     cmds = list(root.iter(_xtce(root, "MetaCommand")))
     containers = list(root.iter(_xtce(root, "SequenceContainer")))
+    systems = _space_systems(root)
     msg = (
         f"{len(params)} parameters, {len(cmds)} commands, "
-        f"{len(containers)} sequence containers."
+        f"{len(containers)} sequence containers, {len(systems)} space systems."
     )
     return True, msg
 
