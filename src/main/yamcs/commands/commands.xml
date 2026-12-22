@@ -156,6 +156,22 @@
       <xtce:FloatParameterType name="Float_32Type">
         <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985"/>
       </xtce:FloatParameterType>
+      <xtce:IntegerParameterType name="Unsigned_16Type">
+        <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_BQ25756EChargingStateType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="NOT_CHARGING" value="0"/>
+          <xtce:Enumeration label="TRICKLE_CHARGE" value="1"/>
+          <xtce:Enumeration label="PRE_CHARGE" value="2"/>
+          <xtce:Enumeration label="FAST_CHARGE_CC" value="3"/>
+          <xtce:Enumeration label="TAPER_CHARGE_CV" value="4"/>
+          <xtce:Enumeration label="RESERVED" value="5"/>
+          <xtce:Enumeration label="TOP_OFF_TIMER" value="6"/>
+          <xtce:Enumeration label="CHARGE_DONE" value="7"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
       <xtce:IntegerParameterType name="Integer_32Type">
         <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
       </xtce:IntegerParameterType>
@@ -206,9 +222,6 @@
       </xtce:EnumeratedParameterType>
       <xtce:IntegerParameterType name="Integer_16Type">
         <xtce:IntegerDataEncoding sizeInBits="16" encoding="twosComplement"/>
-      </xtce:IntegerParameterType>
-      <xtce:IntegerParameterType name="Unsigned_16Type">
-        <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
       </xtce:IntegerParameterType>
       <xtce:EnumeratedParameterType name="Enum_Svc_DpHdrFieldType">
         <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
@@ -397,6 +410,77 @@
           <xtce:Enumeration label="REALTIME" value="0"/>
           <xtce:Enumeration label="RECORDED" value="1"/>
           <xtce:Enumeration label="NUM_SECTIONS" value="2"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Drv_I2cStatusType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="I2C_OK" value="0"/>
+          <xtce:Enumeration label="I2C_ADDRESS_ERR" value="1"/>
+          <xtce:Enumeration label="I2C_WRITE_ERR" value="2"/>
+          <xtce:Enumeration label="I2C_READ_ERR" value="3"/>
+          <xtce:Enumeration label="I2C_OPEN_ERR" value="4"/>
+          <xtce:Enumeration label="I2C_OTHER_ERR" value="5"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_RegOpType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="WRITE" value="0"/>
+          <xtce:Enumeration label="SET" value="1"/>
+          <xtce:Enumeration label="CLEAR" value="2"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_BQ25756Reg8Type">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="PRECHARGE_TERM_CONT" value="20"/>
+          <xtce:Enumeration label="TIME_CONT" value="21"/>
+          <xtce:Enumeration label="THR_STG_CHARGE_CONT" value="22"/>
+          <xtce:Enumeration label="CHARGER_CONT" value="23"/>
+          <xtce:Enumeration label="PIN_CONT_REG" value="24"/>
+          <xtce:Enumeration label="POW_PATH_REV_CONT" value="25"/>
+          <xtce:Enumeration label="MPPT_CONT" value="26"/>
+          <xtce:Enumeration label="CHARGE_THRESH_CONT" value="27"/>
+          <xtce:Enumeration label="CHARGE_REGION_CONT" value="28"/>
+          <xtce:Enumeration label="REV_THRESH_CONT" value="29"/>
+          <xtce:Enumeration label="REV_UNDERVOLT_CONT" value="30"/>
+          <xtce:Enumeration label="CHARGER_STATUS_1" value="33"/>
+          <xtce:Enumeration label="CHARGER_STATUS_2" value="34"/>
+          <xtce:Enumeration label="CHARGER_STATUS_3" value="35"/>
+          <xtce:Enumeration label="FAULT_STATUS" value="36"/>
+          <xtce:Enumeration label="CHARGER_FLAG_1" value="37"/>
+          <xtce:Enumeration label="CHARGER_FLAG_2" value="38"/>
+          <xtce:Enumeration label="FAULT_FLAG" value="39"/>
+          <xtce:Enumeration label="CHARGER_MASK_1" value="40"/>
+          <xtce:Enumeration label="CHARGER_MASK_2" value="41"/>
+          <xtce:Enumeration label="FAULT_MASK" value="42"/>
+          <xtce:Enumeration label="ADC_CONT" value="43"/>
+          <xtce:Enumeration label="ADC_CHANNEL_CONT" value="44"/>
+          <xtce:Enumeration label="GATE_DRV_STRG_CONT" value="59"/>
+          <xtce:Enumeration label="GATE_DRV_DEATTIME_CONT" value="60"/>
+          <xtce:Enumeration label="PART_INFO" value="61"/>
+          <xtce:Enumeration label="REV_BATT_DISCHARGE_CURR" value="98"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_BQ25756Reg16Type">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="CHARGE_VOLT_LIM" value="0"/>
+          <xtce:Enumeration label="CHARGE_CURR_LIM" value="2"/>
+          <xtce:Enumeration label="IMP_CURR_DPM_LIM" value="6"/>
+          <xtce:Enumeration label="IMP_VOLT_DPM_LIM" value="8"/>
+          <xtce:Enumeration label="REV_IMP_CURR_LIM" value="10"/>
+          <xtce:Enumeration label="REV_IMP_VOLT_LIM" value="12"/>
+          <xtce:Enumeration label="PRECHARGE_CURR_LIM" value="16"/>
+          <xtce:Enumeration label="TERM_CURR_LIM" value="18"/>
+          <xtce:Enumeration label="VAC_MAX_POW_POINT" value="31"/>
+          <xtce:Enumeration label="IAC_ADC" value="45"/>
+          <xtce:Enumeration label="IBAT_ADC" value="47"/>
+          <xtce:Enumeration label="VAC_ADC" value="49"/>
+          <xtce:Enumeration label="VBAT_ADC" value="51"/>
+          <xtce:Enumeration label="TS_ADC" value="55"/>
+          <xtce:Enumeration label="VFB_ADC" value="57"/>
         </xtce:EnumerationList>
       </xtce:EnumeratedParameterType>
     </xtce:ParameterTypeSet>
@@ -629,6 +713,61 @@
           <xtce:Enumeration label="ENABLED" value="1"/>
         </xtce:EnumerationList>
       </xtce:EnumeratedArgumentType>
+      <xtce:EnumeratedArgumentType name="Arg_Enum_Eps_BQ25756Reg8Type">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="PRECHARGE_TERM_CONT" value="20"/>
+          <xtce:Enumeration label="TIME_CONT" value="21"/>
+          <xtce:Enumeration label="THR_STG_CHARGE_CONT" value="22"/>
+          <xtce:Enumeration label="CHARGER_CONT" value="23"/>
+          <xtce:Enumeration label="PIN_CONT_REG" value="24"/>
+          <xtce:Enumeration label="POW_PATH_REV_CONT" value="25"/>
+          <xtce:Enumeration label="MPPT_CONT" value="26"/>
+          <xtce:Enumeration label="CHARGE_THRESH_CONT" value="27"/>
+          <xtce:Enumeration label="CHARGE_REGION_CONT" value="28"/>
+          <xtce:Enumeration label="REV_THRESH_CONT" value="29"/>
+          <xtce:Enumeration label="REV_UNDERVOLT_CONT" value="30"/>
+          <xtce:Enumeration label="CHARGER_STATUS_1" value="33"/>
+          <xtce:Enumeration label="CHARGER_STATUS_2" value="34"/>
+          <xtce:Enumeration label="CHARGER_STATUS_3" value="35"/>
+          <xtce:Enumeration label="FAULT_STATUS" value="36"/>
+          <xtce:Enumeration label="CHARGER_FLAG_1" value="37"/>
+          <xtce:Enumeration label="CHARGER_FLAG_2" value="38"/>
+          <xtce:Enumeration label="FAULT_FLAG" value="39"/>
+          <xtce:Enumeration label="CHARGER_MASK_1" value="40"/>
+          <xtce:Enumeration label="CHARGER_MASK_2" value="41"/>
+          <xtce:Enumeration label="FAULT_MASK" value="42"/>
+          <xtce:Enumeration label="ADC_CONT" value="43"/>
+          <xtce:Enumeration label="ADC_CHANNEL_CONT" value="44"/>
+          <xtce:Enumeration label="GATE_DRV_STRG_CONT" value="59"/>
+          <xtce:Enumeration label="GATE_DRV_DEATTIME_CONT" value="60"/>
+          <xtce:Enumeration label="PART_INFO" value="61"/>
+          <xtce:Enumeration label="REV_BATT_DISCHARGE_CURR" value="98"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedArgumentType>
+      <xtce:EnumeratedArgumentType name="Arg_Enum_Eps_BQ25756Reg16Type">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="CHARGE_VOLT_LIM" value="0"/>
+          <xtce:Enumeration label="CHARGE_CURR_LIM" value="2"/>
+          <xtce:Enumeration label="IMP_CURR_DPM_LIM" value="6"/>
+          <xtce:Enumeration label="IMP_VOLT_DPM_LIM" value="8"/>
+          <xtce:Enumeration label="REV_IMP_CURR_LIM" value="10"/>
+          <xtce:Enumeration label="REV_IMP_VOLT_LIM" value="12"/>
+          <xtce:Enumeration label="PRECHARGE_CURR_LIM" value="16"/>
+          <xtce:Enumeration label="TERM_CURR_LIM" value="18"/>
+          <xtce:Enumeration label="VAC_MAX_POW_POINT" value="31"/>
+          <xtce:Enumeration label="IAC_ADC" value="45"/>
+          <xtce:Enumeration label="IBAT_ADC" value="47"/>
+          <xtce:Enumeration label="VAC_ADC" value="49"/>
+          <xtce:Enumeration label="VBAT_ADC" value="51"/>
+          <xtce:Enumeration label="TS_ADC" value="55"/>
+          <xtce:Enumeration label="VFB_ADC" value="57"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedArgumentType>
+      <xtce:IntegerArgumentType name="Arg_Unsigned_16Type">
+        <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
+      </xtce:IntegerArgumentType>
     </xtce:ArgumentTypeSet>
   </xtce:CommandMetaData>
   <xtce:SpaceSystem name="CdhCore">
@@ -3386,6 +3525,224 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10012000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+        </xtce:MetaCommandSet>
+      </xtce:CommandMetaData>
+    </xtce:SpaceSystem>
+    <xtce:SpaceSystem name="mpptMgr">
+      <xtce:TelemetryMetaData>
+        <xtce:ParameterSet>
+          <xtce:Parameter name="VBATT_MV" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_32Type">
+            <xtce:LongDescription>Battery voltage in mV</xtce:LongDescription>
+          </xtce:Parameter>
+          <xtce:Parameter name="IBATT_RAW" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_16Type">
+            <xtce:LongDescription>Battery current raw ADC</xtce:LongDescription>
+          </xtce:Parameter>
+          <xtce:Parameter name="VAC_MV" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_32Type">
+            <xtce:LongDescription>Input voltage in mV</xtce:LongDescription>
+          </xtce:Parameter>
+          <xtce:Parameter name="IAC_MA" parameterTypeRef="/FlightComputer_FlightComputer/Float_32Type">
+            <xtce:LongDescription>Input current in mA</xtce:LongDescription>
+          </xtce:Parameter>
+          <xtce:Parameter name="CHARGING_STATE" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_BQ25756EChargingStateType">
+            <xtce:LongDescription>Charging state from CHARGER_STATUS_1 bits [2:0]</xtce:LongDescription>
+          </xtce:Parameter>
+          <xtce:Parameter name="BusError_status" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Drv_I2cStatusType"/>
+          <xtce:Parameter name="AbnormalFlags_chargerFlag1" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_8Type"/>
+          <xtce:Parameter name="AbnormalFlags_chargerFlag2" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_8Type"/>
+          <xtce:Parameter name="AbnormalFlags_faultStatus" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_8Type"/>
+          <xtce:Parameter name="AbnormalFlags_faultFlag" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_8Type"/>
+          <xtce:Parameter name="Register8Written_op" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_RegOpType"/>
+          <xtce:Parameter name="Register8Written_regAddr" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_BQ25756Reg8Type"/>
+          <xtce:Parameter name="Register8Written_value" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_8Type"/>
+          <xtce:Parameter name="Register16Written_op" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_RegOpType"/>
+          <xtce:Parameter name="Register16Written_regAddr" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_BQ25756Reg16Type"/>
+          <xtce:Parameter name="Register16Written_value" parameterTypeRef="/FlightComputer_FlightComputer/Unsigned_16Type"/>
+          <xtce:Parameter name="Register8WriteError_op" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_RegOpType"/>
+          <xtce:Parameter name="Register8WriteError_regAddr" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_BQ25756Reg8Type"/>
+          <xtce:Parameter name="Register8WriteError_status" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Drv_I2cStatusType"/>
+          <xtce:Parameter name="Register16WriteError_op" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_RegOpType"/>
+          <xtce:Parameter name="Register16WriteError_regAddr" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Eps_BQ25756Reg16Type"/>
+          <xtce:Parameter name="Register16WriteError_status" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Drv_I2cStatusType"/>
+        </xtce:ParameterSet>
+        <xtce:ContainerSet>
+          <xtce:SequenceContainer name="VBATT_MV_Container">
+            <xtce:LongDescription>Battery voltage in mV</xtce:LongDescription>
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="VBATT_MV"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+          <xtce:SequenceContainer name="IBATT_RAW_Container">
+            <xtce:LongDescription>Battery current raw ADC</xtce:LongDescription>
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="IBATT_RAW"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+          <xtce:SequenceContainer name="VAC_MV_Container">
+            <xtce:LongDescription>Input voltage in mV</xtce:LongDescription>
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="VAC_MV"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+          <xtce:SequenceContainer name="IAC_MA_Container">
+            <xtce:LongDescription>Input current in mA</xtce:LongDescription>
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="IAC_MA"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+          <xtce:SequenceContainer name="CHARGING_STATE_Container">
+            <xtce:LongDescription>Charging state from CHARGER_STATUS_1 bits [2:0]</xtce:LongDescription>
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="CHARGING_STATE"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+        </xtce:ContainerSet>
+      </xtce:TelemetryMetaData>
+      <xtce:CommandMetaData>
+        <xtce:MetaCommandSet>
+          <xtce:MetaCommand name="MPPT_WRITE_REG8" abstract="false">
+            <xtce:LongDescription>Write an exact value to an 8-bit register</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541952</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a000</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg8Type"/>
+              <xtce:Argument name="value" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_8Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="MPPT_WRITE_REG8_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A000" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="regAddr"/>
+                <xtce:ArgumentRefEntry argumentRef="value"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="MPPT_SET_REG8" abstract="false">
+            <xtce:LongDescription>reg |= mask</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541953</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a001</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg8Type"/>
+              <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_8Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="MPPT_SET_REG8_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A001" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="regAddr"/>
+                <xtce:ArgumentRefEntry argumentRef="mask"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="MPPT_CLEAR_REG8" abstract="false">
+            <xtce:LongDescription>reg &amp;= ~mask</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541954</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a002</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg8Type"/>
+              <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_8Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="MPPT_CLEAR_REG8_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A002" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="regAddr"/>
+                <xtce:ArgumentRefEntry argumentRef="mask"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="MPPT_WRITE_REG16" abstract="false">
+            <xtce:LongDescription>Write an exact value to a 16-bit register</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541955</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a003</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg16Type"/>
+              <xtce:Argument name="value" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_16Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="MPPT_WRITE_REG16_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A003" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="regAddr"/>
+                <xtce:ArgumentRefEntry argumentRef="value"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="MPPT_SET_REG16" abstract="false">
+            <xtce:LongDescription>reg |= mask</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541956</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a004</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg16Type"/>
+              <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_16Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="MPPT_SET_REG16_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A004" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="regAddr"/>
+                <xtce:ArgumentRefEntry argumentRef="mask"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="MPPT_CLEAR_REG16" abstract="false">
+            <xtce:LongDescription>reg &amp;= ~mask</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541957</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a005</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg16Type"/>
+              <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_16Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="MPPT_CLEAR_REG16_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A005" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="regAddr"/>
+                <xtce:ArgumentRefEntry argumentRef="mask"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="I2C_ADDRESS_PRM_SET" abstract="false">
+            <xtce:LongDescription>BQ25756 7-bit I2C address</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541958</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a006</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">set</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="val" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_32Type"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="I2C_ADDRESS_PRM_SET_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A006" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="val"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="I2C_ADDRESS_PRM_SAVE" abstract="false">
+            <xtce:LongDescription>BQ25756 7-bit I2C address</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268541959</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x1001a007</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">save</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:CommandContainer name="I2C_ADDRESS_PRM_SAVE_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="1001A007" sizeInBits="32"/>
               </xtce:EntryList>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
