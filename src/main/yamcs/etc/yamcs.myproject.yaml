@@ -58,7 +58,7 @@ dataLinks:
       - vcId: 0
         encryptionSpi: 1
         service: "PACKET"
-        commandPostprocessorClassName: org.yamcs.tctm.GenericCommandPostprocessor
+        commandPostprocessorClassName: com.example.myproject.FprimeCommandPostprocessor
         stream: "tc_realtime"
   
   - name: tmtc
@@ -74,10 +74,8 @@ dataLinks:
     tcTopic: yamcs-tc
     tmStream: tm_realtime
     tcStream: tc_realtime
-    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
-    packetPreprocessorArgs:
-      timestampOffset: -1
-      seqCountOffset: 2
+    packetPreprocessorClassName: com.example.myproject.FprimePacketPreprocessor
+    commandPostprocessorClassName: com.example.myproject.FprimeCommandPostprocessor
     # other MQTT options
     # other link options
 
