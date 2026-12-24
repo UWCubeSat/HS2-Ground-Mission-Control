@@ -489,11 +489,12 @@
     <xtce:ArgumentTypeSet>
       <xtce:StringArgumentType name="Arg_String_40Type">
         <xtce:StringDataEncoding encoding="UTF-8">
-          <xtce:SizeInBits>
-            <xtce:Fixed>
-              <xtce:FixedValue>320</xtce:FixedValue>
-            </xtce:Fixed>
-          </xtce:SizeInBits>
+          <xtce:Variable maxSizeInBits="336">
+            <xtce:DynamicValue>
+              <xtce:ParameterInstanceRef parameterRef="_yamcs_ignore"/>
+            </xtce:DynamicValue>
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
         </xtce:StringDataEncoding>
       </xtce:StringArgumentType>
       <xtce:IntegerArgumentType name="Arg_Integer_32Type">
@@ -567,9 +568,13 @@
           <xtce:Enumeration label="NO_WAIT" value="1"/>
         </xtce:EnumerationList>
       </xtce:EnumeratedArgumentType>
-      <xtce:BooleanArgumentType name="Arg_BooleanType">
+      <xtce:EnumeratedArgumentType name="Arg_BooleanType">
         <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
-      </xtce:BooleanArgumentType>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="False" value="0"/>
+          <xtce:Enumeration label="True" value="255"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedArgumentType>
       <xtce:EnumeratedArgumentType name="Arg_Enum_Svc_BufferAccumulator_OpStateType">
         <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
         <xtce:EnumerationList>
@@ -586,20 +591,22 @@
       </xtce:EnumeratedArgumentType>
       <xtce:StringArgumentType name="Arg_String_100Type">
         <xtce:StringDataEncoding encoding="UTF-8">
-          <xtce:SizeInBits>
-            <xtce:Fixed>
-              <xtce:FixedValue>800</xtce:FixedValue>
-            </xtce:Fixed>
-          </xtce:SizeInBits>
+          <xtce:Variable maxSizeInBits="816">
+            <xtce:DynamicValue>
+              <xtce:ParameterInstanceRef parameterRef="_yamcs_ignore"/>
+            </xtce:DynamicValue>
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
         </xtce:StringDataEncoding>
       </xtce:StringArgumentType>
       <xtce:StringArgumentType name="Arg_String_240Type">
         <xtce:StringDataEncoding encoding="UTF-8">
-          <xtce:SizeInBits>
-            <xtce:Fixed>
-              <xtce:FixedValue>1920</xtce:FixedValue>
-            </xtce:Fixed>
-          </xtce:SizeInBits>
+          <xtce:Variable maxSizeInBits="1936">
+            <xtce:DynamicValue>
+              <xtce:ParameterInstanceRef parameterRef="_yamcs_ignore"/>
+            </xtce:DynamicValue>
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
         </xtce:StringDataEncoding>
       </xtce:StringArgumentType>
       <xtce:IntegerArgumentType name="Arg_Unsigned_64Type">
@@ -628,20 +635,22 @@
       </xtce:EnumeratedArgumentType>
       <xtce:StringArgumentType name="Arg_String_160Type">
         <xtce:StringDataEncoding encoding="UTF-8">
-          <xtce:SizeInBits>
-            <xtce:Fixed>
-              <xtce:FixedValue>1280</xtce:FixedValue>
-            </xtce:Fixed>
-          </xtce:SizeInBits>
+          <xtce:Variable maxSizeInBits="1296">
+            <xtce:DynamicValue>
+              <xtce:ParameterInstanceRef parameterRef="_yamcs_ignore"/>
+            </xtce:DynamicValue>
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
         </xtce:StringDataEncoding>
       </xtce:StringArgumentType>
       <xtce:StringArgumentType name="Arg_String_16Type">
         <xtce:StringDataEncoding encoding="UTF-8">
-          <xtce:SizeInBits>
-            <xtce:Fixed>
-              <xtce:FixedValue>128</xtce:FixedValue>
-            </xtce:Fixed>
-          </xtce:SizeInBits>
+          <xtce:Variable maxSizeInBits="144">
+            <xtce:DynamicValue>
+              <xtce:ParameterInstanceRef parameterRef="_yamcs_ignore"/>
+            </xtce:DynamicValue>
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
         </xtce:StringDataEncoding>
       </xtce:StringArgumentType>
       <xtce:EnumeratedArgumentType name="Arg_Enum_Svc_TelemetrySectionType">
@@ -769,6 +778,19 @@
         <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
       </xtce:IntegerArgumentType>
     </xtce:ArgumentTypeSet>
+    <xtce:MetaCommandSet>
+      <xtce:MetaCommand name="FPrimeCommand" abstract="true">
+        <xtce:LongDescription>CCSDS space packet header and F Prime packet descriptor shared by all commands</xtce:LongDescription>
+        <xtce:CommandContainer name="FPrimeCommand_CC">
+          <xtce:EntryList>
+            <xtce:FixedValueEntry name="ccsds_packet_id" binaryValue="1000" sizeInBits="16"/>
+            <xtce:FixedValueEntry name="ccsds_sequence_control" binaryValue="C000" sizeInBits="16"/>
+            <xtce:FixedValueEntry name="ccsds_packet_length" binaryValue="0000" sizeInBits="16"/>
+            <xtce:FixedValueEntry name="packet_descriptor" binaryValue="0000" sizeInBits="16"/>
+          </xtce:EntryList>
+        </xtce:CommandContainer>
+      </xtce:MetaCommand>
+    </xtce:MetaCommandSet>
   </xtce:CommandMetaData>
   <xtce:SpaceSystem name="CdhCore">
     <xtce:SpaceSystem name="cmdDisp">
@@ -833,10 +855,12 @@
               <xtce:AncillaryData name="opcode_hex">0x1000000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CMD_NO_OP_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="01000000" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CMD_NO_OP_STRING" abstract="false">
@@ -846,6 +870,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1000001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="arg1" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_40Type">
                 <xtce:LongDescription>The String command argument</xtce:LongDescription>
@@ -856,6 +881,7 @@
                 <xtce:FixedValueEntry name="opcode" binaryValue="01000001" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="arg1"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CMD_TEST_CMD_1" abstract="false">
@@ -865,6 +891,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1000002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="arg1" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Integer_32Type">
                 <xtce:LongDescription>The I32 command argument</xtce:LongDescription>
@@ -883,6 +910,7 @@
                 <xtce:ArgumentRefEntry argumentRef="arg2"/>
                 <xtce:ArgumentRefEntry argumentRef="arg3"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CMD_CLEAR_TRACKING" abstract="false">
@@ -892,10 +920,12 @@
               <xtce:AncillaryData name="opcode_hex">0x1000003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CMD_CLEAR_TRACKING_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="01000003" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -932,6 +962,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1001000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">sync</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="filterLevel" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_EventManager_FilterSeverityType">
                 <xtce:LongDescription>Filter level</xtce:LongDescription>
@@ -946,6 +977,7 @@
                 <xtce:ArgumentRefEntry argumentRef="filterLevel"/>
                 <xtce:ArgumentRefEntry argumentRef="filterEnabled"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SET_ID_FILTER" abstract="false">
@@ -955,6 +987,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1001002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="ID" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_32Type"/>
               <xtce:Argument name="idFilterEnabled" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_EventManager_EnabledType">
@@ -967,6 +1000,7 @@
                 <xtce:ArgumentRefEntry argumentRef="ID"/>
                 <xtce:ArgumentRefEntry argumentRef="idFilterEnabled"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="DUMP_FILTER_STATE" abstract="false">
@@ -976,10 +1010,12 @@
               <xtce:AncillaryData name="opcode_hex">0x1001003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="DUMP_FILTER_STATE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="01001003" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1024,6 +1060,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1002000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="enable" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Fw_EnabledType">
                 <xtce:LongDescription>whether or not health checks are enabled</xtce:LongDescription>
@@ -1034,6 +1071,7 @@
                 <xtce:FixedValueEntry name="opcode" binaryValue="01002000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="HLTH_PING_ENABLE" abstract="false">
@@ -1043,6 +1081,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1002001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="entry" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_40Type">
                 <xtce:LongDescription>The entry to enable/disable</xtce:LongDescription>
@@ -1057,6 +1096,7 @@
                 <xtce:ArgumentRefEntry argumentRef="entry"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="HLTH_CHNG_PING" abstract="false">
@@ -1066,6 +1106,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1002002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="entry" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_40Type">
                 <xtce:LongDescription>The entry to modify</xtce:LongDescription>
@@ -1084,6 +1125,7 @@
                 <xtce:ArgumentRefEntry argumentRef="warningValue"/>
                 <xtce:ArgumentRefEntry argumentRef="fatalValue"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1254,6 +1296,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1003000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">guarded</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="enable" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_VersionEnabledType">
                 <xtce:LongDescription>whether or not Version telemetry is enabled</xtce:LongDescription>
@@ -1264,6 +1307,7 @@
                 <xtce:FixedValueEntry name="opcode" binaryValue="01003000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="VERSION" abstract="false">
@@ -1273,6 +1317,7 @@
               <xtce:AncillaryData name="opcode_hex">0x1003001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">guarded</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="version_type" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_VersionTypeType">
                 <xtce:LongDescription>which version type Event is requested</xtce:LongDescription>
@@ -1283,6 +1328,7 @@
                 <xtce:FixedValueEntry name="opcode" binaryValue="01003001" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="version_type"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1383,6 +1429,7 @@ downlink. Buffers requiring ownership return will be returned via the bufferRetu
               <xtce:AncillaryData name="opcode_hex">0x2000000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="queueType" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_QueueTypeType">
                 <xtce:LongDescription>The Queue data type</xtce:LongDescription>
@@ -1397,6 +1444,7 @@ downlink. Buffers requiring ownership return will be returned via the bufferRetu
                 <xtce:ArgumentRefEntry argumentRef="queueType"/>
                 <xtce:ArgumentRefEntry argumentRef="indexType"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="FLUSH_ALL_QUEUES" abstract="false">
@@ -1407,10 +1455,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x2000001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="FLUSH_ALL_QUEUES_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="02000001" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SET_QUEUE_PRIORITY" abstract="false">
@@ -1420,6 +1470,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x2000002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="queueType" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_QueueTypeType">
                 <xtce:LongDescription>The Queue data type</xtce:LongDescription>
@@ -1438,6 +1489,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="indexType"/>
                 <xtce:ArgumentRefEntry argumentRef="newPriority"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1635,10 +1687,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4000000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="BUILD_CATALOG_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="04000000" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="START_XMIT_CATALOG" abstract="false">
@@ -1648,6 +1702,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4000001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="wait" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Fw_WaitType">
                 <xtce:LongDescription>have START_XMIT command complete wait for catalog to complete transmitting</xtce:LongDescription>
@@ -1662,6 +1717,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="wait"/>
                 <xtce:ArgumentRefEntry argumentRef="remainActive"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="STOP_XMIT_CATALOG" abstract="false">
@@ -1671,10 +1727,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4000002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="STOP_XMIT_CATALOG_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="04000002" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CLEAR_CATALOG" abstract="false">
@@ -1684,10 +1742,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4000003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CLEAR_CATALOG_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="04000003" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1746,10 +1806,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4001000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CLEAR_EVENT_THROTTLE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="04001000" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1834,10 +1896,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4002000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CLEAR_EVENT_THROTTLE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="04002000" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -1929,6 +1993,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4004000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="mode" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_BufferAccumulator_OpStateType"/>
             </xtce:ArgumentList>
@@ -1937,6 +2002,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:FixedValueEntry name="opcode" binaryValue="04004000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="mode"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="BA_DrainBuffers" abstract="false">
@@ -1946,6 +2012,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x4004001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="numToDrain" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_32Type"/>
               <xtce:Argument name="blockMode" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_BufferAccumulator_BlockModeType"/>
@@ -1956,6 +2023,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="numToDrain"/>
                 <xtce:ArgumentRefEntry argumentRef="blockMode"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -2088,6 +2156,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5001000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="sourceFileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_100Type">
                 <xtce:LongDescription>The name of the on-board file to send</xtce:LongDescription>
@@ -2102,6 +2171,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="sourceFileName"/>
                 <xtce:ArgumentRefEntry argumentRef="destFileName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="Cancel" abstract="false">
@@ -2111,10 +2181,12 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5001001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="Cancel_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="05001001" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SendPartial" abstract="false">
@@ -2124,6 +2196,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5001002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="sourceFileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_100Type">
                 <xtce:LongDescription>The name of the on-board file to send</xtce:LongDescription>
@@ -2146,6 +2219,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="startOffset"/>
                 <xtce:ArgumentRefEntry argumentRef="length"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -2245,6 +2319,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="dirName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The directory to create</xtce:LongDescription>
@@ -2255,6 +2330,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:FixedValueEntry name="opcode" binaryValue="05002000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="dirName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="MoveFile" abstract="false">
@@ -2264,6 +2340,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="sourceFileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The source file name</xtce:LongDescription>
@@ -2278,6 +2355,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="sourceFileName"/>
                 <xtce:ArgumentRefEntry argumentRef="destFileName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="RemoveDirectory" abstract="false">
@@ -2287,6 +2365,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="dirName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The directory to remove</xtce:LongDescription>
@@ -2297,6 +2376,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:FixedValueEntry name="opcode" binaryValue="05002002" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="dirName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="RemoveFile" abstract="false">
@@ -2306,6 +2386,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="fileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The file to remove</xtce:LongDescription>
@@ -2320,6 +2401,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="fileName"/>
                 <xtce:ArgumentRefEntry argumentRef="ignoreErrors"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="AppendFile" abstract="false">
@@ -2329,6 +2411,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002005</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="source" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The name of the file to take content from</xtce:LongDescription>
@@ -2343,6 +2426,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:ArgumentRefEntry argumentRef="source"/>
                 <xtce:ArgumentRefEntry argumentRef="target"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="FileSize" abstract="false">
@@ -2352,6 +2436,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002006</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="fileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The file to get the size of</xtce:LongDescription>
@@ -2362,6 +2447,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:FixedValueEntry name="opcode" binaryValue="05002006" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="fileName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="ListDirectory" abstract="false">
@@ -2371,6 +2457,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002007</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="dirName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The directory to list</xtce:LongDescription>
@@ -2381,6 +2468,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:FixedValueEntry name="opcode" binaryValue="05002007" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="dirName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CalculateCrc" abstract="false">
@@ -2390,6 +2478,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
               <xtce:AncillaryData name="opcode_hex">0x5002008</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="filename" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The file to CRC</xtce:LongDescription>
@@ -2400,6 +2489,7 @@ ownership return will be returned via the bufferReturnOut port.</xtce:LongDescri
                 <xtce:FixedValueEntry name="opcode" binaryValue="05002008" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="filename"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="GenerateDp" abstract="false">
@@ -2412,6 +2502,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x5002009</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="fileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The file to package as a data product</xtce:LongDescription>
@@ -2442,6 +2533,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="priority"/>
                 <xtce:ArgumentRefEntry argumentRef="mode"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -2482,10 +2574,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x5003000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="PRM_SAVE_FILE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="05003000" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="PRM_LOAD_FILE" abstract="false">
@@ -2495,6 +2589,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x5003001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="fileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The name of the on-board file to set parameters from</xtce:LongDescription>
@@ -2509,6 +2604,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="fileName"/>
                 <xtce:ArgumentRefEntry argumentRef="merge"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="PRM_COMMIT_STAGED" abstract="false">
@@ -2518,10 +2614,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x5003002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="PRM_COMMIT_STAGED_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="05003002" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -2728,6 +2826,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="fileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The name of the sequence file</xtce:LongDescription>
@@ -2742,6 +2841,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="fileName"/>
                 <xtce:ArgumentRefEntry argumentRef="block"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_VALIDATE" abstract="false">
@@ -2751,6 +2851,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="fileName" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_240Type">
                 <xtce:LongDescription>The name of the sequence file</xtce:LongDescription>
@@ -2761,6 +2862,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004001" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="fileName"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_CANCEL" abstract="false">
@@ -2770,10 +2872,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CS_CANCEL_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004002" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_START" abstract="false">
@@ -2783,10 +2887,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CS_START_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004003" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_STEP" abstract="false">
@@ -2796,10 +2902,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004004</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CS_STEP_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004004" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_AUTO" abstract="false">
@@ -2809,10 +2917,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004005</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CS_AUTO_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004005" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_MANUAL" abstract="false">
@@ -2822,10 +2932,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004006</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CS_MANUAL_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004006" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CS_JOIN_WAIT" abstract="false">
@@ -2835,10 +2947,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10004007</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="CS_JOIN_WAIT_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10004007" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -2903,6 +3017,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10005100</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="input_file" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_160Type">
                 <xtce:LongDescription>Path to input .raw file</xtce:LongDescription>
@@ -2941,6 +3056,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="override_dtype"/>
                 <xtce:ArgumentRefEntry argumentRef="image_sample_len"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -3005,6 +3121,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10006101</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="input_file" argumentTypeRef="/FlightComputer_FlightComputer/Arg_String_160Type">
                 <xtce:LongDescription>Path to input .bin file</xtce:LongDescription>
@@ -3023,6 +3140,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="output_dir"/>
                 <xtce:ArgumentRefEntry argumentRef="image_sample_len"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -3050,10 +3168,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10007000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="TODO_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10007000" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -3101,6 +3221,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="level" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_32Type">
                 <xtce:LongDescription>The I32 command argument</xtce:LongDescription>
@@ -3111,6 +3232,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10009000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="level"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SEND_PKT" abstract="false">
@@ -3120,6 +3242,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="id" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_32Type">
                 <xtce:LongDescription>The packet ID</xtce:LongDescription>
@@ -3134,6 +3257,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="id"/>
                 <xtce:ArgumentRefEntry argumentRef="section"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="ENABLE_SECTION" abstract="false">
@@ -3143,6 +3267,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="section" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_TelemetrySectionType">
                 <xtce:LongDescription>Section grouping to configure</xtce:LongDescription>
@@ -3157,6 +3282,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="section"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="ENABLE_GROUP" abstract="false">
@@ -3166,6 +3292,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="section" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_TelemetrySectionType">
                 <xtce:LongDescription>Section grouping to configure</xtce:LongDescription>
@@ -3184,6 +3311,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="tlmGroup"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="FORCE_GROUP" abstract="false">
@@ -3193,6 +3321,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009004</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="section" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_TelemetrySectionType">
                 <xtce:LongDescription>Section grouping</xtce:LongDescription>
@@ -3211,6 +3340,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="tlmGroup"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="CONFIGURE_GROUP_RATES" abstract="false">
@@ -3220,6 +3350,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009005</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="section" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_TelemetrySectionType">
                 <xtce:LongDescription>Section grouping</xtce:LongDescription>
@@ -3246,6 +3377,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="minDelta"/>
                 <xtce:ArgumentRefEntry argumentRef="maxDelta"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SECTION_ENABLED_PRM_SET" abstract="false">
@@ -3255,6 +3387,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009006</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">set</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="val" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Array_Svc_TlmPacketizer_SectionEnabledType"/>
             </xtce:ArgumentList>
@@ -3263,6 +3396,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10009006" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="val"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SECTION_ENABLED_PRM_SAVE" abstract="false">
@@ -3272,10 +3406,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009007</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">save</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="SECTION_ENABLED_PRM_SAVE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10009007" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SECTION_CONFIGS_PRM_SET" abstract="false">
@@ -3285,6 +3421,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009008</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">set</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="val" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Array_Svc_TlmPacketizer_SectionConfigsType"/>
             </xtce:ArgumentList>
@@ -3293,6 +3430,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10009008" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="val"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="SECTION_CONFIGS_PRM_SAVE" abstract="false">
@@ -3302,10 +3440,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10009009</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">save</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="SECTION_CONFIGS_PRM_SAVE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10009009" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -3516,6 +3656,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10012000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">guarded</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="enable" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Svc_SystemResourceEnabledType">
                 <xtce:LongDescription>whether or not system resource telemetry is enabled</xtce:LongDescription>
@@ -3526,6 +3667,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10012000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
@@ -3609,6 +3751,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg8Type"/>
               <xtce:Argument name="value" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_8Type"/>
@@ -3619,6 +3762,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="regAddr"/>
                 <xtce:ArgumentRefEntry argumentRef="value"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="MPPT_SET_REG8" abstract="false">
@@ -3628,6 +3772,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg8Type"/>
               <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_8Type"/>
@@ -3638,6 +3783,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="regAddr"/>
                 <xtce:ArgumentRefEntry argumentRef="mask"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="MPPT_CLEAR_REG8" abstract="false">
@@ -3647,6 +3793,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a002</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg8Type"/>
               <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_8Type"/>
@@ -3657,6 +3804,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="regAddr"/>
                 <xtce:ArgumentRefEntry argumentRef="mask"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="MPPT_WRITE_REG16" abstract="false">
@@ -3666,6 +3814,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a003</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg16Type"/>
               <xtce:Argument name="value" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_16Type"/>
@@ -3676,6 +3825,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="regAddr"/>
                 <xtce:ArgumentRefEntry argumentRef="value"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="MPPT_SET_REG16" abstract="false">
@@ -3685,6 +3835,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a004</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg16Type"/>
               <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_16Type"/>
@@ -3695,6 +3846,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="regAddr"/>
                 <xtce:ArgumentRefEntry argumentRef="mask"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="MPPT_CLEAR_REG16" abstract="false">
@@ -3704,6 +3856,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a005</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="regAddr" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Eps_BQ25756Reg16Type"/>
               <xtce:Argument name="mask" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_16Type"/>
@@ -3714,6 +3867,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:ArgumentRefEntry argumentRef="regAddr"/>
                 <xtce:ArgumentRefEntry argumentRef="mask"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="I2C_ADDRESS_PRM_SET" abstract="false">
@@ -3723,6 +3877,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a006</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">set</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="val" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Unsigned_32Type"/>
             </xtce:ArgumentList>
@@ -3731,6 +3886,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="1001A006" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="val"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="I2C_ADDRESS_PRM_SAVE" abstract="false">
@@ -3740,10 +3896,12 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x1001a007</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">save</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:CommandContainer name="I2C_ADDRESS_PRM_SAVE_CC">
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="1001A007" sizeInBits="32"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
