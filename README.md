@@ -114,13 +114,13 @@ The simulator sends 22-byte CCSDS housekeeping packets with APID 1 to `yamcs-tm`
 
 The generated FlightComputer definitions are available under `/FlightComputer_FlightComputer`, with one folder per F Prime module and component instance. For example, the TlmPacketizer's `SET_LEVEL` command is `/FlightComputer_FlightComputer/FlightComputer/tlmSend/SET_LEVEL`. In the web UI, **Commanding → Send a command** lets you browse these folders instead of one long list. The active MQTT link uses `yamcs-tc` for outgoing telecommands. The UDP development links on ports 10015 and 10025 are commented out in the default configuration.
 
-Yamcs can encode the opcode, the number that tells FlightComputer which command to run. Sending commands to FlightComputer still requires the expected packet framing. Commands with bounded string arguments also need a length prefix in place of the current fixed-width encoding. An end-to-end test with FlightComputer is still needed to confirm delivery and acknowledgment.
+Each command is a complete CCSDS space packet for APID 0: the primary header, the F Prime packet descriptor, the opcode, and the arguments. Yamcs leaves the packet length and sequence count at zero, so the link that sends the command must fill them in. Commands with bounded string arguments also need a length prefix in place of the current fixed-width encoding. An end-to-end test with FlightComputer is still needed to confirm delivery and acknowledgment.
 
 The legacy [UDP replay simulator](src/main/simulator/simulator.py) can listen on port 10025 and count example telecommands without executing them.
 
 ## Regenerate the FlightComputer database
 
-The F Prime build produces a dictionary of commands, arguments, telemetry channels, and events. The converter uses that dictionary to create an XTCE 1.2 file that Yamcs can load. In each command, the 32-bit big-endian opcode comes first, followed by the arguments.
+The F Prime build produces a dictionary of commands, arguments, telemetry channels, and events. The converter uses that dictionary to create an XTCE 1.2 file that Yamcs can load. Every command extends the abstract `FPrimeCommand`, which holds the CCSDS primary header and F Prime packet descriptor. The 32-bit big-endian opcode and the arguments follow. The converter stops with an error if the dictionary's APID, descriptor size, or opcode size no longer match that layout.
 
 F Prime names such as `CdhCore.cmdDisp.CMD_NO_OP` are split on the dots: each prefix becomes a nested XTCE `SpaceSystem`, and the last part is the command, parameter, or container name. Shared parameter and argument types stay in the root `SpaceSystem`, and nested items refer to them by absolute path, such as `/FlightComputer_FlightComputer/Arg_Unsigned_32Type`. Commands with the same name in different components, such as `CLEAR_EVENT_THROTTLE` in `dpMgr` and `dpWriter`, each keep their own folder and opcode.
 

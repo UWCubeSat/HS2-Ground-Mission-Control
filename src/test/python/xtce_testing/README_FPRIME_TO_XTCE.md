@@ -80,7 +80,7 @@ Expected: **47 passed**
 
 | F Prime field | Parsed as |
 |---------------|-----------|
-| `commands[]` | `MetaCommand` with `ArgumentList` and opcode `AncillaryData` |
+| `commands[]` | `MetaCommand` extending `FPrimeCommand`, with `ArgumentList` and opcode `AncillaryData` |
 | `telemetryChannels[]` | `Parameter` + `SequenceContainer` per channel |
 | `events[]` | Event parameters added to `ParameterSet` |
 | `formalParams[].type` with `enumeration` | `EnumeratedParameterType` / `EnumeratedArgumentType` |
@@ -104,7 +104,8 @@ SpaceSystem <deployment>
 ├── TelemetryMetaData
 │   └── ParameterTypeSet      ← all unique parameter types (incl. enums)
 ├── CommandMetaData
-│   └── ArgumentTypeSet       ← all unique argument types (incl. enums)
+│   ├── ArgumentTypeSet       ← all unique argument types (incl. enums)
+│   └── MetaCommandSet        ← abstract FPrimeCommand: CCSDS header, packet descriptor
 └── SpaceSystem <module>      ← e.g. CdhCore
     └── SpaceSystem <instance>    ← e.g. cmdDisp
         ├── TelemetryMetaData
@@ -113,6 +114,7 @@ SpaceSystem <deployment>
         └── CommandMetaData
             └── MetaCommandSet    ← this component's commands
                 ├── AncillaryDataSet  ← opcode (dec + hex), commandKind
+                ├── BaseMetaCommand   ← FPrimeCommand
                 ├── ArgumentList      ← formal parameters
                 └── CommandContainer  ← opcode, then argument refs
 ```
@@ -160,9 +162,8 @@ mdb:
 
 ### Notes on Yamcs Compatibility
 
-- **Opcodes** are stored in `AncillaryData` elements. To bind them to Yamcs
-  command encoding, add a `CommandContainer` with a fixed `FixedValueEntry` for
-  the opcode field once you have defined your link-layer framing.
+- **Commands** are complete CCSDS space packets, except that the packet length
+  and sequence count are zero. The link's command postprocessor must set both.
 - **String parameters** use unbounded UTF-8 encoding; set a `maxSizeInBits`
   in `StringDataEncoding` if your frame format requires fixed-length strings.
 - **Boolean** values are encoded as 8-bit unsigned integers (0 = false, 1 = true).

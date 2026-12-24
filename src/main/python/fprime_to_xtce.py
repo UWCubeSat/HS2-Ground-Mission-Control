@@ -33,6 +33,17 @@ logger = logging.getLogger(__name__)
 XTCE_NS = "http://www.omg.org/spec/XTCE/20180204"
 XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
 FPRIME_OPCODE_SIZE_BYTES = 4  # FlightComputer uses an unsigned 32-bit FwOpcodeType.
+
+# Every command extends this abstract one, which holds the bytes in front of the opcode.
+FPRIME_COMMAND = "FPrimeCommand"
+FPRIME_COMMAND_APID = 0  # ComCfg.Apid.FW_PACKET_COMMAND
+FPRIME_PACKET_DESCRIPTOR_BITS = 16  # FwPacketDescriptorType
+FPRIME_COMMAND_HEADER = (  # name, value, size in bits
+    ("ccsds_packet_id", 0x1000 | FPRIME_COMMAND_APID, 16),  # version 0, type TC, no secondary header
+    ("ccsds_sequence_control", 0xC000, 16),  # unsegmented; FprimeCommandPostprocessor sets the count
+    ("ccsds_packet_length", 0, 16),  # set by FprimeCommandPostprocessor
+    ("packet_descriptor", FPRIME_COMMAND_APID, FPRIME_PACKET_DESCRIPTOR_BITS),
+)
 SCHEMA_LOC = (
     "http://www.omg.org/spec/XTCE/20180204 "
     "https://www.omg.org/spec/XTCE/20180204/SpaceSystem.xsd"
@@ -356,6 +367,32 @@ def _parse_formal_params(raw_params: list[dict[str, Any]], type_definitions: dic
 # Dictionary parsing
 # ---------------------------------------------------------------------------
 
+def _integer_type_bits(type_definitions: dict[str, Any], name: str) -> int | None:
+    """Return the size of a named F Prime integer type, or None if the dictionary lacks it."""
+    if name not in type_definitions:
+        return None
+    reference = {"kind": "qualifiedIdentifier", "name": name}
+    return _parse_type(reference, name, type_definitions).size
+
+
+def _check_command_framing(type_definitions: dict[str, Any]) -> None:
+    """Fail if the flight software's command layout is not the one generated here."""
+    expected_bits = {
+        "FwPacketDescriptorType": FPRIME_PACKET_DESCRIPTOR_BITS,
+        "FwOpcodeType": FPRIME_OPCODE_SIZE_BYTES * 8,
+    }
+    for name, expected in expected_bits.items():
+        actual = _integer_type_bits(type_definitions, name)
+        if actual not in (None, expected):
+            raise ValueError(f"{name} is {actual} bits, but commands are generated with {expected}")
+
+    for constant in _parse_enum_values(type_definitions.get("ComCfg.Apid", {})):
+        if constant.label == "FW_PACKET_COMMAND" and constant.value != FPRIME_COMMAND_APID:
+            raise ValueError(
+                f"Command APID is {constant.value}, but commands are generated with {FPRIME_COMMAND_APID}"
+            )
+
+
 def parse_dictionary(data: dict[str, Any]) -> FPrimeDictionary:
     metadata = data.get("metadata", {})
     deployment_name = metadata.get("deploymentName", "FPrimeMission")
@@ -367,6 +404,7 @@ def parse_dictionary(data: dict[str, Any]) -> FPrimeDictionary:
                         definition["qualifiedName"]: definition
                         for definition in data.get("typeDefinitions", [])
                         }
+    _check_command_framing(type_definitions)
 
     # Commands
     for raw in data.get("commands", []):
@@ -762,11 +800,11 @@ class _SpaceSystemTree:
             self._systems[path] = system
         return system
 
-    def type_ref(self, path: tuple[str, ...], type_name: str) -> str:
-        """Reference a root-level type from the SpaceSystem at path."""
+    def root_ref(self, path: tuple[str, ...], name: str) -> str:
+        """Reference a root-level item from the SpaceSystem at path."""
         if not path:
-            return type_name
-        return f"/{self.root.get('name')}/{type_name}"
+            return name
+        return f"/{self.root.get('name')}/{name}"
 
     def __len__(self) -> int:
         return len(self._systems)
@@ -788,7 +826,7 @@ def _add_telemetry_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) ->
         tlm_meta = _child(tree.get(path), "TelemetryMetaData")
         p = ET.SubElement(_child(tlm_meta, "ParameterSet"), _xtce("Parameter"))
         p.set("name", pname)
-        p.set("parameterTypeRef", tree.type_ref(path, _xtce_type_name(fprime_type)))
+        p.set("parameterTypeRef", tree.root_ref(path, _xtce_type_name(fprime_type)))
         if description:
             desc = ET.SubElement(p, _xtce("LongDescription"))
             desc.text = description
@@ -829,10 +867,38 @@ def _add_telemetry_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) ->
     )
 
 
+def _add_fixed_value(entry_list: ET.Element, name: str, value: int, size_in_bits: int) -> None:
+    ET.SubElement(
+        entry_list,
+        _xtce("FixedValueEntry"),
+        name=name,
+        binaryValue=value.to_bytes(size_in_bits // 8, "big").hex().upper(),
+        sizeInBits=str(size_in_bits),
+    )
+
+
+def _add_base_command(root: ET.Element) -> None:
+    """Add the abstract command holding the CCSDS primary header and F Prime packet descriptor."""
+    mc = ET.SubElement(
+        _child(_child(root, "CommandMetaData"), "MetaCommandSet"),
+        _xtce("MetaCommand"),
+        {"name": FPRIME_COMMAND, "abstract": "true"},
+    )
+    ET.SubElement(mc, _xtce("LongDescription")).text = (
+        "CCSDS space packet header and F Prime packet descriptor shared by all commands"
+    )
+    cc = ET.SubElement(mc, _xtce("CommandContainer"), {"name": f"{FPRIME_COMMAND}_CC"})
+    entry_list = ET.SubElement(cc, _xtce("EntryList"))
+    for name, value, size_in_bits in FPRIME_COMMAND_HEADER:
+        _add_fixed_value(entry_list, name, value, size_in_bits)
+
+
 def _add_command_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) -> None:
     # Shared ArgumentTypeSet in the root
     arg_type_set = _child(_child(tree.root, "CommandMetaData"), "ArgumentTypeSet")
     _add_argument_types(arg_type_set, dictionary.commands)
+    if dictionary.commands:
+        _add_base_command(tree.root)
 
     seen: set[tuple[tuple[str, ...], str]] = set()
 
@@ -866,13 +932,16 @@ def _add_command_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) -> N
         ad_kind.set("name", "commandKind")
         ad_kind.text = cmd.kind
 
+        base = ET.SubElement(mc, _xtce("BaseMetaCommand"))
+        base.set("metaCommandRef", tree.root_ref(path, FPRIME_COMMAND))
+
         # Argument list
         if cmd.params:
             arg_list = ET.SubElement(mc, _xtce("ArgumentList"))
             for p in cmd.params:
                 arg = ET.SubElement(arg_list, _xtce("Argument"))
                 arg.set("name", _safe_param_name(p.name))
-                arg.set("argumentTypeRef", tree.type_ref(path, _arg_type_ref(p.fprime_type)))
+                arg.set("argumentTypeRef", tree.root_ref(path, _arg_type_ref(p.fprime_type)))
                 if p.description:
                     ld = ET.SubElement(arg, _xtce("LongDescription"))
                     ld.text = p.description
@@ -882,20 +951,16 @@ def _add_command_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) -> N
         cc.set("name", f"{cname}_CC")
         entry_list = ET.SubElement(cc, _xtce("EntryList"))
         try:
-            opcode_bytes = cmd.opcode.to_bytes(FPRIME_OPCODE_SIZE_BYTES, "big")
+            _add_fixed_value(entry_list, "opcode", cmd.opcode, FPRIME_OPCODE_SIZE_BYTES * 8)
         except OverflowError as exc:
             raise ValueError(f"Opcode for {cmd.name} is outside the unsigned 32-bit range: {cmd.opcode}") from exc
-        ET.SubElement(
-            entry_list,
-            _xtce("FixedValueEntry"),
-            name="opcode",
-            binaryValue=opcode_bytes.hex().upper(),
-            sizeInBits=str(FPRIME_OPCODE_SIZE_BYTES * 8),
-        )
 
         for p in cmd.params:
             ae = ET.SubElement(entry_list, _xtce("ArgumentRefEntry"))
             ae.set("argumentRef", _safe_param_name(p.name))
+
+        base_container = ET.SubElement(cc, _xtce("BaseContainer"))
+        base_container.set("containerRef", tree.root_ref(path, f"{FPRIME_COMMAND}_CC"))
 
     logger.info("Built CommandMetaData: %d commands", len(seen))
 
