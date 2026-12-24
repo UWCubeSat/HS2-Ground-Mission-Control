@@ -130,6 +130,7 @@ class FPrimeDictionary:
     commands: list[FPrimeCommand] = field(default_factory=list)
     telemetry: list[FPrimeTelemetry] = field(default_factory=list)
     events: list[FPrimeEvent] = field(default_factory=list)
+    string_length_bits: int | None = None  # FwSizeStoreType, the length in front of each string
 
 
 # ---------------------------------------------------------------------------
@@ -397,14 +398,17 @@ def parse_dictionary(data: dict[str, Any]) -> FPrimeDictionary:
     metadata = data.get("metadata", {})
     deployment_name = metadata.get("deploymentName", "FPrimeMission")
 
-    dictionary = FPrimeDictionary(deployment_name=deployment_name)
-
     # Named types defined in the F Prime dictionary
     type_definitions = {
                         definition["qualifiedName"]: definition
                         for definition in data.get("typeDefinitions", [])
                         }
     _check_command_framing(type_definitions)
+
+    dictionary = FPrimeDictionary(
+        deployment_name=deployment_name,
+        string_length_bits=_integer_type_bits(type_definitions, "FwSizeStoreType"),
+    )
 
     # Commands
     for raw in data.get("commands", []):
@@ -512,7 +516,27 @@ def _xtce_type_name(fprime_type: FPrimeType, param_name: str = "",) -> str:
 def _argument_type_name(fprime_type: FPrimeType, param_name: str = "",) -> str:
     return f"Arg_{_xtce_type_name(fprime_type, param_name)}"
 
-def _add_types(type_set: ET.Element, types: list[FPrimeType], argument: bool,) -> None:
+def _add_string_argument_size(enc: ET.Element, string_size: int | None, length_bits: int | None) -> None:
+    """Encode a string as F Prime does: its length in bytes, then only the bytes it uses."""
+    if string_size is None or length_bits is None:
+        raise ValueError("String arguments need a maximum size and the FwSizeStoreType definition")
+    variable = ET.SubElement(
+        enc,
+        _xtce("Variable"),
+        {"maxSizeInBits": str(length_bits + string_size * 8)},
+    )
+    # The schema requires a DynamicValue. Yamcs skips this name and reads the size from LeadingSize.
+    dynamic = ET.SubElement(variable, _xtce("DynamicValue"))
+    ET.SubElement(dynamic, _xtce("ParameterInstanceRef"), {"parameterRef": "_yamcs_ignore"})
+    ET.SubElement(variable, _xtce("LeadingSize"), {"sizeInBitsOfSizeTag": str(length_bits)})
+
+
+def _add_types(
+    type_set: ET.Element,
+    types: list[FPrimeType],
+    argument: bool,
+    string_length_bits: int | None = None,
+) -> None:
     """Generate XTCE types, including nested arrays and structs."""
 
     added: set[str] = set()
@@ -621,7 +645,9 @@ def _add_types(type_set: ET.Element, types: list[FPrimeType], argument: bool,) -
 
             enc.set("encoding", "UTF-8")
 
-            if t.string_size is not None:
+            if argument:
+                _add_string_argument_size(enc, t.string_size, string_length_bits)
+            elif t.string_size is not None:
                 size = ET.SubElement(
                     enc,
                     _xtce("SizeInBits"),
@@ -717,11 +743,11 @@ def _add_telemetry_parameter_types(type_set: ET.Element, tlm_list: list[FPrimeTe
     }
 
 
-def _add_argument_types(type_set: ET.Element, commands: list[FPrimeCommand],) -> None:
+def _add_argument_types(type_set: ET.Element, dictionary: FPrimeDictionary) -> None:
 
     types = [
         p.fprime_type
-        for cmd in commands
+        for cmd in dictionary.commands
         for p in cmd.params
     ]
 
@@ -729,6 +755,7 @@ def _add_argument_types(type_set: ET.Element, commands: list[FPrimeCommand],) ->
         type_set,
         types,
         argument=True,
+        string_length_bits=dictionary.string_length_bits,
     )
 
 def _arg_type_ref(fprime_type: FPrimeType) -> str:
@@ -896,7 +923,7 @@ def _add_base_command(root: ET.Element) -> None:
 def _add_command_meta(tree: _SpaceSystemTree, dictionary: FPrimeDictionary) -> None:
     # Shared ArgumentTypeSet in the root
     arg_type_set = _child(_child(tree.root, "CommandMetaData"), "ArgumentTypeSet")
-    _add_argument_types(arg_type_set, dictionary.commands)
+    _add_argument_types(arg_type_set, dictionary)
     if dictionary.commands:
         _add_base_command(tree.root)
 

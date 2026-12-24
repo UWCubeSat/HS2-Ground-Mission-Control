@@ -28,6 +28,11 @@ from main.python.validate_xtce import validate
 # Fixtures
 # ---------------------------------------------------------------------------
 
+def _alias(name: str, bits: int) -> dict:
+    integer = {"kind": "integer", "name": f"U{bits}", "size": bits, "signed": False}
+    return {"kind": "alias", "qualifiedName": name, "type": integer, "underlyingType": integer}
+
+
 @pytest.fixture
 def minimal_dict() -> dict:
     return {
@@ -52,6 +57,7 @@ def full_dict() -> dict:
                     {"name": "ERROR", "value": 2},
                 ],
             },
+            _alias("FwSizeStoreType", 16),
         ],
         "commands": [
             {
@@ -78,7 +84,7 @@ def full_dict() -> dict:
                 "opcode": 3,
                 "commandKind": "async",
                 "formalParams": [
-                    {"name": "path", "type": {"kind": "string", "name": "string"}},
+                    {"name": "path", "type": {"kind": "string", "name": "string", "size": 100}},
                     {"name": "flag", "type": {"kind": "bool", "name": "bool"}},
                 ],
                 "annotation": "Send file",
@@ -390,11 +396,6 @@ def test_commands_extend_packet_header(full_dict: dict) -> None:
         assert base_container.get("containerRef") == "/FullMission/FPrimeCommand_CC"
 
 
-def _alias(name: str, bits: int) -> dict:
-    integer = {"kind": "integer", "name": f"U{bits}", "size": bits, "signed": False}
-    return {"kind": "alias", "qualifiedName": name, "type": integer, "underlyingType": integer}
-
-
 @pytest.mark.parametrize(
     "definition",
     [
@@ -457,6 +458,23 @@ def test_bool_argument_type(full_dict: dict) -> None:
     args = {a.get("name"): a for a in arg_list.findall(_xtce("Argument"))}
     assert "flag" in args
     assert args["flag"].get("argumentTypeRef") == "/FullMission/Arg_BooleanType"
+
+
+@pytest.mark.parametrize("length_bits", [16, 64])
+def test_string_argument_has_length_prefix(full_dict: dict, length_bits: int) -> None:
+    full_dict["typeDefinitions"][-1] = _alias("FwSizeStoreType", length_bits)
+    root = build_xtce(parse_dictionary(full_dict))
+    [string_type] = root.iter(_xtce("StringArgumentType"))
+    assert string_type.find(f".//{_xtce('Fixed')}") is None
+    variable = string_type.find(f".//{_xtce('Variable')}")
+    assert variable.get("maxSizeInBits") == str(length_bits + 100 * 8)
+    assert variable.find(_xtce("LeadingSize")).get("sizeInBitsOfSizeTag") == str(length_bits)
+
+
+def test_string_argument_without_length_type_is_rejected(full_dict: dict) -> None:
+    del full_dict["typeDefinitions"][-1]
+    with pytest.raises(ValueError, match="FwSizeStoreType"):
+        build_xtce(parse_dictionary(full_dict))
 
 
 def test_float_parameter_type(full_dict: dict) -> None:

@@ -164,8 +164,9 @@ mdb:
 
 - **Commands** are complete CCSDS space packets, except that the packet length
   and sequence count are zero. The link's command postprocessor must set both.
-- **String parameters** use unbounded UTF-8 encoding; set a `maxSizeInBits`
-  in `StringDataEncoding` if your frame format requires fixed-length strings.
+- **String arguments** are encoded as F Prime does: the length in bytes, sized
+  by `FwSizeStoreType`, followed by only the bytes used. String telemetry still
+  has a fixed width and no length.
 - **Boolean** values are encoded as 8-bit unsigned integers (0 = false, 1 = true).
   Yamcs will display them as integers unless you add an `EnumerationList` with
   `FALSE/TRUE` labels.
