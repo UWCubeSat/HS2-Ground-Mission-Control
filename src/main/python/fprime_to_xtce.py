@@ -577,6 +577,11 @@ def _add_types(
             "struct": "Aggregate",
         }
 
+        if t.kind == "bool" and argument:
+            # F Prime rejects a true value other than 0xFF, and Yamcs encodes booleans as 1.
+            true_and_false = [EnumValue("False", 0x00), EnumValue("True", 0xFF)]
+            t = FPrimeType("enum", t.name, signed=False, size=8, enum_values=true_and_false)
+
         if t.kind not in kind_tags:
             raise ValueError(
                 f"Cannot generate XTCE type for {t.kind}: {t.name}"

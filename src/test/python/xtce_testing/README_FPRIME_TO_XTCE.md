@@ -86,7 +86,7 @@ Expected: **47 passed**
 | `formalParams[].type` with `enumeration` | `EnumeratedParameterType` / `EnumeratedArgumentType` |
 | `integer` types | `IntegerParameterType` / `IntegerArgumentType` (signed/unsigned, sized) |
 | `float` types | `FloatParameterType` / `FloatArgumentType` (IEEE754) |
-| `bool` types | Mapped to 8-bit unsigned integer |
+| `bool` types | `BooleanParameterType` / `EnumeratedArgumentType` (`False` = 0x00, `True` = 0xFF) |
 | `string` types | `StringParameterType` / `StringArgumentType` (UTF-8) |
 | `units` | Preserved in type metadata |
 | `annotation` | Written as `LongDescription` |
@@ -167,9 +167,8 @@ mdb:
 - **String arguments** are encoded as F Prime does: the length in bytes, sized
   by `FwSizeStoreType`, followed by only the bytes used. String telemetry still
   has a fixed width and no length.
-- **Boolean** values are encoded as 8-bit unsigned integers (0 = false, 1 = true).
-  Yamcs will display them as integers unless you add an `EnumerationList` with
-  `FALSE/TRUE` labels.
+- **Boolean arguments** are enumerations because F Prime only accepts 0xFF as
+  true, while Yamcs encodes its own booleans as 1.
 - Yamcs requires the XTCE namespace `http://www.omg.org/space/xtce`; this tool
   always emits the correct namespace.
 - Tested compatible with Yamcs 5.x XTCE loader.

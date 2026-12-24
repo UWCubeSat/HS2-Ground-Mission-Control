@@ -228,16 +228,16 @@ def test_command_enum_arg_type(full_dict: dict) -> None:
     )
     d = parse_dictionary(full_dict)
     root = build_xtce(d)
-    enum_arg_types = list(root.iter(_xtce("EnumeratedArgumentType")))
-    assert [el.get("name") for el in enum_arg_types] == ["Arg_Enum_Sys_StatusType"]
-    assert [child.tag for child in enum_arg_types[0]] == [
+    enum_arg_types = {el.get("name"): el for el in root.iter(_xtce("EnumeratedArgumentType"))}
+    assert set(enum_arg_types) == {"Arg_Enum_Sys_StatusType", "Arg_BooleanType"}
+    assert [child.tag for child in enum_arg_types["Arg_Enum_Sys_StatusType"]] == [
         _xtce("IntegerDataEncoding"),
         _xtce("EnumerationList"),
     ]
     status_arg = root.find(f".//{_xtce('Argument')}[@name='status']")
     assert status_arg is not None
     # The command lives in the "sys" SpaceSystem, so it refers to the root type by path.
-    assert status_arg.get("argumentTypeRef") == f"/FullMission/{enum_arg_types[0].get('name')}"
+    assert status_arg.get("argumentTypeRef") == "/FullMission/Arg_Enum_Sys_StatusType"
 
 
 # ---------------------------------------------------------------------------
@@ -458,6 +458,13 @@ def test_bool_argument_type(full_dict: dict) -> None:
     args = {a.get("name"): a for a in arg_list.findall(_xtce("Argument"))}
     assert "flag" in args
     assert args["flag"].get("argumentTypeRef") == "/FullMission/Arg_BooleanType"
+
+    # F Prime only accepts 0xFF as true
+    [bool_type] = root.findall(f".//{_xtce('EnumeratedArgumentType')}[@name='Arg_BooleanType']")
+    values = {e.get("label"): e.get("value") for e in bool_type.iter(_xtce("Enumeration"))}
+    assert values == {"False": "0", "True": "255"}
+    encoding = bool_type.find(_xtce("IntegerDataEncoding"))
+    assert (encoding.get("sizeInBits"), encoding.get("encoding")) == ("8", "unsigned")
 
 
 @pytest.mark.parametrize("length_bits", [16, 64])
