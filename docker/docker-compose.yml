@@ -33,13 +33,12 @@ services:
     ports:
       - "8090:8090"
       - "10015:10015/udp"
+    restart: unless-stopped
     volumes:
-      - yamcs-data:/yamcs/target/yamcs/yamcs-data
-      # SDLS key is mounted at runtime (never baked into the image); created by
-      # `make sdls-key`, which `make yamcs-up` runs automatically.
+      - yamcs-data:/opt/yamcs/yamcs-data
       - type: bind
         source: ../src/main/yamcs/etc/sdls-presharedkey-256bit
-        target: /yamcs/src/main/yamcs/etc/sdls-presharedkey-256bit
+        target: /opt/yamcs/etc/sdls-presharedkey-256bit
         read_only: true
         bind:
           create_host_path: false
