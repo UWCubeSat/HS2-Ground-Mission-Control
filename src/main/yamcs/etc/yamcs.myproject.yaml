@@ -22,15 +22,23 @@ services:
   - class: org.yamcs.timeline.TimelineService
 
 dataLinks:
-  - name: udp-in
-    class: org.yamcs.tctm.UdpTmDataLink
-    stream: tm_fprime
+  - name: udp-frame-in
+    class: org.yamcs.tctm.ccsds.UdpTmFrameLink
     port: 10015
-    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
-    packetPreprocessorArgs:
-      timestampOffset: -1
-      seqCountOffset: 2
-      byteOrder: BIG_ENDIAN
+    frameType: "TM"
+    spacecraftId: 68          # 0x44
+    frameLength: 1024
+    errorDetection: CRC16
+    virtualChannels:
+      - vcId: 1               # hs2harness uses virtual channel 1
+        ocfPresent: false
+        service: "PACKET"
+        maxPacketLength: 1024
+        stream: tm_fprime
+        packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+        packetPreprocessorArgs:
+          timestampOffset: -1
+          seqCountOffset: 2
   # - name: udp-out
   #   class: org.yamcs.tctm.UdpTcDataLink
   #   stream: tc_realtime

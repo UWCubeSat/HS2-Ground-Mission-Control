@@ -408,6 +408,42 @@
       <xtce:IntegerParameterType name="Header_U32" signed="false">
         <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
       </xtce:IntegerParameterType>
+      <xtce:FloatParameterType name="Scaled_SimDeployment_currentSensor_CH1_CURRENTType" sizeInBits="64">
+        <xtce:UnitSet>
+          <xtce:Unit>A</xtce:Unit>
+        </xtce:UnitSet>
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985">
+          <xtce:DefaultCalibrator>
+            <xtce:PolynomialCalibrator>
+              <xtce:Term coefficient="0.001" exponent="1"/>
+            </xtce:PolynomialCalibrator>
+          </xtce:DefaultCalibrator>
+        </xtce:FloatDataEncoding>
+      </xtce:FloatParameterType>
+      <xtce:FloatParameterType name="Scaled_SimDeployment_currentSensor_CH2_CURRENTType" sizeInBits="64">
+        <xtce:UnitSet>
+          <xtce:Unit>A</xtce:Unit>
+        </xtce:UnitSet>
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985">
+          <xtce:DefaultCalibrator>
+            <xtce:PolynomialCalibrator>
+              <xtce:Term coefficient="0.001" exponent="1"/>
+            </xtce:PolynomialCalibrator>
+          </xtce:DefaultCalibrator>
+        </xtce:FloatDataEncoding>
+      </xtce:FloatParameterType>
+      <xtce:FloatParameterType name="Scaled_SimDeployment_currentSensor_CH3_CURRENTType" sizeInBits="64">
+        <xtce:UnitSet>
+          <xtce:Unit>A</xtce:Unit>
+        </xtce:UnitSet>
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985">
+          <xtce:DefaultCalibrator>
+            <xtce:PolynomialCalibrator>
+              <xtce:Term coefficient="0.001" exponent="1"/>
+            </xtce:PolynomialCalibrator>
+          </xtce:DefaultCalibrator>
+        </xtce:FloatDataEncoding>
+      </xtce:FloatParameterType>
     </xtce:ParameterTypeSet>
     <xtce:ParameterSet>
       <xtce:Parameter name="ccsds_word0" parameterTypeRef="Header_U16"/>
@@ -467,11 +503,11 @@
       <xtce:Parameter name="SimDeployment_mppt_IAC_MA" parameterTypeRef="Float_32Type"/>
       <xtce:Parameter name="SimDeployment_mppt_CHARGING_STATE" parameterTypeRef="Enum_Eps_BQ25756EChargingStateType"/>
       <xtce:Parameter name="SimDeployment_currentSensor_CH1_VOLTAGE" parameterTypeRef="Unsigned_32Type"/>
-      <xtce:Parameter name="SimDeployment_currentSensor_CH1_CURRENT" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH1_CURRENT" parameterTypeRef="Scaled_SimDeployment_currentSensor_CH1_CURRENTType"/>
       <xtce:Parameter name="SimDeployment_currentSensor_CH2_VOLTAGE" parameterTypeRef="Unsigned_32Type"/>
-      <xtce:Parameter name="SimDeployment_currentSensor_CH2_CURRENT" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH2_CURRENT" parameterTypeRef="Scaled_SimDeployment_currentSensor_CH2_CURRENTType"/>
       <xtce:Parameter name="SimDeployment_currentSensor_CH3_VOLTAGE" parameterTypeRef="Unsigned_32Type"/>
-      <xtce:Parameter name="SimDeployment_currentSensor_CH3_CURRENT" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH3_CURRENT" parameterTypeRef="Scaled_SimDeployment_currentSensor_CH3_CURRENTType"/>
       <xtce:Parameter name="SimDeployment_satSm_SatMode" parameterTypeRef="Enum_Sat_ModeType"/>
       <xtce:Parameter name="SimDeployment_satSm_SatCheckoutComplete" parameterTypeRef="BooleanType"/>
       <xtce:Parameter name="SimDeployment_satSm_SatPowerSocPercent" parameterTypeRef="Float_32Type"/>

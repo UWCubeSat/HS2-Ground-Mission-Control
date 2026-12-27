@@ -1,10 +1,12 @@
-#!/usr/bin/env python3
 """Build a Yamcs telemetry database for hs2-sim's `per_channel` downlink.
 
 Reuses the type parsing in fprime_to_xtce.py (same folder). Root container:
 /HS2Sim/FPrimePacket, with one child per telemetry channel and per event.
 
     python fprime_tm_to_xtce.py --input <...TopologyDictionary.json> --output fprime_tm.xml
+    python3 src/main/python/fprime_tm_to_xtce.py \
+    --input "$(find ~/hs2-sim/fsw -name '*TopologyDictionary.json' | head -1)" \
+    --output src/main/yamcs/mdb/fprime_tm.xml
 """
 import argparse
 from pathlib import Path
@@ -14,6 +16,14 @@ import fprime_to_xtce as f
 
 ROOT = "HS2Sim"
 TELEM, LOG = 1, 2   # F' packet descriptors
+
+# Unit conversions shown in Yamcs: end of the channel name -> (multiply by, unit).
+# Add a line for each channel you want converted.
+SCALE = {
+    "currentSensor.CH1_CURRENT": (0.001, "A"),
+    "currentSensor.CH2_CURRENT": (0.001, "A"),
+    "currentSensor.CH3_CURRENT": (0.001, "A"),
+}
 HEADER = [          # name, bits
     ("ccsds_word0", 16), ("ccsds_word1", 16), ("ccsds_length", 16),
     ("packet_type", 16), ("id", 32),
@@ -58,6 +68,26 @@ def expand_member_arrays(data):
                 m["type"] = {"kind": "array", "name": f"{d['qualifiedName']}.{mname}",
                              "size": m.pop("size"), "elementType": m["type"]}
     return data
+
+
+def scaled_type(types, ch):
+    """A copy of the channel's type that multiplies the raw number and carries a unit."""
+    factor, unit = next((v for k, v in SCALE.items() if ch.name.endswith(k)), (None, None))
+    if factor is None:
+        return None
+    t = ch.fprime_type
+    assert t.kind in ("integer", "float"), f"{ch.name} is not a number"
+    name = f"Scaled_{f._safe_param_name(ch.name)}Type"
+    ptype = sub(types, "FloatParameterType", name=name, sizeInBits=64)
+    sub(sub(ptype, "UnitSet"), "Unit").text = unit
+    if t.kind == "float":
+        enc = sub(ptype, "FloatDataEncoding", sizeInBits=t.size, encoding="IEEE754_1985")
+    else:
+        enc = sub(ptype, "IntegerDataEncoding", sizeInBits=t.size,
+                  encoding="twosComplement" if t.signed else "unsigned")
+    poly = sub(sub(enc, "DefaultCalibrator"), "PolynomialCalibrator")
+    sub(poly, "Term", coefficient=factor, exponent=1)
+    return name
 
 
 def build(dictionary):
@@ -107,7 +137,11 @@ def build(dictionary):
     # Names keep the F' path, with "_" for "."
     for ch in dictionary.telemetry:
         name = f._safe_param_name(ch.name)
-        container(name, TELEM, ch.channel_id, [param(name, ch.fprime_type)])
+        field = param(name, ch.fprime_type)
+        scaled = scaled_type(types, ch)
+        if scaled:
+            params[-1].set("parameterTypeRef", scaled)
+        container(name, TELEM, ch.channel_id, [field])
 
     for ev in dictionary.events:
         name = f._safe_param_name(ev.name)
