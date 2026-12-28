@@ -1,0 +1,3189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xtce:SpaceSystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xtce="http://www.omg.org/spec/XTCE/20180204" name="HS2Sim" xsi:schemaLocation="http://www.omg.org/spec/XTCE/20180204 https://www.omg.org/spec/XTCE/20180204/SpaceSystem.xsd">
+  <xtce:Header version="1.0" date="2026-11-18" validationStatus="Unknown"/>
+  <xtce:TelemetryMetaData>
+    <xtce:ParameterTypeSet>
+      <xtce:IntegerParameterType name="Unsigned_32Type" sizeInBits="32" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:IntegerParameterType name="Unsigned_64Type" sizeInBits="64" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="64" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:StringParameterType name="String_40Type">
+        <xtce:StringDataEncoding encoding="UTF-8">
+          <xtce:Variable maxSizeInBits="336">
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
+        </xtce:StringDataEncoding>
+      </xtce:StringParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_VersionCfg_VersionEnumType">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="PROJECT_VERSION_00" value="0"/>
+          <xtce:Enumeration label="PROJECT_VERSION_01" value="1"/>
+          <xtce:Enumeration label="PROJECT_VERSION_02" value="2"/>
+          <xtce:Enumeration label="PROJECT_VERSION_03" value="3"/>
+          <xtce:Enumeration label="PROJECT_VERSION_04" value="4"/>
+          <xtce:Enumeration label="PROJECT_VERSION_05" value="5"/>
+          <xtce:Enumeration label="PROJECT_VERSION_06" value="6"/>
+          <xtce:Enumeration label="PROJECT_VERSION_07" value="7"/>
+          <xtce:Enumeration label="PROJECT_VERSION_08" value="8"/>
+          <xtce:Enumeration label="PROJECT_VERSION_09" value="9"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:StringParameterType name="String_80Type">
+        <xtce:StringDataEncoding encoding="UTF-8">
+          <xtce:Variable maxSizeInBits="656">
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
+        </xtce:StringDataEncoding>
+      </xtce:StringParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_VersionStatusType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="OK" value="0"/>
+          <xtce:Enumeration label="FAILURE" value="1"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:AggregateParameterType name="Struct_Svc_CustomVersionDbType">
+        <xtce:MemberList>
+          <xtce:Member name="version_enum" typeRef="Enum_Svc_VersionCfg_VersionEnumType"/>
+          <xtce:Member name="version_value" typeRef="String_80Type"/>
+          <xtce:Member name="version_status" typeRef="Enum_Svc_VersionStatusType"/>
+        </xtce:MemberList>
+      </xtce:AggregateParameterType>
+      <xtce:ArrayParameterType name="Array_Svc_PassiveRateGroup_CycleTimeType" arrayTypeRef="Unsigned_32Type">
+        <xtce:DimensionList>
+          <xtce:Dimension>
+            <xtce:StartingIndex>
+              <xtce:FixedValue>0</xtce:FixedValue>
+            </xtce:StartingIndex>
+            <xtce:EndingIndex>
+              <xtce:FixedValue>9</xtce:FixedValue>
+            </xtce:EndingIndex>
+          </xtce:Dimension>
+        </xtce:DimensionList>
+      </xtce:ArrayParameterType>
+      <xtce:IntegerParameterType name="Unsigned_16Type" sizeInBits="16" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:FloatParameterType name="Float_32Type" sizeInBits="32">
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985"/>
+      </xtce:FloatParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_BQ25756EChargingStateType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="NOT_CHARGING" value="0"/>
+          <xtce:Enumeration label="TRICKLE_CHARGE" value="1"/>
+          <xtce:Enumeration label="PRE_CHARGE" value="2"/>
+          <xtce:Enumeration label="FAST_CHARGE_CC" value="3"/>
+          <xtce:Enumeration label="TAPER_CHARGE_CV" value="4"/>
+          <xtce:Enumeration label="RESERVED" value="5"/>
+          <xtce:Enumeration label="TOP_OFF_TIMER" value="6"/>
+          <xtce:Enumeration label="CHARGE_DONE" value="7"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Sat_ModeType">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="Safe" value="0"/>
+          <xtce:Enumeration label="Downlink" value="1"/>
+          <xtce:Enumeration label="Science" value="2"/>
+          <xtce:Enumeration label="Charge" value="3"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:BooleanParameterType name="BooleanType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+      </xtce:BooleanParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Adcs_KnowledgeType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="NONE" value="0"/>
+          <xtce:Enumeration label="RATE" value="1"/>
+          <xtce:Enumeration label="SUN_RATE" value="2"/>
+          <xtce:Enumeration label="FULL" value="3"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:FloatParameterType name="Float_64Type" sizeInBits="64">
+        <xtce:FloatDataEncoding sizeInBits="64" encoding="IEEE754_1985"/>
+      </xtce:FloatParameterType>
+      <xtce:ArrayParameterType name="Array_Adcs_QuatType" arrayTypeRef="Float_64Type">
+        <xtce:DimensionList>
+          <xtce:Dimension>
+            <xtce:StartingIndex>
+              <xtce:FixedValue>0</xtce:FixedValue>
+            </xtce:StartingIndex>
+            <xtce:EndingIndex>
+              <xtce:FixedValue>3</xtce:FixedValue>
+            </xtce:EndingIndex>
+          </xtce:Dimension>
+        </xtce:DimensionList>
+      </xtce:ArrayParameterType>
+      <xtce:ArrayParameterType name="Array_Adcs_Vec3Type" arrayTypeRef="Float_64Type">
+        <xtce:DimensionList>
+          <xtce:Dimension>
+            <xtce:StartingIndex>
+              <xtce:FixedValue>0</xtce:FixedValue>
+            </xtce:StartingIndex>
+            <xtce:EndingIndex>
+              <xtce:FixedValue>2</xtce:FixedValue>
+            </xtce:EndingIndex>
+          </xtce:Dimension>
+        </xtce:DimensionList>
+      </xtce:ArrayParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Adcs_SunSourceType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="NONE" value="0"/>
+          <xtce:Enumeration label="MEASURED" value="1"/>
+          <xtce:Enumeration label="PREDICTED" value="2"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Adcs_ControlLawType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="OFF" value="0"/>
+          <xtce:Enumeration label="BDOT" value="1"/>
+          <xtce:Enumeration label="RATE_DAMP" value="2"/>
+          <xtce:Enumeration label="POINT" value="3"/>
+          <xtce:Enumeration label="HOLD" value="4"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Adcs_GoalStatusType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="IDLE" value="0"/>
+          <xtce:Enumeration label="TRACKING" value="1"/>
+          <xtce:Enumeration label="SLEWING" value="2"/>
+          <xtce:Enumeration label="GOAL_UNRESOLVABLE" value="3"/>
+          <xtce:Enumeration label="GOAL_STALE" value="4"/>
+          <xtce:Enumeration label="NO_KNOWLEDGE" value="5"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Adcs_ModeType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="Off" value="0"/>
+          <xtce:Enumeration label="Detumble" value="1"/>
+          <xtce:Enumeration label="SunPointing" value="2"/>
+          <xtce:Enumeration label="AntennaPointing" value="3"/>
+          <xtce:Enumeration label="EarthLimbPointing" value="4"/>
+          <xtce:Enumeration label="AttitudeHold" value="5"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:IntegerParameterType name="Integer_32Type" sizeInBits="32" signed="true">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
+      </xtce:IntegerParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Fw_CmdResponseType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="OK" value="0"/>
+          <xtce:Enumeration label="INVALID_OPCODE" value="1"/>
+          <xtce:Enumeration label="VALIDATION_ERROR" value="2"/>
+          <xtce:Enumeration label="FORMAT_ERROR" value="3"/>
+          <xtce:Enumeration label="EXECUTION_ERROR" value="4"/>
+          <xtce:Enumeration label="BUSY" value="5"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Fw_DeserialStatusType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="OK" value="0"/>
+          <xtce:Enumeration label="BUFFER_EMPTY" value="3"/>
+          <xtce:Enumeration label="FORMAT_ERROR" value="4"/>
+          <xtce:Enumeration label="SIZE_MISMATCH" value="5"/>
+          <xtce:Enumeration label="TYPE_MISMATCH" value="6"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:IntegerParameterType name="Unsigned_8Type" sizeInBits="8" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_EventManager_FilterSeverityType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="WARNING_HI" value="0"/>
+          <xtce:Enumeration label="WARNING_LO" value="1"/>
+          <xtce:Enumeration label="COMMAND" value="2"/>
+          <xtce:Enumeration label="ACTIVITY_HI" value="3"/>
+          <xtce:Enumeration label="ACTIVITY_LO" value="4"/>
+          <xtce:Enumeration label="DIAGNOSTIC" value="5"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Fw_EnabledType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="DISABLED" value="0"/>
+          <xtce:Enumeration label="ENABLED" value="1"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:StringParameterType name="String_240Type">
+        <xtce:StringDataEncoding encoding="UTF-8">
+          <xtce:Variable maxSizeInBits="1936">
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
+        </xtce:StringDataEncoding>
+      </xtce:StringParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_PrmDb_PrmWriteErrorType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="OPEN" value="0"/>
+          <xtce:Enumeration label="DELIMITER" value="1"/>
+          <xtce:Enumeration label="DELIMITER_SIZE" value="2"/>
+          <xtce:Enumeration label="RECORD_SIZE" value="3"/>
+          <xtce:Enumeration label="RECORD_SIZE_SIZE" value="4"/>
+          <xtce:Enumeration label="PARAMETER_ID" value="5"/>
+          <xtce:Enumeration label="PARAMETER_ID_SIZE" value="6"/>
+          <xtce:Enumeration label="PARAMETER_VALUE" value="7"/>
+          <xtce:Enumeration label="PARAMETER_VALUE_SIZE" value="8"/>
+          <xtce:Enumeration label="CRC_PLACE" value="9"/>
+          <xtce:Enumeration label="CRC_REAL" value="10"/>
+          <xtce:Enumeration label="CURR_POSITION" value="11"/>
+          <xtce:Enumeration label="SEEK_ZERO" value="12"/>
+          <xtce:Enumeration label="SEEK_POSITION" value="13"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_PrmDb_PrmReadErrorType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="OPEN" value="0"/>
+          <xtce:Enumeration label="DELIMITER" value="1"/>
+          <xtce:Enumeration label="DELIMITER_SIZE" value="2"/>
+          <xtce:Enumeration label="DELIMITER_VALUE" value="3"/>
+          <xtce:Enumeration label="RECORD_SIZE" value="4"/>
+          <xtce:Enumeration label="RECORD_SIZE_SIZE" value="5"/>
+          <xtce:Enumeration label="RECORD_SIZE_VALUE" value="6"/>
+          <xtce:Enumeration label="PARAMETER_ID" value="7"/>
+          <xtce:Enumeration label="PARAMETER_ID_SIZE" value="8"/>
+          <xtce:Enumeration label="PARAMETER_VALUE" value="9"/>
+          <xtce:Enumeration label="PARAMETER_VALUE_SIZE" value="10"/>
+          <xtce:Enumeration label="CRC" value="11"/>
+          <xtce:Enumeration label="CRC_SIZE" value="12"/>
+          <xtce:Enumeration label="CRC_BUFFER" value="13"/>
+          <xtce:Enumeration label="SEEK_ZERO" value="14"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:StringParameterType name="String_256Type">
+        <xtce:StringDataEncoding encoding="UTF-8">
+          <xtce:Variable maxSizeInBits="2064">
+            <xtce:LeadingSize sizeInBitsOfSizeTag="16"/>
+          </xtce:Variable>
+        </xtce:StringDataEncoding>
+      </xtce:StringParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_PrmDb_PrmDbFileLoadStateType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="IDLE" value="0"/>
+          <xtce:Enumeration label="LOADING_FILE_UPDATES" value="1"/>
+          <xtce:Enumeration label="FILE_UPDATES_STAGED" value="2"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Svc_PrmDb_PrmLoadActionType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="SET_PARAMETER" value="0"/>
+          <xtce:Enumeration label="SAVE_FILE_COMMAND" value="1"/>
+          <xtce:Enumeration label="LOAD_FILE_COMMAND" value="2"/>
+          <xtce:Enumeration label="COMMIT_STAGED_COMMAND" value="3"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Drv_I2cStatusType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="I2C_OK" value="0"/>
+          <xtce:Enumeration label="I2C_ADDRESS_ERR" value="1"/>
+          <xtce:Enumeration label="I2C_WRITE_ERR" value="2"/>
+          <xtce:Enumeration label="I2C_READ_ERR" value="3"/>
+          <xtce:Enumeration label="I2C_OPEN_ERR" value="4"/>
+          <xtce:Enumeration label="I2C_OTHER_ERR" value="5"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_RegOpType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="WRITE" value="0"/>
+          <xtce:Enumeration label="SET" value="1"/>
+          <xtce:Enumeration label="CLEAR" value="2"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_BQ25756Reg8Type">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="PRECHARGE_TERM_CONT" value="20"/>
+          <xtce:Enumeration label="TIME_CONT" value="21"/>
+          <xtce:Enumeration label="THR_STG_CHARGE_CONT" value="22"/>
+          <xtce:Enumeration label="CHARGER_CONT" value="23"/>
+          <xtce:Enumeration label="PIN_CONT_REG" value="24"/>
+          <xtce:Enumeration label="POW_PATH_REV_CONT" value="25"/>
+          <xtce:Enumeration label="MPPT_CONT" value="26"/>
+          <xtce:Enumeration label="CHARGE_THRESH_CONT" value="27"/>
+          <xtce:Enumeration label="CHARGE_REGION_CONT" value="28"/>
+          <xtce:Enumeration label="REV_THRESH_CONT" value="29"/>
+          <xtce:Enumeration label="REV_UNDERVOLT_CONT" value="30"/>
+          <xtce:Enumeration label="CHARGER_STATUS_1" value="33"/>
+          <xtce:Enumeration label="CHARGER_STATUS_2" value="34"/>
+          <xtce:Enumeration label="CHARGER_STATUS_3" value="35"/>
+          <xtce:Enumeration label="FAULT_STATUS" value="36"/>
+          <xtce:Enumeration label="CHARGER_FLAG_1" value="37"/>
+          <xtce:Enumeration label="CHARGER_FLAG_2" value="38"/>
+          <xtce:Enumeration label="FAULT_FLAG" value="39"/>
+          <xtce:Enumeration label="CHARGER_MASK_1" value="40"/>
+          <xtce:Enumeration label="CHARGER_MASK_2" value="41"/>
+          <xtce:Enumeration label="FAULT_MASK" value="42"/>
+          <xtce:Enumeration label="ADC_CONT" value="43"/>
+          <xtce:Enumeration label="ADC_CHANNEL_CONT" value="44"/>
+          <xtce:Enumeration label="GATE_DRV_STRG_CONT" value="59"/>
+          <xtce:Enumeration label="GATE_DRV_DEATTIME_CONT" value="60"/>
+          <xtce:Enumeration label="PART_INFO" value="61"/>
+          <xtce:Enumeration label="REV_BATT_DISCHARGE_CURR" value="98"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_BQ25756Reg16Type">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="CHARGE_VOLT_LIM" value="0"/>
+          <xtce:Enumeration label="CHARGE_CURR_LIM" value="2"/>
+          <xtce:Enumeration label="IMP_CURR_DPM_LIM" value="6"/>
+          <xtce:Enumeration label="IMP_VOLT_DPM_LIM" value="8"/>
+          <xtce:Enumeration label="REV_IMP_CURR_LIM" value="10"/>
+          <xtce:Enumeration label="REV_IMP_VOLT_LIM" value="12"/>
+          <xtce:Enumeration label="PRECHARGE_CURR_LIM" value="16"/>
+          <xtce:Enumeration label="TERM_CURR_LIM" value="18"/>
+          <xtce:Enumeration label="VAC_MAX_POW_POINT" value="31"/>
+          <xtce:Enumeration label="IAC_ADC" value="45"/>
+          <xtce:Enumeration label="IBAT_ADC" value="47"/>
+          <xtce:Enumeration label="VAC_ADC" value="49"/>
+          <xtce:Enumeration label="VBAT_ADC" value="51"/>
+          <xtce:Enumeration label="TS_ADC" value="55"/>
+          <xtce:Enumeration label="VFB_ADC" value="57"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Eps_INA3221RegType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="CONFIGURATION" value="0"/>
+          <xtce:Enumeration label="CH1_SHUNT_VOLTAGE" value="1"/>
+          <xtce:Enumeration label="CH1_BUS_VOLTAGE" value="2"/>
+          <xtce:Enumeration label="CH2_SHUNT_VOLTAGE" value="3"/>
+          <xtce:Enumeration label="CH2_BUS_VOLTAGE" value="4"/>
+          <xtce:Enumeration label="CH3_SHUNT_VOLTAGE" value="5"/>
+          <xtce:Enumeration label="CH3_BUS_VOLTAGE" value="6"/>
+          <xtce:Enumeration label="CH1_CRITICAL_ALERT_LIMIT" value="7"/>
+          <xtce:Enumeration label="CH1_WARNING_ALERT_LIMIT" value="8"/>
+          <xtce:Enumeration label="CH2_CRITICAL_ALERT_LIMIT" value="9"/>
+          <xtce:Enumeration label="CH2_WARNING_ALERT_LIMIT" value="10"/>
+          <xtce:Enumeration label="CH3_CRITICAL_ALERT_LIMIT" value="11"/>
+          <xtce:Enumeration label="CH3_WARNING_ALERT_LIMIT" value="12"/>
+          <xtce:Enumeration label="SHUNT_VOLTAGE_SUM" value="13"/>
+          <xtce:Enumeration label="SHUNT_VOLTAGE_SUM_LIMIT" value="14"/>
+          <xtce:Enumeration label="MASK_ENABLE" value="15"/>
+          <xtce:Enumeration label="POWER_VALID_UPPER_LIMIT" value="16"/>
+          <xtce:Enumeration label="POWER_VALID_LOWER_LIMIT" value="17"/>
+          <xtce:Enumeration label="MANUFACTURER_ID" value="254"/>
+          <xtce:Enumeration label="DIE_ID" value="255"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Adcs_TargetSpecKindType">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="NONE" value="0"/>
+          <xtce:Enumeration label="SUN" value="1"/>
+          <xtce:Enumeration label="INERTIAL" value="2"/>
+          <xtce:Enumeration label="NADIR" value="3"/>
+          <xtce:Enumeration label="ZENITH" value="4"/>
+          <xtce:Enumeration label="VELOCITY" value="5"/>
+          <xtce:Enumeration label="ORBIT_NORMAL" value="6"/>
+          <xtce:Enumeration label="ANTI_ORBIT_NORMAL" value="7"/>
+          <xtce:Enumeration label="ORBIT_NORMAL_AWAY_FROM_SUN" value="8"/>
+          <xtce:Enumeration label="GROUND_POINT" value="9"/>
+          <xtce:Enumeration label="LIMB" value="10"/>
+          <xtce:Enumeration label="SUNLIT_LIMB" value="11"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
+      <xtce:IntegerParameterType name="Header_U8" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="8" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:IntegerParameterType name="Header_U16" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:IntegerParameterType name="Header_U32" signed="false">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="unsigned"/>
+      </xtce:IntegerParameterType>
+      <xtce:FloatParameterType name="Scaled_SimDeployment_currentSensor_CH1_CURRENTType" sizeInBits="64">
+        <xtce:UnitSet>
+          <xtce:Unit>A</xtce:Unit>
+        </xtce:UnitSet>
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985">
+          <xtce:DefaultCalibrator>
+            <xtce:PolynomialCalibrator>
+              <xtce:Term coefficient="0.001" exponent="1"/>
+            </xtce:PolynomialCalibrator>
+          </xtce:DefaultCalibrator>
+        </xtce:FloatDataEncoding>
+      </xtce:FloatParameterType>
+      <xtce:FloatParameterType name="Scaled_SimDeployment_currentSensor_CH2_CURRENTType" sizeInBits="64">
+        <xtce:UnitSet>
+          <xtce:Unit>A</xtce:Unit>
+        </xtce:UnitSet>
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985">
+          <xtce:DefaultCalibrator>
+            <xtce:PolynomialCalibrator>
+              <xtce:Term coefficient="0.001" exponent="1"/>
+            </xtce:PolynomialCalibrator>
+          </xtce:DefaultCalibrator>
+        </xtce:FloatDataEncoding>
+      </xtce:FloatParameterType>
+      <xtce:FloatParameterType name="Scaled_SimDeployment_currentSensor_CH3_CURRENTType" sizeInBits="64">
+        <xtce:UnitSet>
+          <xtce:Unit>A</xtce:Unit>
+        </xtce:UnitSet>
+        <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985">
+          <xtce:DefaultCalibrator>
+            <xtce:PolynomialCalibrator>
+              <xtce:Term coefficient="0.001" exponent="1"/>
+            </xtce:PolynomialCalibrator>
+          </xtce:DefaultCalibrator>
+        </xtce:FloatDataEncoding>
+      </xtce:FloatParameterType>
+    </xtce:ParameterTypeSet>
+    <xtce:ParameterSet>
+      <xtce:Parameter name="ccsds_word0" parameterTypeRef="Header_U16"/>
+      <xtce:Parameter name="ccsds_word1" parameterTypeRef="Header_U16"/>
+      <xtce:Parameter name="ccsds_length" parameterTypeRef="Header_U16"/>
+      <xtce:Parameter name="packet_type" parameterTypeRef="Header_U16"/>
+      <xtce:Parameter name="id" parameterTypeRef="Header_U32"/>
+      <xtce:Parameter name="time_base" parameterTypeRef="Header_U16"/>
+      <xtce:Parameter name="time_context" parameterTypeRef="Header_U8"/>
+      <xtce:Parameter name="time_seconds" parameterTypeRef="Header_U32"/>
+      <xtce:Parameter name="time_useconds" parameterTypeRef="Header_U32"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_CommandsDispatched" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_CommandErrors" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_CommandsDropped" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_events_EventsDropped" parameterTypeRef="Unsigned_64Type"/>
+      <xtce:Parameter name="CdhCore_health_PingLateWarnings" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_version_FrameworkVersion" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_ProjectVersion" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion01" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion02" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion03" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion04" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion05" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion06" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion07" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion08" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion09" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersion10" parameterTypeRef="Struct_Svc_CustomVersionDbType"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion01" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion02" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion03" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion04" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion05" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion06" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion07" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion08" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion09" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersion10" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupEps_MaxCycleTime" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupEps_CycleTime" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupEps_CycleCount" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupEps_PortCycleTime" parameterTypeRef="Array_Svc_PassiveRateGroup_CycleTimeType"/>
+      <xtce:Parameter name="SimDeployment_rateGroupEps_PortCycleTimeHWM" parameterTypeRef="Array_Svc_PassiveRateGroup_CycleTimeType"/>
+      <xtce:Parameter name="SimDeployment_rateGroupAdcs_MaxCycleTime" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupAdcs_CycleTime" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupAdcs_CycleCount" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupAdcs_PortCycleTime" parameterTypeRef="Array_Svc_PassiveRateGroup_CycleTimeType"/>
+      <xtce:Parameter name="SimDeployment_rateGroupAdcs_PortCycleTimeHWM" parameterTypeRef="Array_Svc_PassiveRateGroup_CycleTimeType"/>
+      <xtce:Parameter name="SimDeployment_rateGroupPointing_MaxCycleTime" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupPointing_CycleTime" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupPointing_CycleCount" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_rateGroupPointing_PortCycleTime" parameterTypeRef="Array_Svc_PassiveRateGroup_CycleTimeType"/>
+      <xtce:Parameter name="SimDeployment_rateGroupPointing_PortCycleTimeHWM" parameterTypeRef="Array_Svc_PassiveRateGroup_CycleTimeType"/>
+      <xtce:Parameter name="SimDeployment_mppt_VBATT_MV" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_IBATT_RAW" parameterTypeRef="Unsigned_16Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_VAC_MV" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_IAC_MA" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_CHARGING_STATE" parameterTypeRef="Enum_Eps_BQ25756EChargingStateType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH1_VOLTAGE" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH1_CURRENT" parameterTypeRef="Scaled_SimDeployment_currentSensor_CH1_CURRENTType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH2_VOLTAGE" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH2_CURRENT" parameterTypeRef="Scaled_SimDeployment_currentSensor_CH2_CURRENTType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH3_VOLTAGE" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_CH3_CURRENT" parameterTypeRef="Scaled_SimDeployment_currentSensor_CH3_CURRENTType"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatMode" parameterTypeRef="Enum_Sat_ModeType"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatCheckoutComplete" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatPowerSocPercent" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatOverGroundStation" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatDownlinkQueueDepth" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatCommsReady" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatPanelDeploymentRequired" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_Knowledge" parameterTypeRef="Enum_Adcs_KnowledgeType"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_Attitude" parameterTypeRef="Array_Adcs_QuatType"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_Rate" parameterTypeRef="Array_Adcs_Vec3Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_GyroBias" parameterTypeRef="Array_Adcs_Vec3Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_AttSigmaDeg" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_SunBody" parameterTypeRef="Array_Adcs_Vec3Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_SunSource" parameterTypeRef="Enum_Adcs_SunSourceType"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_InEclipse" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_FrameId" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_SinceFixS" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_Law" parameterTypeRef="Enum_Adcs_ControlLawType"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_Status" parameterTypeRef="Enum_Adcs_GoalStatusType"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_GoalId" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_ErrorDeg" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_RateCmdDps" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_Torque" parameterTypeRef="Array_Adcs_Vec3Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_Moment" parameterTypeRef="Array_Adcs_Vec3Type"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_Mode" parameterTypeRef="Enum_Adcs_ModeType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_GoalLaw" parameterTypeRef="Enum_Adcs_ControlLawType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_GoalId" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_FreeAxis" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_ControllerState" parameterTypeRef="Enum_Adcs_GoalStatusType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_ErrorDeg" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_RefRateDps" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeRegistered_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeRegistered_port" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeRegistered_slot" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeDispatched_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeDispatched_port" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeCompleted_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeError_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeError_error" parameterTypeRef="Enum_Fw_CmdResponseType"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_MalformedCommand_Status" parameterTypeRef="Enum_Fw_DeserialStatusType"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_InvalidCommand_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_TooManyCommands_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_NoOpStringReceived_message" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_TestCmd1Args_arg1" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_TestCmd1Args_arg2" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_TestCmd1Args_arg3" parameterTypeRef="Unsigned_8Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeReregistered_Opcode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_OpCodeReregistered_port" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_CommandDroppedQueueOverflow_OpCode" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_cmdDisp_CommandDroppedQueueOverflow_Context" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_events_SEVERITY_FILTER_STATE_severity" parameterTypeRef="Enum_Svc_EventManager_FilterSeverityType"/>
+      <xtce:Parameter name="CdhCore_events_SEVERITY_FILTER_STATE_enabled" parameterTypeRef="BooleanType"/>
+      <xtce:Parameter name="CdhCore_events_ID_FILTER_ENABLED_ID" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_events_ID_FILTER_LIST_FULL_ID" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_events_ID_FILTER_REMOVED_ID" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_events_ID_FILTER_NOT_FOUND_ID" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_WARN_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_LATE_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_WRONG_KEY_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_WRONG_KEY_badKey" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_CHECK_ENABLE_enabled" parameterTypeRef="Enum_Fw_EnabledType"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_CHECK_PING_enabled" parameterTypeRef="Enum_Fw_EnabledType"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_CHECK_PING_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_CHECK_LOOKUP_ERROR_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_UPDATED_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_UPDATED_warn" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_UPDATED_fatal" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_INVALID_VALUES_entry" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_INVALID_VALUES_warn" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_health_HLTH_PING_INVALID_VALUES_fatal" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_version_FrameworkVersion_version" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_ProjectVersion_version" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_LibraryVersions_version" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersions_version_enum" parameterTypeRef="Enum_Svc_VersionCfg_VersionEnumType"/>
+      <xtce:Parameter name="CdhCore_version_CustomVersions_version_value" parameterTypeRef="String_40Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_0_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_0_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_1_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_1_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_1_arg1" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_2_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_2_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_2_arg1" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_2_arg2" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_3_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_3_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_3_arg1" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_3_arg2" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_3_arg3" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_4_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_4_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_4_arg1" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_4_arg2" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_4_arg3" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_4_arg4" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_arg1" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_arg2" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_arg3" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_arg4" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_5_arg5" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_arg1" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_arg2" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_arg3" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_arg4" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_arg5" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_ASSERT_6_arg6" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_file" parameterTypeRef="String_240Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_line" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_numArgs" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_tlmSend_TlmChanEpochProcessingCapReached_numDeferred" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_tlmSend_TlmChanEpochProcessingCapReached_numTimesDeferredCountReached" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="CdhCore_tlmSend_TlmChanBucketPoolExhausted_Id" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmIdNotFound_Id" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmIdUpdated_Id" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmDbFull_Id" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmIdAdded_Id" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileWriteError_stage" parameterTypeRef="Enum_Svc_PrmDb_PrmWriteErrorType"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileWriteError_record" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileWriteError_error" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileSaveComplete_records" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileReadError_stage" parameterTypeRef="Enum_Svc_PrmDb_PrmReadErrorType"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileReadError_record" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileReadError_error" parameterTypeRef="Integer_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileLoadComplete_databaseString" parameterTypeRef="String_256Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileLoadComplete_recordsTotal" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileLoadComplete_recordsAdded" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileLoadComplete_recordsUpdated" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmDbCopyAllComplete_databaseStringSrc" parameterTypeRef="String_256Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmDbCopyAllComplete_databaseStringDest" parameterTypeRef="String_256Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmDbFileLoadInvalidAction_currentState" parameterTypeRef="Enum_Svc_PrmDb_PrmDbFileLoadStateType"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmDbFileLoadInvalidAction_attemptedAction" parameterTypeRef="Enum_Svc_PrmDb_PrmLoadActionType"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileBadCrc_readCrc" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_prmDb_PrmFileBadCrc_compCrc" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_BusError_status" parameterTypeRef="Enum_Drv_I2cStatusType"/>
+      <xtce:Parameter name="SimDeployment_mppt_AbnormalFlags_chargerFlag1" parameterTypeRef="Unsigned_8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_AbnormalFlags_chargerFlag2" parameterTypeRef="Unsigned_8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_AbnormalFlags_faultStatus" parameterTypeRef="Unsigned_8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_AbnormalFlags_faultFlag" parameterTypeRef="Unsigned_8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register8Written_op" parameterTypeRef="Enum_Eps_RegOpType"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register8Written_regAddr" parameterTypeRef="Enum_Eps_BQ25756Reg8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register8Written_value" parameterTypeRef="Unsigned_8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register16Written_op" parameterTypeRef="Enum_Eps_RegOpType"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register16Written_regAddr" parameterTypeRef="Enum_Eps_BQ25756Reg16Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register16Written_value" parameterTypeRef="Unsigned_16Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register8WriteError_op" parameterTypeRef="Enum_Eps_RegOpType"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register8WriteError_regAddr" parameterTypeRef="Enum_Eps_BQ25756Reg8Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register8WriteError_status" parameterTypeRef="Enum_Drv_I2cStatusType"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register16WriteError_op" parameterTypeRef="Enum_Eps_RegOpType"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register16WriteError_regAddr" parameterTypeRef="Enum_Eps_BQ25756Reg16Type"/>
+      <xtce:Parameter name="SimDeployment_mppt_Register16WriteError_status" parameterTypeRef="Enum_Drv_I2cStatusType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_BusError_status" parameterTypeRef="Enum_Drv_I2cStatusType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_RegisterWritten_op" parameterTypeRef="Enum_Eps_RegOpType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_RegisterWritten_regAddr" parameterTypeRef="Enum_Eps_INA3221RegType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_RegisterWritten_value" parameterTypeRef="Unsigned_16Type"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_RegisterWriteError_op" parameterTypeRef="Enum_Eps_RegOpType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_RegisterWriteError_regAddr" parameterTypeRef="Enum_Eps_INA3221RegType"/>
+      <xtce:Parameter name="SimDeployment_currentSensor_RegisterWriteError_status" parameterTypeRef="Enum_Drv_I2cStatusType"/>
+      <xtce:Parameter name="SimDeployment_epsApp_LowBattery_vbattMv" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_epsApp_LowBattery_socPercent" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_epsApp_CriticalBattery_vbattMv" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_epsApp_CriticalBattery_socPercent" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_epsApp_BatteryRecovered_vbattMv" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_epsApp_BatteryRecovered_socPercent" parameterTypeRef="Float_32Type"/>
+      <xtce:Parameter name="SimDeployment_satSm_SatDetumbleDurationElapsed_ticks" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_AbsoluteFixAcquired_frameId" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_AbsoluteFixAcquired_jumpDeg" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_KnowledgeChanged_knowledge" parameterTypeRef="Enum_Adcs_KnowledgeType"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_StarTrackerReacquired_frameId" parameterTypeRef="Unsigned_32Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_StarTrackerReacquired_jumpDeg" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeEstimator_StarTrackerRejected_innovationDeg" parameterTypeRef="Float_64Type"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_LawChanged_law" parameterTypeRef="Enum_Adcs_ControlLawType"/>
+      <xtce:Parameter name="SimDeployment_attitudeController_LawChanged_status" parameterTypeRef="Enum_Adcs_GoalStatusType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_ModeChanged_previous" parameterTypeRef="Enum_Adcs_ModeType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_ModeChanged_current" parameterTypeRef="Enum_Adcs_ModeType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_PrimaryUnresolvable_mode" parameterTypeRef="Enum_Adcs_ModeType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_PrimaryUnresolvable_kind" parameterTypeRef="Enum_Adcs_TargetSpecKindType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_PrimaryUnresolvable_knowledge" parameterTypeRef="Enum_Adcs_KnowledgeType"/>
+      <xtce:Parameter name="SimDeployment_pointingApp_PrimaryResolved_mode" parameterTypeRef="Enum_Adcs_ModeType"/>
+    </xtce:ParameterSet>
+    <xtce:ContainerSet>
+      <xtce:SequenceContainer name="FPrimePacket">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="ccsds_word0"/>
+          <xtce:ParameterRefEntry parameterRef="ccsds_word1"/>
+          <xtce:ParameterRefEntry parameterRef="ccsds_length"/>
+          <xtce:ParameterRefEntry parameterRef="packet_type"/>
+          <xtce:ParameterRefEntry parameterRef="id"/>
+          <xtce:ParameterRefEntry parameterRef="time_base"/>
+          <xtce:ParameterRefEntry parameterRef="time_context"/>
+          <xtce:ParameterRefEntry parameterRef="time_seconds"/>
+          <xtce:ParameterRefEntry parameterRef="time_useconds"/>
+        </xtce:EntryList>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_CommandsDispatched">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_CommandsDispatched"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16777216"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_CommandErrors">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_CommandErrors"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16777217"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_CommandsDropped">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_CommandsDropped"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16777218"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_events_EventsDropped">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_EventsDropped"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16781312"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_PingLateWarnings">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_PingLateWarnings"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16785408"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_FrameworkVersion">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_FrameworkVersion"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789504"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_ProjectVersion">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_ProjectVersion"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789505"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion01">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion01"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789506"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion02">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion02"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789507"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion03">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion03"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789508"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion04">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion04"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789509"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion05">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion05"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789510"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion06">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion06"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789511"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion07">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion07"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789512"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion08">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion08"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789513"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion09">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion09"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789514"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersion10">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersion10"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789515"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion01">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion01"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789516"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion02">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion02"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789517"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion03">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion03"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789518"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion04">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion04"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789519"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion05">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion05"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789520"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion06">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion06"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789521"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion07">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion07"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789522"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion08">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion08"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789523"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion09">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion09"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789524"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersion10">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersion10"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="16789525"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupEps_MaxCycleTime">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupEps_MaxCycleTime"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536940544"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupEps_CycleTime">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupEps_CycleTime"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536940545"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupEps_CycleCount">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupEps_CycleCount"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536940546"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupEps_PortCycleTime">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_rateGroupEps_PortCycleTime">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>9</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536940547"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupEps_PortCycleTimeHWM">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_rateGroupEps_PortCycleTimeHWM">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>9</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536940548"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupAdcs_MaxCycleTime">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupAdcs_MaxCycleTime"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536948736"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupAdcs_CycleTime">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupAdcs_CycleTime"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536948737"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupAdcs_CycleCount">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupAdcs_CycleCount"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536948738"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupAdcs_PortCycleTime">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_rateGroupAdcs_PortCycleTime">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>9</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536948739"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupAdcs_PortCycleTimeHWM">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_rateGroupAdcs_PortCycleTimeHWM">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>9</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536948740"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupPointing_MaxCycleTime">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupPointing_MaxCycleTime"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536952832"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupPointing_CycleTime">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupPointing_CycleTime"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536952833"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupPointing_CycleCount">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_rateGroupPointing_CycleCount"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536952834"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupPointing_PortCycleTime">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_rateGroupPointing_PortCycleTime">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>9</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536952835"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_rateGroupPointing_PortCycleTimeHWM">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_rateGroupPointing_PortCycleTimeHWM">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>9</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="536952836"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_VBATT_MV">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_VBATT_MV"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537919488"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_IBATT_RAW">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_IBATT_RAW"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537919489"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_VAC_MV">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_VAC_MV"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537919490"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_IAC_MA">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_IAC_MA"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537919491"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_CHARGING_STATE">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_CHARGING_STATE"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537919492"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_CH1_VOLTAGE">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_CH1_VOLTAGE"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537923584"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_CH1_CURRENT">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_CH1_CURRENT"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537923585"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_CH2_VOLTAGE">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_CH2_VOLTAGE"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537923586"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_CH2_CURRENT">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_CH2_CURRENT"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537923587"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_CH3_VOLTAGE">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_CH3_VOLTAGE"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537923588"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_CH3_CURRENT">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_CH3_CURRENT"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="537923589"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatMode">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatMode"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016640"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatCheckoutComplete">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatCheckoutComplete"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016641"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatPowerSocPercent">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatPowerSocPercent"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016642"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatOverGroundStation">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatOverGroundStation"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016643"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatDownlinkQueueDepth">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatDownlinkQueueDepth"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016644"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatCommsReady">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatCommsReady"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016645"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatPanelDeploymentRequired">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatPanelDeploymentRequired"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="540016646"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_Knowledge">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_Knowledge"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065216"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_Attitude">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_Attitude">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>3</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065217"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_Rate">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_Rate">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>2</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065218"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_GyroBias">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_GyroBias">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>2</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065219"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_AttSigmaDeg">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_AttSigmaDeg"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065220"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_SunBody">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_SunBody">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>2</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065221"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_SunSource">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_SunSource"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065222"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_InEclipse">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_InEclipse"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065223"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_FrameId">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_FrameId"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065224"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_SinceFixS">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_SinceFixS"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541065225"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_Law">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_Law"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069312"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_Status">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_Status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069313"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_GoalId">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_GoalId"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069314"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_ErrorDeg">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_ErrorDeg"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069315"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_RateCmdDps">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_RateCmdDps"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069316"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_Torque">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_attitudeController_Torque">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>2</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069317"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_Moment">
+        <xtce:EntryList>
+          <xtce:ArrayParameterRefEntry parameterRef="SimDeployment_attitudeController_Moment">
+            <xtce:DimensionList>
+              <xtce:Dimension>
+                <xtce:StartingIndex>
+                  <xtce:FixedValue>0</xtce:FixedValue>
+                </xtce:StartingIndex>
+                <xtce:EndingIndex>
+                  <xtce:FixedValue>2</xtce:FixedValue>
+                </xtce:EndingIndex>
+              </xtce:Dimension>
+            </xtce:DimensionList>
+          </xtce:ArrayParameterRefEntry>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541069318"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_Mode">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_Mode"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073408"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_GoalLaw">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_GoalLaw"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073409"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_GoalId">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_GoalId"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073410"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_FreeAxis">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_FreeAxis"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073411"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_ControllerState">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_ControllerState"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073412"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_ErrorDeg">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_ErrorDeg"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073413"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_RefRateDps">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_RefRateDps"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="1"/>
+              <xtce:Comparison parameterRef="id" value="541073414"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_OpCodeRegistered_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeRegistered_Opcode"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeRegistered_port"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeRegistered_slot"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777216"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_OpCodeDispatched_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeDispatched_Opcode"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeDispatched_port"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777217"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_OpCodeCompleted_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeCompleted_Opcode"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777218"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_OpCodeError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeError_Opcode"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeError_error"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777219"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_MalformedCommand_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_MalformedCommand_Status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777220"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_InvalidCommand_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_InvalidCommand_Opcode"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777221"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_TooManyCommands_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_TooManyCommands_Opcode"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777222"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_NoOpReceived_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777223"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_NoOpStringReceived_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_NoOpStringReceived_message"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777224"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_TestCmd1Args_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_TestCmd1Args_arg1"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_TestCmd1Args_arg2"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_TestCmd1Args_arg3"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777225"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_OpCodeReregistered_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeReregistered_Opcode"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_OpCodeReregistered_port"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777226"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_cmdDisp_CommandDroppedQueueOverflow_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_CommandDroppedQueueOverflow_OpCode"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_cmdDisp_CommandDroppedQueueOverflow_Context"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16777227"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_events_SEVERITY_FILTER_STATE_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_SEVERITY_FILTER_STATE_severity"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_SEVERITY_FILTER_STATE_enabled"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16781312"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_events_ID_FILTER_ENABLED_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_ID_FILTER_ENABLED_ID"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16781313"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_events_ID_FILTER_LIST_FULL_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_ID_FILTER_LIST_FULL_ID"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16781314"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_events_ID_FILTER_REMOVED_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_ID_FILTER_REMOVED_ID"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16781315"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_events_ID_FILTER_NOT_FOUND_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_events_ID_FILTER_NOT_FOUND_ID"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16781316"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_PING_WARN_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_WARN_entry"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785408"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_PING_LATE_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_LATE_entry"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785409"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_PING_WRONG_KEY_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_WRONG_KEY_entry"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_WRONG_KEY_badKey"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785410"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_CHECK_ENABLE_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_CHECK_ENABLE_enabled"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785411"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_CHECK_PING_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_CHECK_PING_enabled"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_CHECK_PING_entry"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785412"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_CHECK_LOOKUP_ERROR_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_CHECK_LOOKUP_ERROR_entry"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785413"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_PING_UPDATED_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_UPDATED_entry"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_UPDATED_warn"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_UPDATED_fatal"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785414"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_health_HLTH_PING_INVALID_VALUES_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_INVALID_VALUES_entry"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_INVALID_VALUES_warn"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_health_HLTH_PING_INVALID_VALUES_fatal"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16785415"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_FrameworkVersion_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_FrameworkVersion_version"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16789504"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_ProjectVersion_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_ProjectVersion_version"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16789505"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_LibraryVersions_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_LibraryVersions_version"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16789506"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_version_CustomVersions_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersions_version_enum"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_version_CustomVersions_version_value"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16789507"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_0_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_0_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_0_line"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797696"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_1_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_1_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_1_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_1_arg1"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797697"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_2_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_2_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_2_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_2_arg1"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_2_arg2"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797698"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_3_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_3_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_3_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_3_arg1"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_3_arg2"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_3_arg3"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797699"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_4_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_4_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_4_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_4_arg1"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_4_arg2"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_4_arg3"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_4_arg4"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797700"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_5_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_arg1"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_arg2"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_arg3"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_arg4"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_5_arg5"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797701"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_ASSERT_6_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_arg1"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_arg2"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_arg3"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_arg4"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_arg5"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_ASSERT_6_arg6"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797702"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_file"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_line"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_fatalAdapter_AF_UNEXPECTED_ASSERT_numArgs"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16797703"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_tlmSend_TlmChanEpochProcessingCapReached_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_tlmSend_TlmChanEpochProcessingCapReached_numDeferred"/>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_tlmSend_TlmChanEpochProcessingCapReached_numTimesDeferredCountReached"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16801792"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="CdhCore_tlmSend_TlmChanBucketPoolExhausted_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="CdhCore_tlmSend_TlmChanBucketPoolExhausted_Id"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="16801793"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmIdNotFound_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmIdNotFound_Id"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944640"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmIdUpdated_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmIdUpdated_Id"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944641"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmDbFull_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmDbFull_Id"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944642"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmIdAdded_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmIdAdded_Id"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944643"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmFileWriteError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileWriteError_stage"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileWriteError_record"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileWriteError_error"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944644"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmFileSaveComplete_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileSaveComplete_records"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944645"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmFileReadError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileReadError_stage"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileReadError_record"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileReadError_error"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944646"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmFileLoadComplete_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileLoadComplete_databaseString"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileLoadComplete_recordsTotal"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileLoadComplete_recordsAdded"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileLoadComplete_recordsUpdated"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944647"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmDbCommitComplete_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944648"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmDbCopyAllComplete_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmDbCopyAllComplete_databaseStringSrc"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmDbCopyAllComplete_databaseStringDest"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944649"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmDbFileLoadFailed_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944650"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmDbFileLoadInvalidAction_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmDbFileLoadInvalidAction_currentState"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmDbFileLoadInvalidAction_attemptedAction"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944651"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_prmDb_PrmFileBadCrc_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileBadCrc_readCrc"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_prmDb_PrmFileBadCrc_compCrc"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="536944652"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_IcReset_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919488"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_IcRunning_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919489"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_BusError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_BusError_status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919490"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_AbnormalFlags_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_AbnormalFlags_chargerFlag1"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_AbnormalFlags_chargerFlag2"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_AbnormalFlags_faultStatus"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_AbnormalFlags_faultFlag"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919491"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_Register8Written_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register8Written_op"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register8Written_regAddr"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register8Written_value"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919492"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_Register16Written_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register16Written_op"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register16Written_regAddr"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register16Written_value"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919493"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_Register8WriteError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register8WriteError_op"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register8WriteError_regAddr"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register8WriteError_status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919494"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_mppt_Register16WriteError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register16WriteError_op"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register16WriteError_regAddr"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_mppt_Register16WriteError_status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537919495"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_IcReset_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537923584"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_IcRunning_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537923585"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_BusError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_BusError_status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537923586"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_RegisterWritten_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_RegisterWritten_op"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_RegisterWritten_regAddr"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_RegisterWritten_value"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537923587"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_currentSensor_RegisterWriteError_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_RegisterWriteError_op"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_RegisterWriteError_regAddr"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_currentSensor_RegisterWriteError_status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="537923588"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_epsApp_LowBattery_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_epsApp_LowBattery_vbattMv"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_epsApp_LowBattery_socPercent"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="538968064"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_epsApp_CriticalBattery_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_epsApp_CriticalBattery_vbattMv"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_epsApp_CriticalBattery_socPercent"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="538968065"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_epsApp_BatteryRecovered_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_epsApp_BatteryRecovered_vbattMv"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_epsApp_BatteryRecovered_socPercent"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="538968066"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_epsApp_OcvTableRejected_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="538968067"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatSafeModeCommandReceived_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016640"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatSafeExitCommandReceived_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016641"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatCheckoutCompleteCommandReceived_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016642"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatResetCommandReceived_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016643"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatSafeExitDenied_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016644"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatSafeExitIgnored_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016645"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeSafeEntered_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016646"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeSafeExited_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016647"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeDownlinkEntered_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016648"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeDownlinkExited_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016649"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeScienceEntered_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016650"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeScienceExited_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016651"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeChargeEntered_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016652"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatModeChargeExited_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016653"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatDetumbleDurationElapsed_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_satSm_SatDetumbleDurationElapsed_ticks"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016654"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_satSm_SatPanelDeploymentRequired_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="540016655"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_AbsoluteFixAcquired_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_AbsoluteFixAcquired_frameId"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_AbsoluteFixAcquired_jumpDeg"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541065216"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_KnowledgeChanged_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_KnowledgeChanged_knowledge"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541065217"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_StarTrackerReacquired_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_StarTrackerReacquired_frameId"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_StarTrackerReacquired_jumpDeg"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541065218"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_StarTrackerRejected_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeEstimator_StarTrackerRejected_innovationDeg"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541065219"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeEstimator_FilterReset_Event">
+        <xtce:EntryList/>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541065220"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_attitudeController_LawChanged_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_LawChanged_law"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_attitudeController_LawChanged_status"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541069312"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_ModeChanged_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_ModeChanged_previous"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_ModeChanged_current"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541073408"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_PrimaryUnresolvable_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_PrimaryUnresolvable_mode"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_PrimaryUnresolvable_kind"/>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_PrimaryUnresolvable_knowledge"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541073409"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+      <xtce:SequenceContainer name="SimDeployment_pointingApp_PrimaryResolved_Event">
+        <xtce:EntryList>
+          <xtce:ParameterRefEntry parameterRef="SimDeployment_pointingApp_PrimaryResolved_mode"/>
+        </xtce:EntryList>
+        <xtce:BaseContainer containerRef="FPrimePacket">
+          <xtce:RestrictionCriteria>
+            <xtce:ComparisonList>
+              <xtce:Comparison parameterRef="packet_type" value="2"/>
+              <xtce:Comparison parameterRef="id" value="541073410"/>
+            </xtce:ComparisonList>
+          </xtce:RestrictionCriteria>
+        </xtce:BaseContainer>
+      </xtce:SequenceContainer>
+    </xtce:ContainerSet>
+  </xtce:TelemetryMetaData>
+</xtce:SpaceSystem>
