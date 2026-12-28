@@ -1,5 +1,51 @@
-/* cheeky u dub theme */
-body.theme-dark, .theme-dark :is([class*="dashboard-controls-chrome"], [class*="page-wrapper-primary"]) { background: #150c26 !important; }
-.theme-dark header { background: #21143d !important; border-bottom: 2px solid #b7a57a !important; }
-.theme-dark :is([data-testid*="Panel header"], [data-testid*="Sidebar container"], [data-testid*="mega-menu"]) { background: #1d1233 !important; border-color: #4b2e83 !important; }
-.theme-dark [data-testid*="Panel header"] h2 { color: #b7a57a !important; }
+@import url("https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;600;800&display=swap");
+
+:root { --uw-purple:#4b2e83; --uw-deep:#32006e; --uw-gold:#b7a57a; --uw-light:#e8e3d3; --uw-night:#150c26; }
+
+body, body * { font-family: "Encode Sans", "Segoe UI", Arial, sans-serif !important; }
+body.theme-dark, .theme-dark :is([class*="dashboard-controls-chrome"], [class*="page-wrapper-primary"]) {
+  background: radial-gradient(1200px 600px at 10% -10%, #3a2368 0%, var(--uw-night) 55%) fixed !important;
+}
+
+/* top bar and side menu */
+.theme-dark header { background: linear-gradient(90deg, var(--uw-deep), var(--uw-purple)) !important; border-bottom: 3px solid var(--uw-gold) !important; }
+.theme-dark header a, .theme-dark header [class*="breadcrumb"] { color: var(--uw-light) !important; }
+.theme-dark :is([data-testid*="Sidebar container"], [data-testid*="mega-menu"]) { background: #1d1233 !important; border-color: var(--uw-purple) !important; }
+
+/* panels */
+.theme-dark [data-testid*="Panel header"] {
+  background: linear-gradient(160deg, rgba(75,46,131,.42), rgba(29,18,51,.92)) !important;
+  border: 1px solid rgba(183,165,122,.35) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,.35) !important;
+  overflow: hidden;
+}
+.theme-dark [data-testid*="Panel header"] h2 {
+  color: var(--uw-gold) !important; font-weight: 600 !important;
+  letter-spacing: .04em; text-transform: uppercase; font-size: 12px !important;
+}
+/* banner (transparent text panel) */
+.theme-dark [data-testid*="Panel header"][class*="transparent"], .theme-dark .markdown-html { color: var(--uw-light); }
+.markdown-html h1 { color: var(--uw-gold) !important; font-weight: 800 !important; letter-spacing: .03em; margin: 4px 0 !important; }
+.markdown-html p, .markdown-html li { color: var(--uw-light) !important; }
+.markdown-html code { background: rgba(183,165,122,.18) !important; color: var(--uw-light) !important; }
+
+/* section rows */
+.theme-dark [data-testid*="row-title"], .theme-dark [data-testid*="Row title"] {
+  color: var(--uw-gold) !important; font-weight: 800 !important; letter-spacing: .08em; text-transform: uppercase; font-size: 13px !important;
+}
+
+/* time picker and buttons */
+.theme-dark button[class*="button"] { border-radius: 8px !important; }
+.theme-dark [data-testid*="data-testid RefreshPicker"], .theme-dark [data-testid*="TimePicker"] { border-color: var(--uw-gold) !important; }
+
+/* scrollbars */
+*::-webkit-scrollbar-thumb { background: var(--uw-purple) !important; border-radius: 6px; }
+*::-webkit-scrollbar-track { background: transparent !important; }
+
+/* banner: UW logo on the right of the title */
+.markdown-html h1 { position: relative; }
+.markdown-html h1::after {
+  content: ""; position: absolute; right: 8px; top: 0; width: 120px; height: 62px;
+  background: url("/public/img/hs2/uw-logo.png") right center / contain no-repeat;
+}
