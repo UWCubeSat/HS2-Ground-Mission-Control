@@ -89,8 +89,7 @@ services:
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
       - ./grafana/provisioning/plugins:/etc/grafana/provisioning/plugins:ro
       - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
-      - ./grafana/dashboards:/etc/grafana/dashboards:ro
-      # Users, dashboards and other state created in the UI.
+      - ./grafana/dashboards:/etc/grafana/dashboards  # Writable so that Save in the UI can update the JSON files.
       - grafana-data:/var/lib/grafana
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
