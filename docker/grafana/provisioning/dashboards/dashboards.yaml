@@ -1,14 +1,4 @@
-# Loads every .json file in grafana/dashboards/. Subfolders become Grafana folders.
+# No classic file providers. grafana/dashboards/ is synced by the Repository
+# connection that `make grafana-connect` creates, so UI saves update the files.
 apiVersion: 1
-
-providers:
-  - name: repo
-    type: file
-    # Pick up added, changed and deleted files without a restart.
-    updateIntervalSeconds: 10
-    # Keep the files in the repo as the source of truth: the UI can't overwrite these
-    # dashboards, it offers the JSON to copy back into the file instead.
-    allowUiUpdates: false
-    options:
-      path: /etc/grafana/dashboards
-      foldersFromFilesStructure: true
+providers: []
