@@ -156,6 +156,13 @@
       <xtce:FloatParameterType name="Float_32Type">
         <xtce:FloatDataEncoding sizeInBits="32" encoding="IEEE754_1985"/>
       </xtce:FloatParameterType>
+      <xtce:EnumeratedParameterType name="Enum_Com_ModeType">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="BEACON" value="0"/>
+          <xtce:Enumeration label="STANDARD_DOWNLINK" value="1"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedParameterType>
       <xtce:IntegerParameterType name="Unsigned_16Type">
         <xtce:IntegerDataEncoding sizeInBits="16" encoding="unsigned"/>
       </xtce:IntegerParameterType>
@@ -407,8 +414,8 @@
       <xtce:EnumeratedParameterType name="Enum_Svc_TelemetrySectionType">
         <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
         <xtce:EnumerationList>
-          <xtce:Enumeration label="REALTIME" value="0"/>
-          <xtce:Enumeration label="RECORDED" value="1"/>
+          <xtce:Enumeration label="SOH" value="0"/>
+          <xtce:Enumeration label="REALTIME" value="1"/>
           <xtce:Enumeration label="NUM_SECTIONS" value="2"/>
         </xtce:EnumerationList>
       </xtce:EnumeratedParameterType>
@@ -647,8 +654,8 @@
       <xtce:EnumeratedArgumentType name="Arg_Enum_Svc_TelemetrySectionType">
         <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
         <xtce:EnumerationList>
-          <xtce:Enumeration label="REALTIME" value="0"/>
-          <xtce:Enumeration label="RECORDED" value="1"/>
+          <xtce:Enumeration label="SOH" value="0"/>
+          <xtce:Enumeration label="REALTIME" value="1"/>
           <xtce:Enumeration label="NUM_SECTIONS" value="2"/>
         </xtce:EnumerationList>
       </xtce:EnumeratedArgumentType>
@@ -711,6 +718,13 @@
         <xtce:EnumerationList>
           <xtce:Enumeration label="DISABLED" value="0"/>
           <xtce:Enumeration label="ENABLED" value="1"/>
+        </xtce:EnumerationList>
+      </xtce:EnumeratedArgumentType>
+      <xtce:EnumeratedArgumentType name="Arg_Enum_Com_ModeType">
+        <xtce:IntegerDataEncoding sizeInBits="32" encoding="twosComplement"/>
+        <xtce:EnumerationList>
+          <xtce:Enumeration label="BEACON" value="0"/>
+          <xtce:Enumeration label="STANDARD_DOWNLINK" value="1"/>
         </xtce:EnumerationList>
       </xtce:EnumeratedArgumentType>
       <xtce:EnumeratedArgumentType name="Arg_Enum_Eps_BQ25756Reg8Type">
@@ -3525,6 +3539,61 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:EntryList>
                 <xtce:FixedValueEntry name="opcode" binaryValue="10012000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="enable"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+        </xtce:MetaCommandSet>
+      </xtce:CommandMetaData>
+    </xtce:SpaceSystem>
+    <xtce:SpaceSystem name="comApp">
+      <xtce:TelemetryMetaData>
+        <xtce:ParameterSet>
+          <xtce:Parameter name="downlink_mode" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Com_ModeType"/>
+          <xtce:Parameter name="DownlinkModeUpdateCmd_mode" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Com_ModeType"/>
+          <xtce:Parameter name="DownlinkModeSatStateUpdate_mode" parameterTypeRef="/FlightComputer_FlightComputer/Enum_Com_ModeType"/>
+          <xtce:Parameter name="TxEnableUpdate_tx_enable" parameterTypeRef="/FlightComputer_FlightComputer/BooleanType"/>
+        </xtce:ParameterSet>
+        <xtce:ContainerSet>
+          <xtce:SequenceContainer name="downlink_mode_Container">
+            <xtce:EntryList>
+              <xtce:ParameterRefEntry parameterRef="downlink_mode"/>
+            </xtce:EntryList>
+          </xtce:SequenceContainer>
+        </xtce:ContainerSet>
+      </xtce:TelemetryMetaData>
+      <xtce:CommandMetaData>
+        <xtce:MetaCommandSet>
+          <xtce:MetaCommand name="SET_DOWNLINK_MODE" abstract="false">
+            <xtce:LongDescription>Sets the current downlink mode to downlink_mode</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268529664</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x10017000</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="downlink_mode" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Com_ModeType"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="SET_DOWNLINK_MODE_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="10017000" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="downlink_mode"/>
+              </xtce:EntryList>
+            </xtce:CommandContainer>
+          </xtce:MetaCommand>
+          <xtce:MetaCommand name="UPDATE_TX_ENABLE" abstract="false">
+            <xtce:LongDescription>Updates current tx enable value to new_tx_enable</xtce:LongDescription>
+            <xtce:AncillaryDataSet>
+              <xtce:AncillaryData name="opcode">268529665</xtce:AncillaryData>
+              <xtce:AncillaryData name="opcode_hex">0x10017001</xtce:AncillaryData>
+              <xtce:AncillaryData name="commandKind">sync</xtce:AncillaryData>
+            </xtce:AncillaryDataSet>
+            <xtce:ArgumentList>
+              <xtce:Argument name="new_tx_enable" argumentTypeRef="/FlightComputer_FlightComputer/Arg_BooleanType"/>
+            </xtce:ArgumentList>
+            <xtce:CommandContainer name="UPDATE_TX_ENABLE_CC">
+              <xtce:EntryList>
+                <xtce:FixedValueEntry name="opcode" binaryValue="10017001" sizeInBits="32"/>
+                <xtce:ArgumentRefEntry argumentRef="new_tx_enable"/>
               </xtce:EntryList>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
