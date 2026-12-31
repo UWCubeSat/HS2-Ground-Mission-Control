@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """
 This file copies the basilisk sim's TRUE position to yamcs for grafana rather than using the simDeployment
+
+Notes:
+Arguments still the same as hs2harness:
+python HS2-Ground-Mission-Control/src/main/python/ground_track.py run scenarios/smoke.yaml --clock realtime --accel 10
+
+Reasoning:
+Sim FS telemetry doesn't contain what the satellite ground tracks need, but the basilisk sim does.
+ground_track.py is a simple script that taps into the basilisk sim's step_to function and publishes the satellite's 
+position and attitude to yamcs for grafana.
 """
 
 import json
