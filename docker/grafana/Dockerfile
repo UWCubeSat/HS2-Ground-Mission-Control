@@ -19,3 +19,4 @@ RUN sed -i 's|</head>|<link rel="stylesheet" href="public/custom.css" /></head>|
  && grep -q 'public/custom.css' public/views/index.html
 USER grafana
 RUN grafana cli --pluginsDir "$GF_PATHS_PLUGINS" plugins install jaops-yamcs-app "$YAMCS_PLUGIN_VERSION"
+COPY plugins/yamcs-commandpicker-panel "$GF_PATHS_PLUGINS/yamcs-commandpicker-panel"

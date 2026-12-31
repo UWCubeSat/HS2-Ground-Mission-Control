@@ -43,9 +43,9 @@ body.theme-dark, .theme-dark :is([class*="dashboard-controls-chrome"], [class*="
 *::-webkit-scrollbar-thumb { background: var(--uw-purple) !important; border-radius: 6px; }
 *::-webkit-scrollbar-track { background: transparent !important; }
 
-/* banner: UW logo on the right of the title */
-.markdown-html h1 { position: relative; }
-.markdown-html h1::after {
+/* banner: UW logo on the right of the title, dashboard panels only */
+[data-testid*="Panel header"] .markdown-html h1 { position: relative; }
+[data-testid*="Panel header"] .markdown-html h1::after {
   content: ""; position: absolute; right: 8px; top: 0; width: 120px; height: 62px;
   background: url("/public/img/hs2/uw-logo.png") right center / contain no-repeat;
 }
