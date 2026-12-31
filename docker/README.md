@@ -16,7 +16,7 @@ Run everything from this folder. `make` on its own lists all targets.
 
 | Path | Purpose |
 |------|---------|
-| `docker-compose.yml` | Services: `yamcs`, `mosquitto`, `grafana`, `sim-mqtt`, `sim-skyfield`, `sim-udp`, `pytest` |
+| `docker-compose.yml` | Services: `yamcs`, `mosquitto`, `grafana`, `renderer`, `sim-mqtt`, `sim-skyfield`, `sim-udp`, `pytest` |
 | `Makefile` | The commands below |
 | `yamcs/Dockerfile` | Yamcs image: Maven + Java 17, builds the patched yamcs-mqtt with `yamcs/install-yamcs-mqtt.sh`, compiles the project and runs `mvn yamcs:run` |
 | `yamcs/install-yamcs-mqtt.sh`, `yamcs/yamcs-mqtt-0.2.2-hs2.patch` | Builds `org.yamcs:yamcs-mqtt:0.2.2-hs2` (not on Maven Central): clone upstream 0.2.2, apply the patch, `mvn install` |
@@ -110,23 +110,27 @@ shows the first 100 matches, so before you type it contains only `FlightComputer
 
 #### Loading dashboards from the repo
 
-Put a dashboard `.json` file in `grafana/dashboards/`. Grafana loads it within about 10
-seconds, no restart needed, and picks up later edits the same way. Subfolders become
-Grafana folders. If a dashboard doesn't appear, look for an error in `make grafana-logs`.
+Dashboards in `grafana/dashboards/` are synced with Grafana through a local
+Repository connection, which `make grafana-up` creates if it's missing. They
+appear in the **HS2 dashboards** folder.
 
-To get the file for a dashboard you built in the UI, open it and choose the export icon >
-Export as code > Download file. Leave "Share dashboard with another instance" off so it
-stays linked to the `Yamcs` datasource.
+Click **Save** in Grafana to write your changes to the JSON file, then commit it.
+Changes to the files (for example from `git pull`) sync into Grafana within
+about a minute.
 
-Dashboards loaded this way can't be saved from the UI. To change one, edit it in Grafana,
-then copy the JSON it offers into the file. Two things to watch for:
-
-* A file replaces any dashboard in Grafana with the same ID, including the one it was
-  exported from.
-* Deleting the file deletes the dashboard from Grafana too.
+If you changed the Grafana password, run
+`make grafana-up GRAFANA_PASSWORD='your-password'`.
 
 `hs2-dashboard.json` opens first when you go to Grafana. To use another dashboard, set
 `home_page` in `grafana/grafana.ini` to `/d/<dashboard ID>` and run `make grafana-restart`.
+
+If you want to render an image, you may export to image or  run through the terminal the following:
+```bash
+curl -u ground:ground "http://localhost:3000/render/d/hs2-health/x?width=1600&height=1200&kiosk" -o dash.png
+# optional convert to pdf
+python3 -m pip install img2pdf
+python3 -m img2pdf dash.png -o dash.pdf #
+```
 
 #### Configuration
 

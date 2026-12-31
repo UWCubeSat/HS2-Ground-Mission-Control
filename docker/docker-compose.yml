@@ -80,6 +80,11 @@ services:
     environment:
       # Read by grafana/provisioning/datasources/yamcs.yaml.
       YAMCS_ADDRESS: ${YAMCS_ADDRESS:-yamcs:8090}
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: ${RENDERER_TOKEN:-hs2-local-render}
+    depends_on:
+      - renderer
     ports:
       - "${GRAFANA_PORT:-3000}:3000"
     volumes:
@@ -89,8 +94,7 @@ services:
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
       - ./grafana/provisioning/plugins:/etc/grafana/provisioning/plugins:ro
       - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
-      - ./grafana/dashboards:/etc/grafana/dashboards:ro
-      # Users, dashboards and other state created in the UI.
+      - ./grafana/dashboards:/etc/grafana/dashboards  # Writable so that Save in the UI can update the JSON files.
       - grafana-data:/var/lib/grafana
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
@@ -100,6 +104,14 @@ services:
       start_period: 20s
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    networks:
+      - hs2
+
+  renderer:
+    image: grafana/grafana-image-renderer:latest
+    profiles: ["grafana"]
+    environment:
+      AUTH_TOKEN: ${RENDERER_TOKEN:-hs2-local-render}
     networks:
       - hs2
 

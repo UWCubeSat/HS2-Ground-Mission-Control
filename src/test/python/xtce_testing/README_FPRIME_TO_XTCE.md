@@ -80,13 +80,13 @@ Expected: **47 passed**
 
 | F Prime field | Parsed as |
 |---------------|-----------|
-| `commands[]` | `MetaCommand` with `ArgumentList` and opcode `AncillaryData` |
+| `commands[]` | `MetaCommand` extending `FPrimeCommand`, with `ArgumentList` and opcode `AncillaryData` |
 | `telemetryChannels[]` | `Parameter` + `SequenceContainer` per channel |
 | `events[]` | Event parameters added to `ParameterSet` |
 | `formalParams[].type` with `enumeration` | `EnumeratedParameterType` / `EnumeratedArgumentType` |
 | `integer` types | `IntegerParameterType` / `IntegerArgumentType` (signed/unsigned, sized) |
 | `float` types | `FloatParameterType` / `FloatArgumentType` (IEEE754) |
-| `bool` types | Mapped to 8-bit unsigned integer |
+| `bool` types | `BooleanParameterType` / `EnumeratedArgumentType` (`False` = 0x00, `True` = 0xFF) |
 | `string` types | `StringParameterType` / `StringArgumentType` (UTF-8) |
 | `units` | Preserved in type metadata |
 | `annotation` | Written as `LongDescription` |
@@ -104,7 +104,8 @@ SpaceSystem <deployment>
 ├── TelemetryMetaData
 │   └── ParameterTypeSet      ← all unique parameter types (incl. enums)
 ├── CommandMetaData
-│   └── ArgumentTypeSet       ← all unique argument types (incl. enums)
+│   ├── ArgumentTypeSet       ← all unique argument types (incl. enums)
+│   └── MetaCommandSet        ← abstract FPrimeCommand: CCSDS header, packet descriptor
 └── SpaceSystem <module>      ← e.g. CdhCore
     └── SpaceSystem <instance>    ← e.g. cmdDisp
         ├── TelemetryMetaData
@@ -113,6 +114,7 @@ SpaceSystem <deployment>
         └── CommandMetaData
             └── MetaCommandSet    ← this component's commands
                 ├── AncillaryDataSet  ← opcode (dec + hex), commandKind
+                ├── BaseMetaCommand   ← FPrimeCommand
                 ├── ArgumentList      ← formal parameters
                 └── CommandContainer  ← opcode, then argument refs
 ```
@@ -160,14 +162,13 @@ mdb:
 
 ### Notes on Yamcs Compatibility
 
-- **Opcodes** are stored in `AncillaryData` elements. To bind them to Yamcs
-  command encoding, add a `CommandContainer` with a fixed `FixedValueEntry` for
-  the opcode field once you have defined your link-layer framing.
-- **String parameters** use unbounded UTF-8 encoding; set a `maxSizeInBits`
-  in `StringDataEncoding` if your frame format requires fixed-length strings.
-- **Boolean** values are encoded as 8-bit unsigned integers (0 = false, 1 = true).
-  Yamcs will display them as integers unless you add an `EnumerationList` with
-  `FALSE/TRUE` labels.
+- **Commands** are complete CCSDS space packets, except that the packet length
+  and sequence count are zero. The link's command postprocessor must set both.
+- **String arguments** are encoded as F Prime does: the length in bytes, sized
+  by `FwSizeStoreType`, followed by only the bytes used. String telemetry still
+  has a fixed width and no length.
+- **Boolean arguments** are enumerations because F Prime only accepts 0xFF as
+  true, while Yamcs encodes its own booleans as 1.
 - Yamcs requires the XTCE namespace `http://www.omg.org/space/xtce`; this tool
   always emits the correct namespace.
 - Tested compatible with Yamcs 5.x XTCE loader.

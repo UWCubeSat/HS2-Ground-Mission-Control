@@ -1,0 +1,12 @@
+{
+  "type": "panel",
+  "name": "YAMCS Command Picker",
+  "id": "yamcs-commandpicker-panel",
+  "info": {
+    "description": "Pick a Yamcs command, fill in its arguments and send it.",
+    "author": { "name": "UW CubeSat" },
+    "version": "1.0.0",
+    "logos": { "small": "img/logo.png", "large": "img/logo.png" }
+  },
+  "dependencies": { "grafanaDependency": ">=12.1.0", "plugins": [] }
+}

@@ -22,6 +22,11 @@ ARGS ?=
 
 .DEFAULT_GOAL := help
 
+REPO_API = http://localhost:$(GRAFANA_PORT)/apis/provisioning.grafana.app/v0alpha1/namespaces/default/repositories
+GRAFANA_USER ?= $(shell sed -n 's/^admin_user *= *//p' grafana/grafana.ini)
+GRAFANA_PASSWORD ?= $(shell sed -n 's/^admin_password *= *//p' grafana/grafana.ini)
+GRAFANA_AUTH = -u "$(GRAFANA_USER):$(GRAFANA_PASSWORD)"
+
 # Usage: $(call print_message,ANSI_COLOR_CODE,Your message here)
 define print_message
 	@printf "\033[$(1)m%s\033[0m\n" "$(2)"
@@ -30,7 +35,7 @@ endef
 .PHONY: help all up down clean status logs \
         yamcs-mqtt-install sdls-key yamcs-up yamcs-down yamcs-restart yamcs-logs yamcs-shell \
         mosquitto-up mosquitto-down mosquitto-logs mqtt-link-reset \
-        grafana-up grafana-down grafana-restart grafana-logs grafana-shell \
+        grafana-up grafana-down grafana-restart grafana-logs grafana-shell grafana-connect \
         sim-mqtt sim-udp test smoke-test build
 
 ##@ Everything
@@ -128,20 +133,45 @@ mqtt-link-reset:
 ##@ Grafana
 
 grafana-up: ## build and start Grafana with the Yamcs plugin (waits until it answers)
+	@chmod -R a+rwX grafana/dashboards
 	$(call print_message,36,Building and starting Grafana...)
 	$(COMPOSE) up -d --build --wait --wait-timeout 180 grafana
 	$(call print_message,32,Grafana is up: http://localhost:$(GRAFANA_PORT))
+	@$(MAKE) --no-print-directory grafana-connect
 
 grafana-down: ## stop Grafana (dashboards and users are kept)
-	$(COMPOSE_ALL) rm -f -s grafana
+	$(COMPOSE_ALL) rm -f -s grafana renderer
 
 grafana-restart: grafana-down grafana-up ## restart Grafana (picks up grafana.ini and provisioning edits)
 
 grafana-logs: ## follow Grafana logs
-	$(COMPOSE_ALL) logs -f grafana
+	$(COMPOSE_ALL) logs -f grafana renderer
 
 grafana-shell: ## open a shell in the running Grafana container
 	$(COMPOSE_ALL) exec grafana bash
+
+define REPO_JSON
+{
+  "apiVersion": "provisioning.grafana.app/v0alpha1",
+  "kind": "Repository",
+  "metadata": { "name": "hs2-local" },
+  "spec": {
+    "title": "HS2 dashboards",
+    "type": "local",
+    "local": { "path": "/etc/grafana/dashboards" },
+    "sync": { "enabled": true, "intervalSeconds": 60, "target": "folder" },
+    "workflows": ["write"]
+  }
+}
+endef
+export REPO_JSON
+
+grafana-connect: ## let UI saves write to grafana/dashboards (run once)
+	@curl -fs $(GRAFANA_AUTH) $(REPO_API)/hs2-local >/dev/null \
+	|| curl -fsS $(GRAFANA_AUTH) \
+	     -H "Content-Type: application/json" \
+	     -d "$$REPO_JSON" \
+	     $(REPO_API) >/dev/null
 
 ##@ Simulators (ARGS="..." adds flags; Ctrl+C stops)
 
