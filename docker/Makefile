@@ -140,12 +140,12 @@ grafana-up: ## build and start Grafana with the Yamcs plugin (waits until it ans
 	@$(MAKE) --no-print-directory grafana-connect
 
 grafana-down: ## stop Grafana (dashboards and users are kept)
-	$(COMPOSE_ALL) rm -f -s grafana
+	$(COMPOSE_ALL) rm -f -s grafana renderer
 
 grafana-restart: grafana-down grafana-up ## restart Grafana (picks up grafana.ini and provisioning edits)
 
 grafana-logs: ## follow Grafana logs
-	$(COMPOSE_ALL) logs -f grafana
+	$(COMPOSE_ALL) logs -f grafana renderer
 
 grafana-shell: ## open a shell in the running Grafana container
 	$(COMPOSE_ALL) exec grafana bash
