@@ -445,7 +445,14 @@
         </xtce:FloatDataEncoding>
       </xtce:FloatParameterType>
     </xtce:ParameterTypeSet>
-    <xtce:ParameterSet>
+      <xtce:ParameterSet>
+      <xtce:Parameter name="latitude" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
+      <xtce:Parameter name="longitude" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
+      <xtce:Parameter name="altitude_m" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
+      <xtce:Parameter name="qx" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
+      <xtce:Parameter name="qy" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
+      <xtce:Parameter name="qz" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
+      <xtce:Parameter name="qs" parameterTypeRef="Float_64Type"><xtce:ParameterProperties dataSource="local"/></xtce:Parameter>
       <xtce:Parameter name="ccsds_word0" parameterTypeRef="Header_U16"/>
       <xtce:Parameter name="ccsds_word1" parameterTypeRef="Header_U16"/>
       <xtce:Parameter name="ccsds_length" parameterTypeRef="Header_U16"/>
