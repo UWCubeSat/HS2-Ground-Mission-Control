@@ -28,6 +28,11 @@ from main.python.validate_xtce import validate
 # Fixtures
 # ---------------------------------------------------------------------------
 
+def _alias(name: str, bits: int) -> dict:
+    integer = {"kind": "integer", "name": f"U{bits}", "size": bits, "signed": False}
+    return {"kind": "alias", "qualifiedName": name, "type": integer, "underlyingType": integer}
+
+
 @pytest.fixture
 def minimal_dict() -> dict:
     return {
@@ -52,6 +57,7 @@ def full_dict() -> dict:
                     {"name": "ERROR", "value": 2},
                 ],
             },
+            _alias("FwSizeStoreType", 16),
         ],
         "commands": [
             {
@@ -78,7 +84,7 @@ def full_dict() -> dict:
                 "opcode": 3,
                 "commandKind": "async",
                 "formalParams": [
-                    {"name": "path", "type": {"kind": "string", "name": "string"}},
+                    {"name": "path", "type": {"kind": "string", "name": "string", "size": 100}},
                     {"name": "flag", "type": {"kind": "bool", "name": "bool"}},
                 ],
                 "annotation": "Send file",
@@ -222,16 +228,16 @@ def test_command_enum_arg_type(full_dict: dict) -> None:
     )
     d = parse_dictionary(full_dict)
     root = build_xtce(d)
-    enum_arg_types = list(root.iter(_xtce("EnumeratedArgumentType")))
-    assert [el.get("name") for el in enum_arg_types] == ["Arg_Enum_Sys_StatusType"]
-    assert [child.tag for child in enum_arg_types[0]] == [
+    enum_arg_types = {el.get("name"): el for el in root.iter(_xtce("EnumeratedArgumentType"))}
+    assert set(enum_arg_types) == {"Arg_Enum_Sys_StatusType", "Arg_BooleanType"}
+    assert [child.tag for child in enum_arg_types["Arg_Enum_Sys_StatusType"]] == [
         _xtce("IntegerDataEncoding"),
         _xtce("EnumerationList"),
     ]
     status_arg = root.find(f".//{_xtce('Argument')}[@name='status']")
     assert status_arg is not None
     # The command lives in the "sys" SpaceSystem, so it refers to the root type by path.
-    assert status_arg.get("argumentTypeRef") == f"/FullMission/{enum_arg_types[0].get('name')}"
+    assert status_arg.get("argumentTypeRef") == "/FullMission/Arg_Enum_Sys_StatusType"
 
 
 # ---------------------------------------------------------------------------
@@ -323,13 +329,14 @@ def test_xml_parameters_present(full_dict: dict) -> None:
 def test_xml_metacommands_present(full_dict: dict) -> None:
     d = parse_dictionary(full_dict)
     root = build_xtce(d)
-    assert len(list(root.iter(_xtce("MetaCommand")))) == 3
+    names = [mc.get("name") for mc in root.iter(_xtce("MetaCommand")) if mc.get("abstract") == "false"]
+    assert names == ["CMD_NO_OP", "CMD_SET_RATE", "CMD_SEND_FILE"]
 
 
 def test_xml_opcode_ancillary_data(full_dict: dict) -> None:
     d = parse_dictionary(full_dict)
     root = build_xtce(d)
-    for command in root.iter(_xtce("MetaCommand")):
+    for command in root.findall(f".//{_xtce('MetaCommand')}[@abstract='false']"):
         tags = [child.tag for child in command]
         assert tags.index(_xtce("AncillaryDataSet")) < tags.index(_xtce("CommandContainer"))
         if _xtce("ArgumentList") in tags:
@@ -369,6 +376,42 @@ def test_xml_opcode_precedes_arguments(
     assert entries[0].get("sizeInBits") == "32"
     assert entries[0].get("binaryValue") == expected_hex
     assert [entry.get("argumentRef") for entry in entries[1:]] == argument_names
+
+
+def test_commands_extend_packet_header(full_dict: dict) -> None:
+    root = build_xtce(parse_dictionary(full_dict))
+    base, *commands = root.iter(_xtce("MetaCommand"))
+    assert (base.get("name"), base.get("abstract")) == ("FPrimeCommand", "true")
+    header = "".join(entry.get("binaryValue") for entry in base.iter(_xtce("FixedValueEntry")))
+    # TC packet for APID 0, unsegmented, length left to the postprocessor, FW_PACKET_COMMAND
+    assert header == "1000" "C000" "0000" "0000"
+
+    assert len(commands) == 3
+    for mc in commands:
+        tags = [child.tag.rpartition("}")[2] for child in mc]
+        order = ["LongDescription", "AncillaryDataSet", "BaseMetaCommand", "ArgumentList", "CommandContainer"]
+        assert tags == sorted(tags, key=order.index)
+        assert mc.find(_xtce("BaseMetaCommand")).get("metaCommandRef") == "/FullMission/FPrimeCommand"
+        base_container = mc.find(_xtce("CommandContainer") + "/" + _xtce("BaseContainer"))
+        assert base_container.get("containerRef") == "/FullMission/FPrimeCommand_CC"
+
+
+@pytest.mark.parametrize(
+    "definition",
+    [
+        _alias("FwPacketDescriptorType", 32),
+        _alias("FwOpcodeType", 16),
+        {
+            "kind": "enum",
+            "qualifiedName": "ComCfg.Apid",
+            "enumeratedConstants": [{"name": "FW_PACKET_COMMAND", "value": 9}],
+        },
+    ],
+)
+def test_unexpected_command_framing_is_rejected(full_dict: dict, definition: dict) -> None:
+    full_dict["typeDefinitions"].append(definition)
+    with pytest.raises(ValueError, match="commands are generated with"):
+        parse_dictionary(full_dict)
 
 
 def test_no_duplicate_parameters(full_dict: dict) -> None:
@@ -415,6 +458,30 @@ def test_bool_argument_type(full_dict: dict) -> None:
     args = {a.get("name"): a for a in arg_list.findall(_xtce("Argument"))}
     assert "flag" in args
     assert args["flag"].get("argumentTypeRef") == "/FullMission/Arg_BooleanType"
+
+    # F Prime only accepts 0xFF as true
+    [bool_type] = root.findall(f".//{_xtce('EnumeratedArgumentType')}[@name='Arg_BooleanType']")
+    values = {e.get("label"): e.get("value") for e in bool_type.iter(_xtce("Enumeration"))}
+    assert values == {"False": "0", "True": "255"}
+    encoding = bool_type.find(_xtce("IntegerDataEncoding"))
+    assert (encoding.get("sizeInBits"), encoding.get("encoding")) == ("8", "unsigned")
+
+
+@pytest.mark.parametrize("length_bits", [16, 64])
+def test_string_argument_has_length_prefix(full_dict: dict, length_bits: int) -> None:
+    full_dict["typeDefinitions"][-1] = _alias("FwSizeStoreType", length_bits)
+    root = build_xtce(parse_dictionary(full_dict))
+    [string_type] = root.iter(_xtce("StringArgumentType"))
+    assert string_type.find(f".//{_xtce('Fixed')}") is None
+    variable = string_type.find(f".//{_xtce('Variable')}")
+    assert variable.get("maxSizeInBits") == str(length_bits + 100 * 8)
+    assert variable.find(_xtce("LeadingSize")).get("sizeInBitsOfSizeTag") == str(length_bits)
+
+
+def test_string_argument_without_length_type_is_rejected(full_dict: dict) -> None:
+    del full_dict["typeDefinitions"][-1]
+    with pytest.raises(ValueError, match="FwSizeStoreType"):
+        build_xtce(parse_dictionary(full_dict))
 
 
 def test_float_parameter_type(full_dict: dict) -> None:
@@ -577,8 +644,10 @@ def test_duplicate_command_in_same_component_skipped(grouped_dict: dict) -> None
 
 def test_unqualified_command_stays_in_root(grouped_dict: dict) -> None:
     root = build_xtce(parse_dictionary(grouped_dict))
-    [mc] = _own(root, "MetaCommand")
+    base, mc = _own(root, "MetaCommand")
+    assert base.get("name") == "FPrimeCommand"
     assert mc.get("name") == "TOP_LEVEL_CMD"
+    assert mc.find(_xtce("BaseMetaCommand")).get("metaCommandRef") == "FPrimeCommand"
     [arg] = mc.iter(_xtce("Argument"))
     assert arg.get("argumentTypeRef") == "Arg_Unsigned_32Type"
 
