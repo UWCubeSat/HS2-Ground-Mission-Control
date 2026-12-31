@@ -3712,6 +3712,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10017000</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">async</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="downlink_mode" argumentTypeRef="/FlightComputer_FlightComputer/Arg_Enum_Com_ModeType"/>
             </xtce:ArgumentList>
@@ -3720,6 +3721,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10017000" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="downlink_mode"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
           <xtce:MetaCommand name="UPDATE_TX_ENABLE" abstract="false">
@@ -3729,6 +3731,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
               <xtce:AncillaryData name="opcode_hex">0x10017001</xtce:AncillaryData>
               <xtce:AncillaryData name="commandKind">sync</xtce:AncillaryData>
             </xtce:AncillaryDataSet>
+            <xtce:BaseMetaCommand metaCommandRef="/FlightComputer_FlightComputer/FPrimeCommand"/>
             <xtce:ArgumentList>
               <xtce:Argument name="new_tx_enable" argumentTypeRef="/FlightComputer_FlightComputer/Arg_BooleanType"/>
             </xtce:ArgumentList>
@@ -3737,6 +3740,7 @@ can reassemble the original file regardless of DP buffer sizing.</xtce:LongDescr
                 <xtce:FixedValueEntry name="opcode" binaryValue="10017001" sizeInBits="32"/>
                 <xtce:ArgumentRefEntry argumentRef="new_tx_enable"/>
               </xtce:EntryList>
+              <xtce:BaseContainer containerRef="/FlightComputer_FlightComputer/FPrimeCommand_CC"/>
             </xtce:CommandContainer>
           </xtce:MetaCommand>
         </xtce:MetaCommandSet>
