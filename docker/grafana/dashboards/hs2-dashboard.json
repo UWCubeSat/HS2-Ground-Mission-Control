@@ -13,7 +13,7 @@
           "enable": true,
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations & Alerts",
+          "name": "Annotations \u0026 Alerts",
           "query": {
             "datasource": {
               "name": "-- Grafana --"
@@ -59,7 +59,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "# HuskySat-2 &nbsp;\u00b7&nbsp; Ground Segment\n**University of Washington, Seattle** &nbsp;|&nbsp; Subsystem health, fault flags and fatal events\n",
+                "content": "# HuskySat-2 \u0026nbsp;·\u0026nbsp; Ground Segment\n**University of Washington, Seattle** \u0026nbsp;|\u0026nbsp; Subsystem health, fault flags and fatal events\n",
                 "mode": "markdown"
               }
             },
@@ -1552,193 +1552,6 @@
                       {
                         "id": "displayName",
                         "value": "Mode"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": ".*"
-                    },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#2f9e6e",
-                              "value": 0
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              "options": {
-                "alignValue": "center",
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "mergeValues": true,
-                "rowHeight": 0.8,
-                "showValue": "always",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
-              }
-            },
-            "version": "13.3.3"
-          }
-        }
-      },
-      "panel-20": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_attitudeEstimator_Knowledge",
-                        "type": "discrete"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": []
-            }
-          },
-          "description": "",
-          "id": 20,
-          "links": [],
-          "title": "ADCS knowledge",
-          "vizConfig": {
-            "group": "state-timeline",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "custom": {
-                    "axisPlacement": "auto",
-                    "fillOpacity": 85,
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineWidth": 0,
-                    "spanNulls": false
-                  },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#d9344f",
-                          "index": 0,
-                          "text": "NONE"
-                        },
-                        "1": {
-                          "color": "#f0a030",
-                          "index": 2,
-                          "text": "RATE"
-                        },
-                        "2": {
-                          "color": "#e3c84a",
-                          "index": 4,
-                          "text": "SUN_RATE"
-                        },
-                        "3": {
-                          "color": "#2f9e6e",
-                          "index": 6,
-                          "text": "FULL"
-                        },
-                        "FULL": {
-                          "color": "#2f9e6e",
-                          "index": 7,
-                          "text": "FULL"
-                        },
-                        "NONE": {
-                          "color": "#d9344f",
-                          "index": 1,
-                          "text": "NONE"
-                        },
-                        "RATE": {
-                          "color": "#f0a030",
-                          "index": 3,
-                          "text": "RATE"
-                        },
-                        "SUN_RATE": {
-                          "color": "#e3c84a",
-                          "index": 5,
-                          "text": "SUN_RATE"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#7d7a9a",
-                          "index": 99,
-                          "text": "no data"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#2f9e6e",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_attitudeEstimator_Knowledge"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Knowledge"
                       }
                     ]
                   },
@@ -3506,390 +3319,6 @@
           }
         }
       },
-      "panel-30": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_attitudeEstimator_InEclipse",
-                        "type": "discrete"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": []
-            }
-          },
-          "description": "",
-          "id": 30,
-          "links": [],
-          "title": "Eclipse",
-          "vizConfig": {
-            "group": "state-timeline",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "custom": {
-                    "axisPlacement": "auto",
-                    "fillOpacity": 85,
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineWidth": 0,
-                    "spanNulls": false
-                  },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#e3c84a",
-                          "index": 0,
-                          "text": "Sunlit"
-                        },
-                        "1": {
-                          "color": "#3b4a9c",
-                          "index": 2,
-                          "text": "Eclipse"
-                        },
-                        "Eclipse": {
-                          "color": "#3b4a9c",
-                          "index": 5,
-                          "text": "Eclipse"
-                        },
-                        "Sunlit": {
-                          "color": "#e3c84a",
-                          "index": 6,
-                          "text": "Sunlit"
-                        },
-                        "false": {
-                          "color": "#e3c84a",
-                          "index": 5,
-                          "text": "Sunlit"
-                        },
-                        "true": {
-                          "color": "#3b4a9c",
-                          "index": 4,
-                          "text": "Eclipse"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#7d7a9a",
-                          "index": 99,
-                          "text": "no data"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#e3c84a",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_attitudeEstimator_InEclipse"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Sun"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": ".*"
-                    },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#e3c84a",
-                              "value": 0
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              "options": {
-                "alignValue": "center",
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "mergeValues": true,
-                "rowHeight": 0.8,
-                "showValue": "always",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
-              }
-            },
-            "version": "13.3.3"
-          }
-        }
-      },
-      "panel-31": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_attitudeController_Status",
-                        "type": "discrete"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": []
-            }
-          },
-          "description": "",
-          "id": 31,
-          "links": [],
-          "title": "Controller status",
-          "vizConfig": {
-            "group": "state-timeline",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "custom": {
-                    "axisPlacement": "auto",
-                    "fillOpacity": 85,
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineWidth": 0,
-                    "spanNulls": false
-                  },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#7d7a9a",
-                          "index": 0,
-                          "text": "IDLE"
-                        },
-                        "1": {
-                          "color": "#2f9e6e",
-                          "index": 2,
-                          "text": "TRACKING"
-                        },
-                        "2": {
-                          "color": "#5b9bd5",
-                          "index": 4,
-                          "text": "SLEWING"
-                        },
-                        "3": {
-                          "color": "#d9344f",
-                          "index": 6,
-                          "text": "GOAL_UNRESOLVABLE"
-                        },
-                        "4": {
-                          "color": "#f0a030",
-                          "index": 8,
-                          "text": "GOAL_STALE"
-                        },
-                        "5": {
-                          "color": "#d9344f",
-                          "index": 10,
-                          "text": "NO_KNOWLEDGE"
-                        },
-                        "GOAL_STALE": {
-                          "color": "#f0a030",
-                          "index": 9,
-                          "text": "GOAL_STALE"
-                        },
-                        "GOAL_UNRESOLVABLE": {
-                          "color": "#d9344f",
-                          "index": 7,
-                          "text": "GOAL_UNRESOLVABLE"
-                        },
-                        "IDLE": {
-                          "color": "#7d7a9a",
-                          "index": 1,
-                          "text": "IDLE"
-                        },
-                        "NO_KNOWLEDGE": {
-                          "color": "#d9344f",
-                          "index": 11,
-                          "text": "NO_KNOWLEDGE"
-                        },
-                        "SLEWING": {
-                          "color": "#5b9bd5",
-                          "index": 5,
-                          "text": "SLEWING"
-                        },
-                        "TRACKING": {
-                          "color": "#2f9e6e",
-                          "index": 3,
-                          "text": "TRACKING"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#7d7a9a",
-                          "index": 99,
-                          "text": "no data"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#2f9e6e",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_attitudeController_Status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Goal"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": ".*"
-                    },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#2f9e6e",
-                              "value": 0
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              "options": {
-                "alignValue": "center",
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "mergeValues": true,
-                "rowHeight": 0.8,
-                "showValue": "always",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
-              }
-            },
-            "version": "13.3.3"
-          }
-        }
-      },
       "panel-32": {
         "kind": "Panel",
         "spec": {
@@ -4140,6 +3569,7 @@
                 "overrides": []
               },
               "options": {
+                "confirmBeforeSend": true,
                 "datasourceUid": "yamcs",
                 "endpoint": "myproject_realtime"
               }
@@ -4240,11 +3670,426 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "# HuskySat-2 &nbsp;\u00b7&nbsp; Ground Segment\n**University of Washington, Seattle** &nbsp;|&nbsp; Subsystem health, fault flags and fatal events\n",
+                "content": "# HuskySat-2 \u0026nbsp;·\u0026nbsp; Ground Segment\n**University of Washington, Seattle** \u0026nbsp;|\u0026nbsp; Commanding and Command Logs\n\n",
                 "mode": "markdown"
               }
             },
             "version": "13.3.3"
+          }
+        }
+      },
+      "panel-38": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/latitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/longitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": [
+                {
+                  "group": "joinByField",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "byField": "time",
+                      "mode": "outer"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "",
+          "id": 38,
+          "links": [],
+          "title": "Ground track",
+          "vizConfig": {
+            "group": "geomap",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
+              "options": {
+                "basemap": {
+                  "type": "default"
+                },
+                "controls": {
+                  "mouseWheelZoom": true,
+                  "showAttribution": true,
+                  "showDebug": false,
+                  "showMeasure": false,
+                  "showScale": false,
+                  "showZoom": true
+                },
+                "layers": [
+                  {
+                    "config": {
+                      "style": {
+                        "color": {
+                          "fixed": "red"
+                        },
+                        "size": {
+                          "fixed": 3
+                        }
+                      }
+                    },
+                    "location": {
+                      "latitude": "/HS2Sim/latitude",
+                      "longitude": "/HS2Sim/longitude",
+                      "mode": "coords"
+                    },
+                    "name": "Track",
+                    "type": "markers"
+                  }
+                ],
+                "tooltip": {
+                  "mode": "details"
+                },
+                "view": {
+                  "allLayers": true,
+                  "dashboardVariable": false,
+                  "id": "zero",
+                  "lat": 0,
+                  "lon": 0,
+                  "noRepeat": false,
+                  "zoom": 1
+                }
+              }
+            },
+            "version": "13.3.3"
+          }
+        }
+      },
+      "panel-39": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/longitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/latitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/altitude_m",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "C"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qx",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "D"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qy",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "E"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qz",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "F"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qs",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "G"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": [
+                {
+                  "group": "joinByField",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "byField": "time",
+                      "mode": "outer"
+                    }
+                  }
+                },
+                {
+                  "group": "filterByValue",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "filters": [
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/longitude"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/latitude"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/altitude_m"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qx"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qy"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qz"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qs"
+                        }
+                      ],
+                      "match": "any",
+                      "type": "exclude"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "",
+          "id": 39,
+          "links": [],
+          "title": "Satellite 3D",
+          "vizConfig": {
+            "group": "lucasbremond-satellitevisualizer-panel",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
+              "options": {
+                "accessToken": "PASTE_CESIUM_ION_TOKEN",
+                "assetMode": "Model",
+                "coordinatesType": "Geodetic",
+                "locationPointColor": "white",
+                "locationPointSize": 10,
+                "locations": [],
+                "modelAssetId": 0,
+                "modelAssetUri": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Duck/glTF-Binary/Duck.glb",
+                "modelMaximumScale": 20000,
+                "modelMinimumPixelSize": 128,
+                "modelScale": 1,
+                "pointColor": "red",
+                "pointSize": 30,
+                "showAnimation": false,
+                "showBaseLayerPicker": false,
+                "showCredits": true,
+                "showInfoBox": false,
+                "showProjectionPicker": false,
+                "showSceneModePicker": false,
+                "showTimeline": false,
+                "subscribeToDataHoverEvent": true,
+                "trajectoryColor": "gray",
+                "trajectoryDashLength": 16,
+                "trajectoryShow": true,
+                "trajectoryWidth": 1
+              }
+            },
+            "version": "1.12.0"
           }
         }
       },
@@ -5224,363 +5069,6 @@
             "version": "13.3.3"
           }
         }
-      },
-      "panel-38": {
-        "kind": "Panel",
-        "spec": {
-          "id": 38,
-          "title": "Ground track",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "A",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/latitude",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "B",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/longitude",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                }
-              ],
-              "transformations": [
-                {
-                  "kind": "Transformation",
-                  "group": "joinByField",
-                  "spec": {
-                    "options": {
-                      "byField": "time",
-                      "mode": "outer"
-                    }
-                  }
-                }
-              ],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "geomap",
-            "version": "13.3.2",
-            "spec": {
-              "options": {
-                "view": {
-                  "id": "zero",
-                  "lat": 0,
-                  "lon": 0,
-                  "zoom": 1
-                },
-                "basemap": {
-                  "type": "default"
-                },
-                "layers": [
-                  {
-                    "type": "markers",
-                    "name": "Track",
-                    "location": {
-                      "mode": "coords",
-                      "latitude": "/HS2Sim/latitude",
-                      "longitude": "/HS2Sim/longitude"
-                    },
-                    "config": {
-                      "style": {
-                        "size": {
-                          "fixed": 3
-                        },
-                        "color": {
-                          "fixed": "red"
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
-              }
-            }
-          }
-        }
-      },
-      "panel-39": {
-        "kind": "Panel",
-        "spec": {
-          "id": 39,
-          "title": "Satellite 3D",
-          "description": "",
-          "links": [],
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "A",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/longitude",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "B",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/latitude",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "C",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/altitude_m",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "D",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/qx",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "E",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/qy",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "F",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/qz",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "refId": "G",
-                    "hidden": false,
-                    "query": {
-                      "kind": "DataQuery",
-                      "group": "jaops-yamcs-datasource",
-                      "version": "v0",
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/qs",
-                        "type": "plot"
-                      }
-                    }
-                  }
-                }
-              ],
-              "transformations": [
-                {
-                  "kind": "Transformation",
-                  "group": "joinByField",
-                  "spec": {
-                    "options": {
-                      "byField": "time",
-                      "mode": "outer"
-                    }
-                  }
-                },
-                {
-                  "kind": "Transformation",
-                  "group": "filterByValue",
-                  "spec": {
-                    "options": {
-                      "type": "exclude",
-                      "match": "any",
-                      "filters": [
-                        {
-                          "fieldName": "/HS2Sim/longitude",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        },
-                        {
-                          "fieldName": "/HS2Sim/latitude",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        },
-                        {
-                          "fieldName": "/HS2Sim/altitude_m",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        },
-                        {
-                          "fieldName": "/HS2Sim/qx",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        },
-                        {
-                          "fieldName": "/HS2Sim/qy",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        },
-                        {
-                          "fieldName": "/HS2Sim/qz",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        },
-                        {
-                          "fieldName": "/HS2Sim/qs",
-                          "config": {
-                            "id": "isNull",
-                            "options": {}
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              ],
-              "queryOptions": {}
-            }
-          },
-          "vizConfig": {
-            "kind": "VizConfig",
-            "group": "lucasbremond-satellitevisualizer-panel",
-            "version": "1.12.0",
-            "spec": {
-              "options": {
-                "accessToken": "PASTE_CESIUM_ION_TOKEN",
-                "coordinatesType": "Geodetic"
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
-              }
-            }
-          }
-        }
       }
     },
     "layout": {
@@ -5756,7 +5244,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5809,7 +5297,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5821,8 +5309,8 @@
                                     "kind": "ElementReference",
                                     "name": "panel-17"
                                   },
-                                  "height": 5,
-                                  "width": 6,
+                                  "height": 10,
+                                  "width": 8,
                                   "x": 0,
                                   "y": 0
                                 }
@@ -5834,9 +5322,9 @@
                                     "kind": "ElementReference",
                                     "name": "panel-18"
                                   },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 6,
+                                  "height": 10,
+                                  "width": 8,
+                                  "x": 8,
                                   "y": 0
                                 }
                               },
@@ -5847,22 +5335,9 @@
                                     "kind": "ElementReference",
                                     "name": "panel-19"
                                   },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 12,
-                                  "y": 0
-                                }
-                              },
-                              {
-                                "kind": "GridLayoutItem",
-                                "spec": {
-                                  "element": {
-                                    "kind": "ElementReference",
-                                    "name": "panel-20"
-                                  },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 18,
+                                  "height": 10,
+                                  "width": 8,
+                                  "x": 16,
                                   "y": 0
                                 }
                               }
@@ -5875,7 +5350,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5941,99 +5416,60 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
-                          "kind": "GridLayout",
+                          "kind": "AutoGridLayout",
                           "spec": {
+                            "columnWidthMode": "standard",
                             "items": [
                               {
-                                "kind": "GridLayoutItem",
+                                "kind": "AutoGridLayoutItem",
                                 "spec": {
                                   "element": {
                                     "kind": "ElementReference",
                                     "name": "panel-27"
-                                  },
-                                  "height": 8,
-                                  "width": 8,
-                                  "x": 0,
-                                  "y": 0
+                                  }
                                 }
                               },
                               {
-                                "kind": "GridLayoutItem",
+                                "kind": "AutoGridLayoutItem",
                                 "spec": {
                                   "element": {
                                     "kind": "ElementReference",
                                     "name": "panel-28"
-                                  },
-                                  "height": 8,
-                                  "width": 8,
-                                  "x": 8,
-                                  "y": 0
+                                  }
                                 }
                               },
                               {
-                                "kind": "GridLayoutItem",
+                                "kind": "AutoGridLayoutItem",
                                 "spec": {
                                   "element": {
                                     "kind": "ElementReference",
                                     "name": "panel-29"
-                                  },
-                                  "height": 8,
-                                  "width": 8,
-                                  "x": 16,
-                                  "y": 0
+                                  }
                                 }
                               },
                               {
-                                "kind": "GridLayoutItem",
-                                "spec": {
-                                  "element": {
-                                    "kind": "ElementReference",
-                                    "name": "panel-30"
-                                  },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 0,
-                                  "y": 8
-                                }
-                              },
-                              {
-                                "kind": "GridLayoutItem",
-                                "spec": {
-                                  "element": {
-                                    "kind": "ElementReference",
-                                    "name": "panel-31"
-                                  },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 6,
-                                  "y": 8
-                                }
-                              },
-                              {
-                                "kind": "GridLayoutItem",
+                                "kind": "AutoGridLayoutItem",
                                 "spec": {
                                   "element": {
                                     "kind": "ElementReference",
                                     "name": "panel-32"
-                                  },
-                                  "height": 5,
-                                  "width": 12,
-                                  "x": 12,
-                                  "y": 8
+                                  }
                                 }
                               }
-                            ]
+                            ],
+                            "maxColumnCount": 3,
+                            "rowHeightMode": "standard"
                           }
                         },
-                        "title": "ADCS (appears when an ADCS scenario runs)"
+                        "title": "ADCS"
                       }
                     },
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -6135,7 +5571,7 @@
                             ]
                           }
                         },
-                        "title": "Send & LOGS"
+                        "title": "Send \u0026 LOGS"
                       }
                     }
                   ]
@@ -6147,7 +5583,6 @@
           {
             "kind": "TabsLayoutTab",
             "spec": {
-              "title": "Ground tracking",
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
@@ -6159,10 +5594,10 @@
                           "kind": "ElementReference",
                           "name": "panel-38"
                         },
-                        "x": 0,
-                        "y": 0,
+                        "height": 18,
                         "width": 12,
-                        "height": 18
+                        "x": 0,
+                        "y": 0
                       }
                     },
                     {
@@ -6172,15 +5607,16 @@
                           "kind": "ElementReference",
                           "name": "panel-39"
                         },
-                        "x": 12,
-                        "y": 0,
+                        "height": 18,
                         "width": 12,
-                        "height": 18
+                        "x": 12,
+                        "y": 0
                       }
                     }
                   ]
                 }
-              }
+              },
+              "title": "Ground tracking"
             }
           }
         ]
