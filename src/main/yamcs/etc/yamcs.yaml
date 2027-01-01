@@ -7,6 +7,20 @@ services:
         allowOrigin: "*"
         allowCredentials: false
 
+yamcs-web:
+  # tag: "Ground" # my option more clutter
+  logo: "/etc/uw-logo.png"
+  siteLinks: # YAMCS version 5.12.8 doesn't have siteLinks but 5.13 does
+    - label: "Grafana Dashboard"
+      url: "http://localhost:3000/d/hs2-health"
+      external: true
+    - label: "Github Repository"
+      url: "https://github.com/UWCubeSat/HS2-Ground-Mission-Control"
+      external: true
+  disableLoginForm: false        
+  # logoutRedirectUrl: "some url"
+  # extraHeaderHTML: "HTML header if u want"
+
 # This is where Yamcs will persist its data. Paths are resolved relative to where Yamcs is running
 # from (by default: target/yamcs). This means that `mvn clean` will remove also persisted data.
 # Change this property to an absolute path in case you want to persist your data.

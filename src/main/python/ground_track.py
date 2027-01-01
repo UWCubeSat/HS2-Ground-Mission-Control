@@ -53,7 +53,7 @@ def _publish(state):
     }
     body = {"request": [{"id": {"name": f"/HS2Sim/{k}"},
                           "value": {"type": "DOUBLE", "doubleValue": v}} for k, v in values.items()]}
-    login = f"{os.getenv('YAMCS_USER', 'operator')}:{os.getenv('YAMCS_PASSWORD', 'operate')}"
+    login = f"{os.getenv('YAMCS_USER', 'ground')}:{os.getenv('YAMCS_PASSWORD', 'ground')}"
     headers = {"Content-Type": "application/json",
                "Authorization": "Basic " + base64.b64encode(login.encode()).decode()}
     request = urllib.request.Request(URL, json.dumps(body).encode(), headers)
