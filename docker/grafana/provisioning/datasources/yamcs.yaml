@@ -17,7 +17,8 @@ datasources:
           path: $YAMCS_ADDRESS
           tlsEnabled: false
           tlsInsecure: false
-          authEnabled: false
+          authEnabled: true
+          username: grafana
           protobuf: true
       endpoints:
         myproject_realtime:
@@ -25,3 +26,5 @@ datasources:
           host: yamcs
           instance: myproject
           processor: realtime
+    secureJsonData:
+      yamcs-password: "ground" # same <grafana.ini password>

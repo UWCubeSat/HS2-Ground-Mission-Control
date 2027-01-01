@@ -21,6 +21,14 @@ RUN mkdir /opt/yamcs \
  && tar -xzf target/*-bundle.tar.gz -C /opt/yamcs --strip-components=1 \
  && test -x /opt/yamcs/bin/yamcsd
 
+# YAMCS login page customization (change uw-logo.png if needed)
+COPY docker/yamcs/login ./login
+RUN JAR=$(ls /opt/yamcs/lib/yamcs-core-*.jar) \
+ && jar xf $JAR auth/static/auth.css \
+ && cat login/login.css >> auth/static/auth.css \
+ && cp login/uw-logo.png auth/static/yamcs300.png \ 
+ && jar uf $JAR auth/static/auth.css auth/static/yamcs300.png
+
 FROM eclipse-temurin:17-jre
 
 RUN apt-get update \

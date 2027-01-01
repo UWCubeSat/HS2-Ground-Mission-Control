@@ -1,0 +1,12 @@
+Operator:
+  ReadParameter: [".*"]
+  WriteParameter: [".*"]
+  ReadPacket: [".*"]
+  Command: [".*"]
+  CommandHistory: [".*"]
+  System: [ReadEvents, ReadAlarms, ControlAlarms, ReadLinks, ControlLinks, ReadCommandHistory, GetMissionDatabase]
+Viewer:
+  ReadParameter: [".*"]
+  ReadPacket: [".*"]
+  CommandHistory: [".*"]
+  System: [ReadEvents, ReadAlarms, ReadLinks, ReadCommandHistory, GetMissionDatabase]

@@ -5,6 +5,7 @@
 !.mvn
 !docker/yamcs/install-yamcs-mqtt.sh
 !docker/yamcs/yamcs-mqtt-0.2.2-hs2.patch
+!docker/yamcs/login
 !src/main/java
 !src/main/yamcs
 # SDLS key is mounted at runtime, never baked into the image.
