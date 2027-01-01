@@ -59,7 +59,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "# HuskySat-2 \u0026nbsp;·\u0026nbsp; Ground Segment\n**University of Washington, Seattle** \u0026nbsp;|\u0026nbsp; Subsystem health, fault flags and fatal events\n",
+                "content": "# HuskySat-2 \u0026nbsp;·\u0026nbsp; Ground Segment\n**University of Washington, Seattle** \u0026nbsp;|\u0026nbsp; Subsystem health, fault flags, and fatal events\n",
                 "mode": "markdown"
               }
             },
@@ -1044,7 +1044,7 @@
                     {
                       "options": {
                         "0": {
-                          "color": "#f0a030",
+                          "color": "dark-green",
                           "index": 0,
                           "text": "Safe"
                         },
@@ -1059,12 +1059,12 @@
                           "text": "Science"
                         },
                         "3": {
-                          "color": "#2f9e6e",
+                          "color": "light-green",
                           "index": 6,
                           "text": "Charge"
                         },
                         "Charge": {
-                          "color": "#2f9e6e",
+                          "color": "light-green",
                           "index": 7,
                           "text": "Charge"
                         },
@@ -1074,7 +1074,7 @@
                           "text": "Downlink"
                         },
                         "Safe": {
-                          "color": "#f0a030",
+                          "color": "dark-green",
                           "index": 1,
                           "text": "Safe"
                         },
@@ -1091,7 +1091,7 @@
                         "match": "null",
                         "result": {
                           "color": "#7d7a9a",
-                          "index": 99,
+                          "index": 8,
                           "text": "no data"
                         }
                       },
@@ -1144,6 +1144,67 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "dark-green",
+                                "index": 0,
+                                "text": "Safe"
+                              },
+                              "1": {
+                                "color": "#5b9bd5",
+                                "index": 2,
+                                "text": "Downlink"
+                              },
+                              "2": {
+                                "color": "#9b7fe0",
+                                "index": 4,
+                                "text": "Science"
+                              },
+                              "3": {
+                                "color": "light-green",
+                                "index": 6,
+                                "text": "Charge"
+                              },
+                              "Charge": {
+                                "color": "light-green",
+                                "index": 7,
+                                "text": "Charge"
+                              },
+                              "Downlink": {
+                                "color": "#5b9bd5",
+                                "index": 3,
+                                "text": "Downlink"
+                              },
+                              "Safe": {
+                                "color": "dark-green",
+                                "index": 1,
+                                "text": "Safe"
+                              },
+                              "Science": {
+                                "color": "#9b7fe0",
+                                "index": 5,
+                                "text": "Science"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 8,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1371,6 +1432,107 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#f0a030",
+                                "index": 0,
+                                "text": "NOT_CHARGING"
+                              },
+                              "1": {
+                                "color": "#e3c84a",
+                                "index": 2,
+                                "text": "TRICKLE_CHARGE"
+                              },
+                              "2": {
+                                "color": "#e3c84a",
+                                "index": 4,
+                                "text": "PRE_CHARGE"
+                              },
+                              "3": {
+                                "color": "#2f9e6e",
+                                "index": 6,
+                                "text": "FAST_CHARGE_CC"
+                              },
+                              "4": {
+                                "color": "#2f9e6e",
+                                "index": 8,
+                                "text": "TAPER_CHARGE_CV"
+                              },
+                              "5": {
+                                "color": "#7d7a9a",
+                                "index": 10,
+                                "text": "RESERVED"
+                              },
+                              "6": {
+                                "color": "#2f9e6e",
+                                "index": 12,
+                                "text": "TOP_OFF_TIMER"
+                              },
+                              "7": {
+                                "color": "#5b9bd5",
+                                "index": 14,
+                                "text": "CHARGE_DONE"
+                              },
+                              "CHARGE_DONE": {
+                                "color": "#5b9bd5",
+                                "index": 15,
+                                "text": "CHARGE_DONE"
+                              },
+                              "FAST_CHARGE_CC": {
+                                "color": "#2f9e6e",
+                                "index": 7,
+                                "text": "FAST_CHARGE_CC"
+                              },
+                              "NOT_CHARGING": {
+                                "color": "#f0a030",
+                                "index": 1,
+                                "text": "NOT_CHARGING"
+                              },
+                              "PRE_CHARGE": {
+                                "color": "#e3c84a",
+                                "index": 5,
+                                "text": "PRE_CHARGE"
+                              },
+                              "RESERVED": {
+                                "color": "#7d7a9a",
+                                "index": 11,
+                                "text": "RESERVED"
+                              },
+                              "TAPER_CHARGE_CV": {
+                                "color": "#2f9e6e",
+                                "index": 9,
+                                "text": "TAPER_CHARGE_CV"
+                              },
+                              "TOP_OFF_TIMER": {
+                                "color": "#2f9e6e",
+                                "index": 13,
+                                "text": "TOP_OFF_TIMER"
+                              },
+                              "TRICKLE_CHARGE": {
+                                "color": "#e3c84a",
+                                "index": 3,
+                                "text": "TRICKLE_CHARGE"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1578,193 +1740,87 @@
                         "value": {
                           "mode": "thresholds"
                         }
-                      }
-                    ]
-                  }
-                ]
-              },
-              "options": {
-                "alignValue": "center",
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "mergeValues": true,
-                "rowHeight": 0.8,
-                "showValue": "always",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
-              }
-            },
-            "version": "13.3.3"
-          }
-        }
-      },
-      "panel-20": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_attitudeEstimator_Knowledge",
-                        "type": "discrete"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": []
-            }
-          },
-          "description": "",
-          "id": 20,
-          "links": [],
-          "title": "ADCS knowledge",
-          "vizConfig": {
-            "group": "state-timeline",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "custom": {
-                    "axisPlacement": "auto",
-                    "fillOpacity": 85,
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineWidth": 0,
-                    "spanNulls": false
-                  },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#d9344f",
-                          "index": 0,
-                          "text": "NONE"
-                        },
-                        "1": {
-                          "color": "#f0a030",
-                          "index": 2,
-                          "text": "RATE"
-                        },
-                        "2": {
-                          "color": "#e3c84a",
-                          "index": 4,
-                          "text": "SUN_RATE"
-                        },
-                        "3": {
-                          "color": "#2f9e6e",
-                          "index": 6,
-                          "text": "FULL"
-                        },
-                        "FULL": {
-                          "color": "#2f9e6e",
-                          "index": 7,
-                          "text": "FULL"
-                        },
-                        "NONE": {
-                          "color": "#d9344f",
-                          "index": 1,
-                          "text": "NONE"
-                        },
-                        "RATE": {
-                          "color": "#f0a030",
-                          "index": 3,
-                          "text": "RATE"
-                        },
-                        "SUN_RATE": {
-                          "color": "#e3c84a",
-                          "index": 5,
-                          "text": "SUN_RATE"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#7d7a9a",
-                          "index": 99,
-                          "text": "no data"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#2f9e6e",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_attitudeEstimator_Knowledge"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Knowledge"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": ".*"
-                    },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#2f9e6e",
-                              "value": 0
-                            }
-                          ]
-                        }
                       },
                       {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#7d7a9a",
+                                "index": 0,
+                                "text": "Off"
+                              },
+                              "1": {
+                                "color": "#e3c84a",
+                                "index": 2,
+                                "text": "Detumble"
+                              },
+                              "2": {
+                                "color": "#2f9e6e",
+                                "index": 4,
+                                "text": "SunPointing"
+                              },
+                              "3": {
+                                "color": "#5b9bd5",
+                                "index": 6,
+                                "text": "AntennaPointing"
+                              },
+                              "4": {
+                                "color": "#5b9bd5",
+                                "index": 8,
+                                "text": "EarthLimbPointing"
+                              },
+                              "5": {
+                                "color": "#2f9e6e",
+                                "index": 10,
+                                "text": "AttitudeHold"
+                              },
+                              "AntennaPointing": {
+                                "color": "#5b9bd5",
+                                "index": 7,
+                                "text": "AntennaPointing"
+                              },
+                              "AttitudeHold": {
+                                "color": "#2f9e6e",
+                                "index": 11,
+                                "text": "AttitudeHold"
+                              },
+                              "Detumble": {
+                                "color": "#e3c84a",
+                                "index": 3,
+                                "text": "Detumble"
+                              },
+                              "EarthLimbPointing": {
+                                "color": "#5b9bd5",
+                                "index": 9,
+                                "text": "EarthLimbPointing"
+                              },
+                              "Off": {
+                                "color": "#7d7a9a",
+                                "index": 1,
+                                "text": "Off"
+                              },
+                              "SunPointing": {
+                                "color": "#2f9e6e",
+                                "index": 5,
+                                "text": "SunPointing"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2415,7 +2471,7 @@
                       "spec": {
                         "endpoint": "myproject_realtime",
                         "parameter": "/HS2Sim/SimDeployment_epsApp_LowBattery_vbattMv",
-                        "type": "plot"
+                        "type": "alarms"
                       },
                       "version": "v0"
                     },
@@ -2435,111 +2491,11 @@
                       "spec": {
                         "endpoint": "myproject_realtime",
                         "parameter": "/HS2Sim/SimDeployment_epsApp_CriticalBattery_vbattMv",
-                        "type": "plot"
+                        "type": "alarms"
                       },
                       "version": "v0"
                     },
                     "refId": "B"
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_mppt_BusError_status",
-                        "type": "plot"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "C"
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_currentSensor_BusError_status",
-                        "type": "plot"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "D"
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_mppt_Register8WriteError_status",
-                        "type": "plot"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "E"
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_mppt_Register16WriteError_status",
-                        "type": "plot"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "F"
-                  }
-                },
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_currentSensor_RegisterWriteError_status",
-                        "type": "plot"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "G"
                   }
                 }
               ],
@@ -2547,245 +2503,57 @@
               "transformations": []
             }
           },
-          "description": "LowBattery and CriticalBattery show the battery mV when raised; the others are I2C status codes.",
+          "description": "LowBattery / CriticalBattery events: battery mV at the moment they fired.",
           "id": 25,
           "links": [],
-          "title": "EPS fault log: last event values",
+          "title": "Battery alarms (mV when raised)",
           "vizConfig": {
-            "group": "stat",
+            "group": "jaops-alarms-panel",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "fixedColor": "#ad46ff",
-                    "mode": "thresholds"
-                  },
-                  "decimals": 0,
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#2f9e6e",
-                          "index": 0,
-                          "text": "I2C_OK"
-                        },
-                        "1": {
-                          "color": "#d9344f",
-                          "index": 2,
-                          "text": "I2C_ADDRESS_ERR"
-                        },
-                        "2": {
-                          "color": "#d9344f",
-                          "index": 4,
-                          "text": "I2C_WRITE_ERR"
-                        },
-                        "3": {
-                          "color": "#d9344f",
-                          "index": 6,
-                          "text": "I2C_READ_ERR"
-                        },
-                        "4": {
-                          "color": "#d9344f",
-                          "index": 8,
-                          "text": "I2C_OPEN_ERR"
-                        },
-                        "5": {
-                          "color": "#d9344f",
-                          "index": 10,
-                          "text": "I2C_OTHER_ERR"
-                        },
-                        "I2C_ADDRESS_ERR": {
-                          "color": "#d9344f",
-                          "index": 3,
-                          "text": "I2C_ADDRESS_ERR"
-                        },
-                        "I2C_OK": {
-                          "color": "#2f9e6e",
-                          "index": 1,
-                          "text": "I2C_OK"
-                        },
-                        "I2C_OPEN_ERR": {
-                          "color": "#d9344f",
-                          "index": 9,
-                          "text": "I2C_OPEN_ERR"
-                        },
-                        "I2C_OTHER_ERR": {
-                          "color": "#d9344f",
-                          "index": 11,
-                          "text": "I2C_OTHER_ERR"
-                        },
-                        "I2C_READ_ERR": {
-                          "color": "#d9344f",
-                          "index": 7,
-                          "text": "I2C_READ_ERR"
-                        },
-                        "I2C_WRITE_ERR": {
-                          "color": "#d9344f",
-                          "index": 5,
-                          "text": "I2C_WRITE_ERR"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#2f9e6e",
-                          "index": 98,
-                          "text": "none"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#d9344f",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
+                "defaults": {},
                 "overrides": [
                   {
                     "matcher": {
                       "id": "byName",
                       "options": "/HS2Sim/SimDeployment_epsApp_LowBattery_vbattMv"
                     },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Low battery mV"
-                      }
-                    ]
+                    "properties": []
                   },
                   {
                     "matcher": {
                       "id": "byName",
                       "options": "/HS2Sim/SimDeployment_epsApp_CriticalBattery_vbattMv"
                     },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Critical battery mV"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_mppt_BusError_status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Charger I2C bus"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_currentSensor_BusError_status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Sensor I2C bus"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_mppt_Register8WriteError_status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Charger reg8 write"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_mppt_Register16WriteError_status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Charger reg16 write"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_currentSensor_RegisterWriteError_status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Sensor reg write"
-                      }
-                    ]
+                    "properties": []
                   },
                   {
                     "matcher": {
                       "id": "byRegexp",
                       "options": ".*"
                     },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#d9344f",
-                              "value": 0
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      }
-                    ]
+                    "properties": []
                   }
                 ]
               },
               "options": {
-                "colorMode": "background",
-                "graphMode": "none",
-                "justifyMode": "auto",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                  "calcs": [
-                    "lastNotNull"
-                  ],
-                  "fields": "",
-                  "values": false
-                },
-                "showPercentChange": false,
-                "text": {
-                  "titleSize": 12,
-                  "valueSize": 22
-                },
-                "textMode": "auto",
-                "wideLayout": true
+                "pageSize": 10,
+                "pagination": false,
+                "showDetails": true,
+                "visibleFields": [
+                  "state",
+                  "severity",
+                  "triggerTime",
+                  "name",
+                  "type",
+                  "triggerValue",
+                  "currentValue",
+                  "actions"
+                ]
               }
             },
-            "version": "13.3.3"
+            "version": "1.1.11"
           }
         }
       },
@@ -2889,6 +2657,7 @@
                       "mode": "dashed"
                     }
                   },
+                  "noValue": "Not running (needs an ADCS scenario)",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -3083,6 +2852,7 @@
                       "mode": "dashed"
                     }
                   },
+                  "noValue": "Not running (needs an ADCS scenario)",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -3250,6 +3020,7 @@
                       "mode": "dashed"
                     }
                   },
+                  "noValue": "Not running (needs an ADCS scenario)",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -3366,7 +3137,7 @@
                 }
               ],
               "queryOptions": {
-                "timeFrom": "24h"
+                "timeFrom": "now-5m"
               },
               "transformations": []
             }
@@ -3476,6 +3247,67 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#f0a030",
+                                "index": 0,
+                                "text": "Safe"
+                              },
+                              "1": {
+                                "color": "#5b9bd5",
+                                "index": 2,
+                                "text": "Downlink"
+                              },
+                              "2": {
+                                "color": "#9b7fe0",
+                                "index": 4,
+                                "text": "Science"
+                              },
+                              "3": {
+                                "color": "#2f9e6e",
+                                "index": 6,
+                                "text": "Charge"
+                              },
+                              "Charge": {
+                                "color": "#2f9e6e",
+                                "index": 7,
+                                "text": "Charge"
+                              },
+                              "Downlink": {
+                                "color": "#5b9bd5",
+                                "index": 3,
+                                "text": "Downlink"
+                              },
+                              "Safe": {
+                                "color": "#f0a030",
+                                "index": 1,
+                                "text": "Safe"
+                              },
+                              "Science": {
+                                "color": "#9b7fe0",
+                                "index": 5,
+                                "text": "Science"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -3500,390 +3332,6 @@
                 },
                 "textMode": "value",
                 "wideLayout": true
-              }
-            },
-            "version": "13.3.3"
-          }
-        }
-      },
-      "panel-30": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_attitudeEstimator_InEclipse",
-                        "type": "discrete"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": []
-            }
-          },
-          "description": "",
-          "id": 30,
-          "links": [],
-          "title": "Eclipse",
-          "vizConfig": {
-            "group": "state-timeline",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "custom": {
-                    "axisPlacement": "auto",
-                    "fillOpacity": 85,
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineWidth": 0,
-                    "spanNulls": false
-                  },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#e3c84a",
-                          "index": 0,
-                          "text": "Sunlit"
-                        },
-                        "1": {
-                          "color": "#3b4a9c",
-                          "index": 2,
-                          "text": "Eclipse"
-                        },
-                        "Eclipse": {
-                          "color": "#3b4a9c",
-                          "index": 5,
-                          "text": "Eclipse"
-                        },
-                        "Sunlit": {
-                          "color": "#e3c84a",
-                          "index": 6,
-                          "text": "Sunlit"
-                        },
-                        "false": {
-                          "color": "#e3c84a",
-                          "index": 5,
-                          "text": "Sunlit"
-                        },
-                        "true": {
-                          "color": "#3b4a9c",
-                          "index": 4,
-                          "text": "Eclipse"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#7d7a9a",
-                          "index": 99,
-                          "text": "no data"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#e3c84a",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_attitudeEstimator_InEclipse"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Sun"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": ".*"
-                    },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#e3c84a",
-                              "value": 0
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              "options": {
-                "alignValue": "center",
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "mergeValues": true,
-                "rowHeight": 0.8,
-                "showValue": "always",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
-              }
-            },
-            "version": "13.3.3"
-          }
-        }
-      },
-      "panel-31": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "yamcs"
-                      },
-                      "group": "jaops-yamcs-datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "endpoint": "myproject_realtime",
-                        "parameter": "/HS2Sim/SimDeployment_attitudeController_Status",
-                        "type": "discrete"
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": []
-            }
-          },
-          "description": "",
-          "id": 31,
-          "links": [],
-          "title": "Controller status",
-          "vizConfig": {
-            "group": "state-timeline",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "mode": "thresholds"
-                  },
-                  "custom": {
-                    "axisPlacement": "auto",
-                    "fillOpacity": 85,
-                    "hideFrom": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": false
-                    },
-                    "insertNulls": false,
-                    "lineWidth": 0,
-                    "spanNulls": false
-                  },
-                  "mappings": [
-                    {
-                      "options": {
-                        "0": {
-                          "color": "#7d7a9a",
-                          "index": 0,
-                          "text": "IDLE"
-                        },
-                        "1": {
-                          "color": "#2f9e6e",
-                          "index": 2,
-                          "text": "TRACKING"
-                        },
-                        "2": {
-                          "color": "#5b9bd5",
-                          "index": 4,
-                          "text": "SLEWING"
-                        },
-                        "3": {
-                          "color": "#d9344f",
-                          "index": 6,
-                          "text": "GOAL_UNRESOLVABLE"
-                        },
-                        "4": {
-                          "color": "#f0a030",
-                          "index": 8,
-                          "text": "GOAL_STALE"
-                        },
-                        "5": {
-                          "color": "#d9344f",
-                          "index": 10,
-                          "text": "NO_KNOWLEDGE"
-                        },
-                        "GOAL_STALE": {
-                          "color": "#f0a030",
-                          "index": 9,
-                          "text": "GOAL_STALE"
-                        },
-                        "GOAL_UNRESOLVABLE": {
-                          "color": "#d9344f",
-                          "index": 7,
-                          "text": "GOAL_UNRESOLVABLE"
-                        },
-                        "IDLE": {
-                          "color": "#7d7a9a",
-                          "index": 1,
-                          "text": "IDLE"
-                        },
-                        "NO_KNOWLEDGE": {
-                          "color": "#d9344f",
-                          "index": 11,
-                          "text": "NO_KNOWLEDGE"
-                        },
-                        "SLEWING": {
-                          "color": "#5b9bd5",
-                          "index": 5,
-                          "text": "SLEWING"
-                        },
-                        "TRACKING": {
-                          "color": "#2f9e6e",
-                          "index": 3,
-                          "text": "TRACKING"
-                        }
-                      },
-                      "type": "value"
-                    },
-                    {
-                      "options": {
-                        "match": "null",
-                        "result": {
-                          "color": "#7d7a9a",
-                          "index": 99,
-                          "text": "no data"
-                        }
-                      },
-                      "type": "special"
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "#2f9e6e",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": [
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "/HS2Sim/SimDeployment_attitudeController_Status"
-                    },
-                    "properties": [
-                      {
-                        "id": "displayName",
-                        "value": "Goal"
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byRegexp",
-                      "options": ".*"
-                    },
-                    "properties": [
-                      {
-                        "id": "thresholds",
-                        "value": {
-                          "mode": "absolute",
-                          "steps": [
-                            {
-                              "color": "#2f9e6e",
-                              "value": 0
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "id": "color",
-                        "value": {
-                          "mode": "thresholds"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              "options": {
-                "alignValue": "center",
-                "legend": {
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "mergeValues": true,
-                "rowHeight": 0.8,
-                "showValue": "always",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                }
               }
             },
             "version": "13.3.3"
@@ -4088,7 +3536,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "**No thermal channels exist in the flight software yet**, so there is nothing to plot. The sim README lists the Thermal application as not yet built.\n\nUntil then, a charging hold outside the battery temperature window shows as `NOT_CHARGING` under *Charger*, and the BQ25756 flags above include its TS faults. Once ThermalApplication telemetry exists, regenerate `fprime_tm_to_xtce.xml` and add its channels here.",
+                "content": "TODO",
                 "mode": "markdown"
               }
             },
@@ -4140,6 +3588,7 @@
                 "overrides": []
               },
               "options": {
+                "confirmBeforeSend": true,
                 "datasourceUid": "yamcs",
                 "endpoint": "myproject_realtime"
               }
@@ -4240,11 +3689,426 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "# HuskySat-2 \u0026nbsp;·\u0026nbsp; Ground Segment\n**University of Washington, Seattle** \u0026nbsp;|\u0026nbsp; Subsystem health, fault flags and fatal events\n",
+                "content": "# HuskySat-2 \u0026nbsp;·\u0026nbsp; Ground Segment\n**University of Washington, Seattle** \u0026nbsp;|\u0026nbsp; Commanding and Command Logs\n\n",
                 "mode": "markdown"
               }
             },
             "version": "13.3.3"
+          }
+        }
+      },
+      "panel-38": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/latitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/longitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": [
+                {
+                  "group": "joinByField",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "byField": "time",
+                      "mode": "outer"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "",
+          "id": 38,
+          "links": [],
+          "title": "Ground track",
+          "vizConfig": {
+            "group": "geomap",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "custom": {
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    }
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
+              "options": {
+                "basemap": {
+                  "type": "default"
+                },
+                "controls": {
+                  "mouseWheelZoom": true,
+                  "showAttribution": true,
+                  "showDebug": false,
+                  "showMeasure": false,
+                  "showScale": false,
+                  "showZoom": true
+                },
+                "layers": [
+                  {
+                    "config": {
+                      "style": {
+                        "color": {
+                          "fixed": "red"
+                        },
+                        "size": {
+                          "fixed": 3
+                        }
+                      }
+                    },
+                    "location": {
+                      "latitude": "/HS2Sim/latitude",
+                      "longitude": "/HS2Sim/longitude",
+                      "mode": "coords"
+                    },
+                    "name": "Track",
+                    "type": "markers"
+                  }
+                ],
+                "tooltip": {
+                  "mode": "details"
+                },
+                "view": {
+                  "allLayers": true,
+                  "dashboardVariable": false,
+                  "id": "zero",
+                  "lat": 0,
+                  "lon": 0,
+                  "noRepeat": false,
+                  "zoom": 1
+                }
+              }
+            },
+            "version": "13.3.3"
+          }
+        }
+      },
+      "panel-39": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/longitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/latitude",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "B"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/altitude_m",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "C"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qx",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "D"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qy",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "E"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qz",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "F"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/qs",
+                        "type": "plot"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "G"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": [
+                {
+                  "group": "joinByField",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "byField": "time",
+                      "mode": "outer"
+                    }
+                  }
+                },
+                {
+                  "group": "filterByValue",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "filters": [
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/longitude"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/latitude"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/altitude_m"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qx"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qy"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qz"
+                        },
+                        {
+                          "config": {
+                            "id": "isNull",
+                            "options": {}
+                          },
+                          "fieldName": "/HS2Sim/qs"
+                        }
+                      ],
+                      "match": "any",
+                      "type": "exclude"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "",
+          "id": 39,
+          "links": [],
+          "title": "Satellite 3D",
+          "vizConfig": {
+            "group": "lucasbremond-satellitevisualizer-panel",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
+              "options": {
+                "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IldnTDFmVlRfMmFBb3hPN1QiLCJqdGkiOiI1MTUwNGZjMi03NmJmLTQzZTItOWJhNi1kZDBlYmU1OTZjN2UiLCJpZCI6NTc4OTQ3LCJzdWIiOiJnZHJvc2FyaW8iLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiRWFydGggVG9rZW4gZm9yIEdyYWZhbmEiLCJpYXQiOjE3OTg3NTgyOTd9.GhGjY3NngfyLBbz6Pdh73yO8yLtJIHu1j_Ka3NmOy-c",
+                "assetMode": "Model",
+                "coordinatesType": "Geodetic",
+                "locationPointColor": "white",
+                "locationPointSize": 10,
+                "locations": [],
+                "modelAssetId": 0,
+                "modelAssetUri": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Duck/glTF-Binary/Duck.glb",
+                "modelMaximumScale": 20000,
+                "modelMinimumPixelSize": 128,
+                "modelScale": 1,
+                "pointColor": "red",
+                "pointSize": 30,
+                "showAnimation": true,
+                "showBaseLayerPicker": false,
+                "showCredits": false,
+                "showInfoBox": false,
+                "showProjectionPicker": false,
+                "showSceneModePicker": false,
+                "showTimeline": true,
+                "subscribeToDataHoverEvent": true,
+                "trajectoryColor": "gray",
+                "trajectoryDashLength": 16,
+                "trajectoryShow": true,
+                "trajectoryWidth": 1
+              }
+            },
+            "version": "1.12.0"
           }
         }
       },
@@ -4277,7 +4141,7 @@
                 }
               ],
               "queryOptions": {
-                "timeFrom": "24h"
+                "timeFrom": "now-5m"
               },
               "transformations": []
             }
@@ -4427,6 +4291,107 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#f0a030",
+                                "index": 0,
+                                "text": "NOT_CHARGING"
+                              },
+                              "1": {
+                                "color": "#e3c84a",
+                                "index": 2,
+                                "text": "TRICKLE_CHARGE"
+                              },
+                              "2": {
+                                "color": "#e3c84a",
+                                "index": 4,
+                                "text": "PRE_CHARGE"
+                              },
+                              "3": {
+                                "color": "#2f9e6e",
+                                "index": 6,
+                                "text": "FAST_CHARGE_CC"
+                              },
+                              "4": {
+                                "color": "#2f9e6e",
+                                "index": 8,
+                                "text": "TAPER_CHARGE_CV"
+                              },
+                              "5": {
+                                "color": "#7d7a9a",
+                                "index": 10,
+                                "text": "RESERVED"
+                              },
+                              "6": {
+                                "color": "#2f9e6e",
+                                "index": 12,
+                                "text": "TOP_OFF_TIMER"
+                              },
+                              "7": {
+                                "color": "#5b9bd5",
+                                "index": 14,
+                                "text": "CHARGE_DONE"
+                              },
+                              "CHARGE_DONE": {
+                                "color": "#5b9bd5",
+                                "index": 15,
+                                "text": "CHARGE_DONE"
+                              },
+                              "FAST_CHARGE_CC": {
+                                "color": "#2f9e6e",
+                                "index": 7,
+                                "text": "FAST_CHARGE_CC"
+                              },
+                              "NOT_CHARGING": {
+                                "color": "#f0a030",
+                                "index": 1,
+                                "text": "NOT_CHARGING"
+                              },
+                              "PRE_CHARGE": {
+                                "color": "#e3c84a",
+                                "index": 5,
+                                "text": "PRE_CHARGE"
+                              },
+                              "RESERVED": {
+                                "color": "#7d7a9a",
+                                "index": 11,
+                                "text": "RESERVED"
+                              },
+                              "TAPER_CHARGE_CV": {
+                                "color": "#2f9e6e",
+                                "index": 9,
+                                "text": "TAPER_CHARGE_CV"
+                              },
+                              "TOP_OFF_TIMER": {
+                                "color": "#2f9e6e",
+                                "index": 13,
+                                "text": "TOP_OFF_TIMER"
+                              },
+                              "TRICKLE_CHARGE": {
+                                "color": "#e3c84a",
+                                "index": 3,
+                                "text": "TRICKLE_CHARGE"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -4447,6 +4412,882 @@
                 },
                 "showPercentChange": false,
                 "textMode": "auto",
+                "wideLayout": true
+              }
+            },
+            "version": "13.3.3"
+          }
+        }
+      },
+      "panel-40": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/SimDeployment_attitudeEstimator_InEclipse",
+                        "type": "discrete"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "24h"
+              },
+              "transformations": []
+            }
+          },
+          "description": "Sunlit or in eclipse, from the attitude estimator",
+          "id": 40,
+          "links": [],
+          "title": "Eclipse",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "mappings": [
+                    {
+                      "options": {
+                        "0": {
+                          "color": "#e3c84a",
+                          "index": 0,
+                          "text": "Sunlit"
+                        },
+                        "1": {
+                          "color": "#3b4a9c",
+                          "index": 2,
+                          "text": "Eclipse"
+                        },
+                        "Eclipse": {
+                          "color": "#3b4a9c",
+                          "index": 5,
+                          "text": "Eclipse"
+                        },
+                        "Sunlit": {
+                          "color": "#e3c84a",
+                          "index": 6,
+                          "text": "Sunlit"
+                        },
+                        "false": {
+                          "color": "#e3c84a",
+                          "index": 5,
+                          "text": "Sunlit"
+                        },
+                        "true": {
+                          "color": "#3b4a9c",
+                          "index": 4,
+                          "text": "Eclipse"
+                        }
+                      },
+                      "type": "value"
+                    },
+                    {
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "color": "#7d7a9a",
+                          "index": 99,
+                          "text": "Not running"
+                        }
+                      },
+                      "type": "special"
+                    }
+                  ],
+                  "noValue": "Not running",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "#2f9e6e",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": ".*"
+                    },
+                    "properties": [
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#2f9e6e",
+                              "value": 0
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "false": {
+                                "color": "#d9a62b",
+                                "index": 0,
+                                "text": "Sunlit"
+                              },
+                              "true": {
+                                "color": "#3b4a9c",
+                                "index": 1,
+                                "text": "Eclipse"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "Not running"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "/HS2Sim/",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {
+                  "valueSize": 24
+                },
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.3.3"
+          }
+        }
+      },
+      "panel-41": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/SimDeployment_attitudeController_Status",
+                        "type": "discrete"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "24h"
+              },
+              "transformations": []
+            }
+          },
+          "description": "Attitude controller goal status",
+          "id": 41,
+          "links": [],
+          "title": "Controller status",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "mappings": [
+                    {
+                      "options": {
+                        "0": {
+                          "color": "#7d7a9a",
+                          "index": 0,
+                          "text": "IDLE"
+                        },
+                        "1": {
+                          "color": "#2f9e6e",
+                          "index": 2,
+                          "text": "TRACKING"
+                        },
+                        "2": {
+                          "color": "#5b9bd5",
+                          "index": 4,
+                          "text": "SLEWING"
+                        },
+                        "3": {
+                          "color": "#d9344f",
+                          "index": 6,
+                          "text": "GOAL_UNRESOLVABLE"
+                        },
+                        "4": {
+                          "color": "#f0a030",
+                          "index": 8,
+                          "text": "GOAL_STALE"
+                        },
+                        "5": {
+                          "color": "#d9344f",
+                          "index": 10,
+                          "text": "NO_KNOWLEDGE"
+                        },
+                        "GOAL_STALE": {
+                          "color": "#f0a030",
+                          "index": 9,
+                          "text": "GOAL_STALE"
+                        },
+                        "GOAL_UNRESOLVABLE": {
+                          "color": "#d9344f",
+                          "index": 7,
+                          "text": "GOAL_UNRESOLVABLE"
+                        },
+                        "IDLE": {
+                          "color": "#7d7a9a",
+                          "index": 1,
+                          "text": "IDLE"
+                        },
+                        "NO_KNOWLEDGE": {
+                          "color": "#d9344f",
+                          "index": 11,
+                          "text": "NO_KNOWLEDGE"
+                        },
+                        "SLEWING": {
+                          "color": "#5b9bd5",
+                          "index": 5,
+                          "text": "SLEWING"
+                        },
+                        "TRACKING": {
+                          "color": "#2f9e6e",
+                          "index": 3,
+                          "text": "TRACKING"
+                        }
+                      },
+                      "type": "value"
+                    },
+                    {
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "color": "#7d7a9a",
+                          "index": 99,
+                          "text": "Not running"
+                        }
+                      },
+                      "type": "special"
+                    }
+                  ],
+                  "noValue": "Not running",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "#2f9e6e",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": ".*"
+                    },
+                    "properties": [
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#2f9e6e",
+                              "value": 0
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#7d7a9a",
+                                "index": 0,
+                                "text": "IDLE"
+                              },
+                              "1": {
+                                "color": "#2f9e6e",
+                                "index": 2,
+                                "text": "TRACKING"
+                              },
+                              "2": {
+                                "color": "#5b9bd5",
+                                "index": 4,
+                                "text": "SLEWING"
+                              },
+                              "3": {
+                                "color": "#d9344f",
+                                "index": 6,
+                                "text": "GOAL_UNRESOLVABLE"
+                              },
+                              "4": {
+                                "color": "#f0a030",
+                                "index": 8,
+                                "text": "GOAL_STALE"
+                              },
+                              "5": {
+                                "color": "#d9344f",
+                                "index": 10,
+                                "text": "NO_KNOWLEDGE"
+                              },
+                              "GOAL_STALE": {
+                                "color": "#f0a030",
+                                "index": 9,
+                                "text": "GOAL_STALE"
+                              },
+                              "GOAL_UNRESOLVABLE": {
+                                "color": "#d9344f",
+                                "index": 7,
+                                "text": "GOAL_UNRESOLVABLE"
+                              },
+                              "IDLE": {
+                                "color": "#7d7a9a",
+                                "index": 1,
+                                "text": "IDLE"
+                              },
+                              "NO_KNOWLEDGE": {
+                                "color": "#d9344f",
+                                "index": 11,
+                                "text": "NO_KNOWLEDGE"
+                              },
+                              "SLEWING": {
+                                "color": "#5b9bd5",
+                                "index": 5,
+                                "text": "SLEWING"
+                              },
+                              "TRACKING": {
+                                "color": "#2f9e6e",
+                                "index": 3,
+                                "text": "TRACKING"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "Not running"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "/HS2Sim/",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {
+                  "valueSize": 24
+                },
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.3.3"
+          }
+        }
+      },
+      "panel-42": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "yamcs"
+                      },
+                      "group": "jaops-yamcs-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "endpoint": "myproject_realtime",
+                        "parameter": "/HS2Sim/SimDeployment_attitudeEstimator_Knowledge",
+                        "type": "discrete"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {
+                "timeFrom": "24h"
+              },
+              "transformations": []
+            }
+          },
+          "description": "Attitude knowledge level of the estimator",
+          "id": 42,
+          "links": [],
+          "title": "ADCS knowledge",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "mappings": [
+                    {
+                      "options": {
+                        "0": {
+                          "color": "#d9344f",
+                          "index": 0,
+                          "text": "NONE"
+                        },
+                        "1": {
+                          "color": "#f0a030",
+                          "index": 2,
+                          "text": "RATE"
+                        },
+                        "2": {
+                          "color": "#e3c84a",
+                          "index": 4,
+                          "text": "SUN_RATE"
+                        },
+                        "3": {
+                          "color": "#2f9e6e",
+                          "index": 6,
+                          "text": "FULL"
+                        },
+                        "FULL": {
+                          "color": "#2f9e6e",
+                          "index": 7,
+                          "text": "FULL"
+                        },
+                        "NONE": {
+                          "color": "#d9344f",
+                          "index": 1,
+                          "text": "NONE"
+                        },
+                        "RATE": {
+                          "color": "#f0a030",
+                          "index": 3,
+                          "text": "RATE"
+                        },
+                        "SUN_RATE": {
+                          "color": "#e3c84a",
+                          "index": 5,
+                          "text": "SUN_RATE"
+                        }
+                      },
+                      "type": "value"
+                    },
+                    {
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "color": "#7d7a9a",
+                          "index": 99,
+                          "text": "Not running"
+                        }
+                      },
+                      "type": "special"
+                    }
+                  ],
+                  "noValue": "Not running",
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "#2f9e6e",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": ".*"
+                    },
+                    "properties": [
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#2f9e6e",
+                              "value": 0
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#d9344f",
+                                "index": 0,
+                                "text": "NONE"
+                              },
+                              "1": {
+                                "color": "#f0a030",
+                                "index": 2,
+                                "text": "RATE"
+                              },
+                              "2": {
+                                "color": "#e3c84a",
+                                "index": 4,
+                                "text": "SUN_RATE"
+                              },
+                              "3": {
+                                "color": "#2f9e6e",
+                                "index": 6,
+                                "text": "FULL"
+                              },
+                              "FULL": {
+                                "color": "#2f9e6e",
+                                "index": 7,
+                                "text": "FULL"
+                              },
+                              "NONE": {
+                                "color": "#d9344f",
+                                "index": 1,
+                                "text": "NONE"
+                              },
+                              "RATE": {
+                                "color": "#f0a030",
+                                "index": 3,
+                                "text": "RATE"
+                              },
+                              "SUN_RATE": {
+                                "color": "#e3c84a",
+                                "index": 5,
+                                "text": "SUN_RATE"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "Not running"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "/HS2Sim/",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {
+                  "valueSize": 24
+                },
+                "textMode": "value",
+                "wideLayout": true
+              }
+            },
+            "version": "13.3.3"
+          }
+        }
+      },
+      "panel-43": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "group": "",
+                      "kind": "DataQuery",
+                      "spec": {},
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "Status codes from the charger and current-sensor I2C error events.",
+          "id": 43,
+          "links": [],
+          "title": "I2C bus and register errors",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "fixedColor": "#ad46ff",
+                    "mode": "thresholds"
+                  },
+                  "decimals": 0,
+                  "mappings": [
+                    {
+                      "options": {
+                        "0": {
+                          "color": "#2f9e6e",
+                          "index": 0,
+                          "text": "I2C_OK"
+                        },
+                        "1": {
+                          "color": "#d9344f",
+                          "index": 2,
+                          "text": "I2C_ADDRESS_ERR"
+                        },
+                        "2": {
+                          "color": "#d9344f",
+                          "index": 4,
+                          "text": "I2C_WRITE_ERR"
+                        },
+                        "3": {
+                          "color": "#d9344f",
+                          "index": 6,
+                          "text": "I2C_READ_ERR"
+                        },
+                        "4": {
+                          "color": "#d9344f",
+                          "index": 8,
+                          "text": "I2C_OPEN_ERR"
+                        },
+                        "5": {
+                          "color": "#d9344f",
+                          "index": 10,
+                          "text": "I2C_OTHER_ERR"
+                        },
+                        "I2C_ADDRESS_ERR": {
+                          "color": "#d9344f",
+                          "index": 3,
+                          "text": "I2C_ADDRESS_ERR"
+                        },
+                        "I2C_OK": {
+                          "color": "#2f9e6e",
+                          "index": 1,
+                          "text": "I2C_OK"
+                        },
+                        "I2C_OPEN_ERR": {
+                          "color": "#d9344f",
+                          "index": 9,
+                          "text": "I2C_OPEN_ERR"
+                        },
+                        "I2C_OTHER_ERR": {
+                          "color": "#d9344f",
+                          "index": 11,
+                          "text": "I2C_OTHER_ERR"
+                        },
+                        "I2C_READ_ERR": {
+                          "color": "#d9344f",
+                          "index": 7,
+                          "text": "I2C_READ_ERR"
+                        },
+                        "I2C_WRITE_ERR": {
+                          "color": "#d9344f",
+                          "index": 5,
+                          "text": "I2C_WRITE_ERR"
+                        }
+                      },
+                      "type": "value"
+                    },
+                    {
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "color": "#2f9e6e",
+                          "index": 98,
+                          "text": "none"
+                        }
+                      },
+                      "type": "special"
+                    }
+                  ],
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "#d9344f",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": ".*"
+                    },
+                    "properties": [
+                      {
+                        "id": "thresholds",
+                        "value": {
+                          "mode": "absolute",
+                          "steps": [
+                            {
+                              "color": "#d9344f",
+                              "value": 0
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "color",
+                        "value": {
+                          "mode": "thresholds"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "horizontal",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {
+                  "titleSize": 12,
+                  "valueSize": 20
+                },
+                "textMode": "value_and_name",
                 "wideLayout": true
               }
             },
@@ -4483,7 +5324,7 @@
                 }
               ],
               "queryOptions": {
-                "timeFrom": "24h"
+                "timeFrom": "now-5m"
               },
               "transformations": []
             }
@@ -4613,6 +5454,87 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#7d7a9a",
+                                "index": 0,
+                                "text": "Off"
+                              },
+                              "1": {
+                                "color": "#e3c84a",
+                                "index": 2,
+                                "text": "Detumble"
+                              },
+                              "2": {
+                                "color": "#2f9e6e",
+                                "index": 4,
+                                "text": "SunPointing"
+                              },
+                              "3": {
+                                "color": "#5b9bd5",
+                                "index": 6,
+                                "text": "AntennaPointing"
+                              },
+                              "4": {
+                                "color": "#5b9bd5",
+                                "index": 8,
+                                "text": "EarthLimbPointing"
+                              },
+                              "5": {
+                                "color": "#2f9e6e",
+                                "index": 10,
+                                "text": "AttitudeHold"
+                              },
+                              "AntennaPointing": {
+                                "color": "#5b9bd5",
+                                "index": 7,
+                                "text": "AntennaPointing"
+                              },
+                              "AttitudeHold": {
+                                "color": "#2f9e6e",
+                                "index": 11,
+                                "text": "AttitudeHold"
+                              },
+                              "Detumble": {
+                                "color": "#e3c84a",
+                                "index": 3,
+                                "text": "Detumble"
+                              },
+                              "EarthLimbPointing": {
+                                "color": "#5b9bd5",
+                                "index": 9,
+                                "text": "EarthLimbPointing"
+                              },
+                              "Off": {
+                                "color": "#7d7a9a",
+                                "index": 1,
+                                "text": "Off"
+                              },
+                              "SunPointing": {
+                                "color": "#2f9e6e",
+                                "index": 5,
+                                "text": "SunPointing"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -4628,7 +5550,7 @@
                   "calcs": [
                     "lastNotNull"
                   ],
-                  "fields": "",
+                  "fields": "/^/HS2Sim/SimDeployment_pointingApp_Mode$/",
                   "values": false
                 },
                 "showPercentChange": false,
@@ -4672,7 +5594,7 @@
                 }
               ],
               "queryOptions": {
-                "timeFrom": "24h"
+                "timeFrom": "now-5m"
               },
               "transformations": []
             }
@@ -4802,6 +5724,87 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "options": {
+                              "0": {
+                                "color": "#7d7a9a",
+                                "index": 0,
+                                "text": "IDLE"
+                              },
+                              "1": {
+                                "color": "#2f9e6e",
+                                "index": 2,
+                                "text": "TRACKING"
+                              },
+                              "2": {
+                                "color": "#5b9bd5",
+                                "index": 4,
+                                "text": "SLEWING"
+                              },
+                              "3": {
+                                "color": "#d9344f",
+                                "index": 6,
+                                "text": "GOAL_UNRESOLVABLE"
+                              },
+                              "4": {
+                                "color": "#f0a030",
+                                "index": 8,
+                                "text": "GOAL_STALE"
+                              },
+                              "5": {
+                                "color": "#d9344f",
+                                "index": 10,
+                                "text": "NO_KNOWLEDGE"
+                              },
+                              "GOAL_STALE": {
+                                "color": "#f0a030",
+                                "index": 9,
+                                "text": "GOAL_STALE"
+                              },
+                              "GOAL_UNRESOLVABLE": {
+                                "color": "#d9344f",
+                                "index": 7,
+                                "text": "GOAL_UNRESOLVABLE"
+                              },
+                              "IDLE": {
+                                "color": "#7d7a9a",
+                                "index": 1,
+                                "text": "IDLE"
+                              },
+                              "NO_KNOWLEDGE": {
+                                "color": "#d9344f",
+                                "index": 11,
+                                "text": "NO_KNOWLEDGE"
+                              },
+                              "SLEWING": {
+                                "color": "#5b9bd5",
+                                "index": 5,
+                                "text": "SLEWING"
+                              },
+                              "TRACKING": {
+                                "color": "#2f9e6e",
+                                "index": 3,
+                                "text": "TRACKING"
+                              }
+                            },
+                            "type": "value"
+                          },
+                          {
+                            "options": {
+                              "match": "null",
+                              "result": {
+                                "color": "#7d7a9a",
+                                "index": 99,
+                                "text": "no data"
+                              }
+                            },
+                            "type": "special"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -4817,7 +5820,7 @@
                   "calcs": [
                     "lastNotNull"
                   ],
-                  "fields": "",
+                  "fields": "/^/HS2Sim/SimDeployment_attitudeController_Status$/",
                   "values": false
                 },
                 "showPercentChange": false,
@@ -5399,7 +6402,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5452,7 +6455,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5464,8 +6467,8 @@
                                     "kind": "ElementReference",
                                     "name": "panel-17"
                                   },
-                                  "height": 5,
-                                  "width": 6,
+                                  "height": 10,
+                                  "width": 8,
                                   "x": 0,
                                   "y": 0
                                 }
@@ -5477,9 +6480,9 @@
                                     "kind": "ElementReference",
                                     "name": "panel-18"
                                   },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 6,
+                                  "height": 10,
+                                  "width": 8,
+                                  "x": 8,
                                   "y": 0
                                 }
                               },
@@ -5490,22 +6493,9 @@
                                     "kind": "ElementReference",
                                     "name": "panel-19"
                                   },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 12,
-                                  "y": 0
-                                }
-                              },
-                              {
-                                "kind": "GridLayoutItem",
-                                "spec": {
-                                  "element": {
-                                    "kind": "ElementReference",
-                                    "name": "panel-20"
-                                  },
-                                  "height": 5,
-                                  "width": 6,
-                                  "x": 18,
+                                  "height": 10,
+                                  "width": 8,
+                                  "x": 16,
                                   "y": 0
                                 }
                               }
@@ -5518,7 +6508,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5570,8 +6560,21 @@
                                     "name": "panel-25"
                                   },
                                   "height": 5,
-                                  "width": 24,
+                                  "width": 10,
                                   "x": 0,
+                                  "y": 8
+                                }
+                              },
+                              {
+                                "kind": "GridLayoutItem",
+                                "spec": {
+                                  "element": {
+                                    "kind": "ElementReference",
+                                    "name": "panel-43"
+                                  },
+                                  "height": 5,
+                                  "width": 14,
+                                  "x": 10,
                                   "y": 8
                                 }
                               }
@@ -5584,7 +6587,7 @@
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5633,10 +6636,10 @@
                                 "spec": {
                                   "element": {
                                     "kind": "ElementReference",
-                                    "name": "panel-30"
+                                    "name": "panel-41"
                                   },
                                   "height": 5,
-                                  "width": 6,
+                                  "width": 8,
                                   "x": 0,
                                   "y": 8
                                 }
@@ -5646,11 +6649,24 @@
                                 "spec": {
                                   "element": {
                                     "kind": "ElementReference",
-                                    "name": "panel-31"
+                                    "name": "panel-40"
                                   },
                                   "height": 5,
-                                  "width": 6,
-                                  "x": 6,
+                                  "width": 8,
+                                  "x": 8,
+                                  "y": 8
+                                }
+                              },
+                              {
+                                "kind": "GridLayoutItem",
+                                "spec": {
+                                  "element": {
+                                    "kind": "ElementReference",
+                                    "name": "panel-42"
+                                  },
+                                  "height": 5,
+                                  "width": 8,
+                                  "x": 16,
                                   "y": 8
                                 }
                               },
@@ -5662,21 +6678,21 @@
                                     "name": "panel-32"
                                   },
                                   "height": 5,
-                                  "width": 12,
-                                  "x": 12,
-                                  "y": 8
+                                  "width": 24,
+                                  "x": 0,
+                                  "y": 13
                                 }
                               }
                             ]
                           }
                         },
-                        "title": "ADCS (appears when an ADCS scenario runs)"
+                        "title": "ADCS"
                       }
                     },
                     {
                       "kind": "RowsLayoutRow",
                       "spec": {
-                        "collapse": true,
+                        "collapse": false,
                         "layout": {
                           "kind": "GridLayout",
                           "spec": {
@@ -5703,7 +6719,7 @@
                   ]
                 }
               },
-              "title": "Info"
+              "title": "Telemetry"
             }
           },
           {
@@ -5785,6 +6801,45 @@
                 }
               },
               "title": "Commanding"
+            }
+          },
+          {
+            "kind": "TabsLayoutTab",
+            "spec": {
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": [
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-38"
+                        },
+                        "height": 18,
+                        "width": 12,
+                        "x": 0,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "kind": "GridLayoutItem",
+                      "spec": {
+                        "element": {
+                          "kind": "ElementReference",
+                          "name": "panel-39"
+                        },
+                        "height": 18,
+                        "width": 12,
+                        "x": 12,
+                        "y": 0
+                      }
+                    }
+                  ]
+                }
+              },
+              "title": "Ground tracking"
             }
           }
         ]
