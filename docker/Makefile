@@ -27,6 +27,10 @@ GRAFANA_USER ?= $(shell sed -n 's/^admin_user *= *//p' grafana/grafana.ini)
 GRAFANA_PASSWORD ?= $(shell sed -n 's/^admin_password *= *//p' grafana/grafana.ini)
 GRAFANA_AUTH = -u "$(GRAFANA_USER):$(GRAFANA_PASSWORD)"
 
+YAMCS_USER     ?= grafana
+YAMCS_PASSWORD ?= $(GRAFANA_PASSWORD)
+YAMCS_CURL      = curl -u "$(YAMCS_USER):$(YAMCS_PASSWORD)"
+
 # Usage: $(call print_message,ANSI_COLOR_CODE,Your message here)
 define print_message
 	@printf "\033[$(1)m%s\033[0m\n" "$(2)"
@@ -59,7 +63,7 @@ build: ## rebuild the Yamcs, Grafana and Python images
 status: ## show running containers and the Yamcs MQTT link status
 	@$(COMPOSE_ALL) ps
 	@printf "Yamcs link %s: " "$(MQTT_LINK)"; \
-	  curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" 2>/dev/null \
+	  $(YAMCS_CURL) -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" 2>/dev/null \
 	    | grep -oE '"(status|dataInCount)": *"?[A-Za-z0-9]+' | tr -d '"' | tr '\n' ' ' \
 	  || printf "Yamcs not reachable at %s" "$(YAMCS_URL)"; echo
 
@@ -122,12 +126,12 @@ mosquitto-logs: ## follow Mosquitto logs
 # The Yamcs MQTT link does not retry a failed first connection. If Yamcs (in Docker
 # or via Maven) started before the broker, bounce the link so it reconnects.
 mqtt-link-reset:
-	@status=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" 2>/dev/null \
+	@status=$$($(YAMCS_CURL) -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" 2>/dev/null \
 	    | grep -oE '"status": *"[A-Z]+"' | grep -oE '[A-Z]+' ); \
 	if [ -n "$$status" ] && [ "$$status" != "OK" ]; then \
 	  printf "\033[33m%s\033[0m\n" "Yamcs link $(MQTT_LINK) is $$status, re-enabling it..."; \
-	  curl -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):disable" >/dev/null; \
-	  curl -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):enable" >/dev/null; \
+	  $(YAMCS_CURL) -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):disable" >/dev/null; \
+	  $(YAMCS_CURL) -fsS -X POST "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK):enable" >/dev/null; \
 	fi; true
 
 ##@ Grafana
@@ -190,11 +194,11 @@ test: ## run the Python unit tests (src/test/python) in a container
 
 smoke-test: mosquitto-up yamcs-up ## end to end: send SMOKE_COUNT packets via the MQTT sim and check Yamcs received them
 	@$(MAKE) --no-print-directory mqtt-link-reset
-	@before=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
+	@before=$$($(YAMCS_CURL) -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
 	before=$${before:-0}; \
 	$(COMPOSE) run --rm sim-mqtt --rate 5 --count $(SMOKE_COUNT) || exit 1; \
 	sleep 2; \
-	after=$$(curl -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
+	after=$$($(YAMCS_CURL) -fsS "$(YAMCS_URL)/api/links/$(YAMCS_INSTANCE)/$(MQTT_LINK)" | grep -oE '"dataInCount": *"?[0-9]+' | grep -oE '[0-9]+$$'); \
 	after=$${after:-0}; got=$$((after - before)); \
 	if [ "$$got" -ge "$(SMOKE_COUNT)" ]; then \
 	  printf "\033[32m%s\033[0m\n" "PASS: Yamcs link $(MQTT_LINK) received $$got packets"; \

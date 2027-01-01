@@ -1,0 +1,13 @@
+# admin:
+#   password: 
+#   displayName: "Administrator"
+#   superuser: true
+grafana:
+  password: "ground" # user: admin pw: ground is a local demo login, not a secret.
+  roles: [ Operator ]
+operator:
+  password: "operate"
+  roles: [ Operator ]
+viewer:
+  password: "view"
+  roles: [ Viewer ]

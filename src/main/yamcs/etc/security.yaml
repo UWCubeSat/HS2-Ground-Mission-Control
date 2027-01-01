@@ -1,0 +1,4 @@
+authModules:
+  - class: org.yamcs.security.YamlAuthModule
+    # args:
+    #   hasher: org.yamcs.security.PBKDF2PasswordHasher

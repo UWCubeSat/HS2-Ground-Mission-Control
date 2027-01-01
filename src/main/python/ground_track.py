@@ -12,6 +12,7 @@ ground_track.py is a simple script that taps into the basilisk sim's step_to fun
 position and attitude to yamcs for grafana.
 """
 
+import base64
 import json
 import math
 import os
@@ -52,7 +53,10 @@ def _publish(state):
     }
     body = {"request": [{"id": {"name": f"/HS2Sim/{k}"},
                           "value": {"type": "DOUBLE", "doubleValue": v}} for k, v in values.items()]}
-    request = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    login = f"{os.getenv('YAMCS_USER', 'operator')}:{os.getenv('YAMCS_PASSWORD', 'operate')}"
+    headers = {"Content-Type": "application/json",
+               "Authorization": "Basic " + base64.b64encode(login.encode()).decode()}
+    request = urllib.request.Request(URL, json.dumps(body).encode(), headers)
     try:
         urllib.request.urlopen(request, timeout=0.5).close()
     except OSError as error:  # never stop the simulation because the ground side is down
