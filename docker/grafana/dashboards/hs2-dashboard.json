@@ -3808,6 +3808,53 @@
                 "layers": [
                   {
                     "config": {
+                      "rules": [
+                        {
+                          "check": {
+                            "operation": "eq",
+                            "property": "status",
+                            "value": "inactive"
+                          },
+                          "style": {
+                            "color": {
+                              "fixed": "gray"
+                            },
+                            "opacity": 1,
+                            "size": {
+                              "fixed": 6,
+                              "max": 15,
+                              "min": 2
+                            },
+                            "symbol": {
+                              "fixed": "img/icons/marker/triangle.svg",
+                              "mode": "fixed"
+                            }
+                          }
+                        }
+                      ],
+                      "src": "public/maps/hs2/ground_stations.geojson",
+                      "style": {
+                        "color": {
+                          "fixed": "blue"
+                        },
+                        "opacity": 1,
+                        "size": {
+                          "fixed": 6,
+                          "max": 15,
+                          "min": 2
+                        },
+                        "symbol": {
+                          "fixed": "img/icons/marker/triangle.svg",
+                          "mode": "fixed"
+                        }
+                      }
+                    },
+                    "name": "Ground stations",
+                    "tooltip": true,
+                    "type": "geojson"
+                  },
+                  {
+                    "config": {
                       "style": {
                         "color": {
                           "fixed": "red"
@@ -4086,9 +4133,118 @@
                 "coordinatesType": "Geodetic",
                 "locationPointColor": "white",
                 "locationPointSize": 10,
-                "locations": [],
+                "locations": [
+                  {
+                    "altitude": 0,
+                    "latitude": -32.96197,
+                    "longitude": 138.8495,
+                    "name": "Peterborough, South Australia"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": -29.01039,
+                    "longitude": 115.34222,
+                    "name": "Nangetty, Western Australia"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 40.46639,
+                    "longitude": 49.48611,
+                    "name": "Absheron, Azerbaijan"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 42.48292,
+                    "longitude": 23.44458,
+                    "name": "Plana, Bulgaria"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 42.05167,
+                    "longitude": 0.73111,
+                    "name": "Montsec, Spain"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": -53.04156,
+                    "longitude": -70.84694,
+                    "name": "Punta Arenas, Chile"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": -33.36464,
+                    "longitude": -70.77225,
+                    "name": "Santiago, Chile"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 65.64719,
+                    "longitude": -20.24511,
+                    "name": "Blonduos, Iceland"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 7.27428,
+                    "longitude": 80.72483,
+                    "name": "Kandy, Sri Lanka"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 45.31778,
+                    "longitude": -61.03589,
+                    "name": "Nova Scotia, Canada"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": -20.13931,
+                    "longitude": 57.68697,
+                    "name": "Mon Loisir, Mauritius"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 24.09967,
+                    "longitude": -110.38625,
+                    "name": "La Paz, Mexico"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": -46.52808,
+                    "longitude": 168.37914,
+                    "name": "Awarua, New Zealand"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 36.99753,
+                    "longitude": -25.13731,
+                    "name": "Santa Maria, Azores"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 60.74836,
+                    "longitude": -0.85844,
+                    "name": "Unst, Shetland"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": -25.86031,
+                    "longitude": 28.45375,
+                    "name": "Pretoria, South Africa"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 62.33194,
+                    "longitude": -150.03253,
+                    "name": "Talkeetna, Alaska"
+                  },
+                  {
+                    "altitude": 0,
+                    "latitude": 24.199,
+                    "longitude": 55.68331,
+                    "name": "Al Ain, UAE (inactive)"
+                  }
+                ],
                 "modelAssetId": 0,
-                "modelAssetUri": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Duck/glTF-Binary/Duck.glb",
+                "modelAssetUri": "https://raw.githubusercontent.com/UWCubeSat/HS2-Ground-Mission-Control/refs/heads/master/docker/grafana/models/hs2_viewer.glb",
                 "modelMaximumScale": 20000,
                 "modelMinimumPixelSize": 128,
                 "modelScale": 1,

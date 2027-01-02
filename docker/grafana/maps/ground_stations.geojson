@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [138.8495, -32.96197]}, "properties": {"name": "Peterborough, South Australia", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [115.34222, -29.01039]}, "properties": {"name": "Nangetty, Western Australia", "antennas": 2, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [49.48611, 40.46639]}, "properties": {"name": "Absheron, Azerbaijan", "antennas": 2, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [23.44458, 42.48292]}, "properties": {"name": "Plana, Bulgaria", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [0.73111, 42.05167]}, "properties": {"name": "Montsec, Spain", "antennas": 1, "bands": "S/X/Ka", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-70.84694, -53.04156]}, "properties": {"name": "Punta Arenas, Chile", "antennas": 5, "bands": "S/X/Ka", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-70.77225, -33.36464]}, "properties": {"name": "Santiago, Chile", "antennas": 3, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-20.24511, 65.64719]}, "properties": {"name": "Blonduos, Iceland", "antennas": 5, "bands": "S/X/Ka", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [80.72483, 7.27428]}, "properties": {"name": "Kandy, Sri Lanka", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-61.03589, 45.31778]}, "properties": {"name": "Nova Scotia, Canada", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [57.68697, -20.13931]}, "properties": {"name": "Mon Loisir, Mauritius", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-110.38625, 24.09967]}, "properties": {"name": "La Paz, Mexico", "antennas": 2, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [168.37914, -46.52808]}, "properties": {"name": "Awarua, New Zealand", "antennas": 4, "bands": "S/X/Ka", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-25.13731, 36.99753]}, "properties": {"name": "Santa Maria, Azores", "antennas": 2, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.85844, 60.74836]}, "properties": {"name": "Unst, Shetland", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [28.45375, -25.86031]}, "properties": {"name": "Pretoria, South Africa", "antennas": 2, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-150.03253, 62.33194]}, "properties": {"name": "Talkeetna, Alaska", "antennas": 1, "bands": "S/X", "status": "active"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [55.68331, 24.199]}, "properties": {"name": "Al Ain, UAE", "antennas": 2, "bands": "S/X", "status": "inactive"}}
+  ]
+}

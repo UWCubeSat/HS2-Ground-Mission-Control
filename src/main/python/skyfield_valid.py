@@ -18,12 +18,23 @@ DATA_FILE = 'gp.php'
 
 DEFAULT_ELEVATION_THRESHOLD = 10.0
 LOCATIONS = [
-        ("Absheron, Azerbaijan", wgs84.latlon(40.466389, 49.486111)),
-        ("Punta Arenas, Chile", wgs84.latlon(-53.041556, -70.846944)),
-        ("Santiago, Chile", wgs84.latlon(-33.364639, -70.772250)),
-        ("Blönduós, Iceland", wgs84.latlon(65.647194, -20.245111)),
-        ("Kandy, Sri Lanka", wgs84.latlon(7.274278, 80.724833)),
-        ("Pretoria, South Africa", wgs84.latlon(-25.860306, 28.453750)),
+        ("Peterborough, South Australia", wgs84.latlon(-32.96197, 138.84950)),
+        ("Nangetty, Western Australia", wgs84.latlon(-29.01039, 115.34222)),
+        ("Absheron, Azerbaijan", wgs84.latlon(40.46639, 49.48611)),
+        ("Plana, Bulgaria", wgs84.latlon(42.48292, 23.44458)),
+        ("Montsec, Spain", wgs84.latlon(42.05167, 0.73111)),
+        ("Punta Arenas, Chile", wgs84.latlon(-53.04156, -70.84694)),
+        ("Santiago, Chile", wgs84.latlon(-33.36464, -70.77225)),
+        ("Blonduos, Iceland", wgs84.latlon(65.64719, -20.24511)),
+        ("Kandy, Sri Lanka", wgs84.latlon(7.27428, 80.72483)),
+        ("Nova Scotia, Canada", wgs84.latlon(45.31778, -61.03589)),
+        ("Mon Loisir, Mauritius", wgs84.latlon(-20.13931, 57.68697)),
+        ("La Paz, Mexico", wgs84.latlon(24.09967, -110.38625)),
+        ("Awarua, New Zealand", wgs84.latlon(-46.52808, 168.37914)),
+        ("Santa Maria, Azores", wgs84.latlon(36.99753, -25.13731)),
+        ("Unst, Shetland", wgs84.latlon(60.74836, -0.85844)),
+        ("Pretoria, South Africa", wgs84.latlon(-25.86031, 28.45375)),
+        ("Talkeetna, Alaska", wgs84.latlon(62.33194, -150.03253)),
 ]
 
 SECONDS_IN_A_DAY = 86400

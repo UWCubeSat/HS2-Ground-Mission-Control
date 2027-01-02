@@ -31,6 +31,7 @@ Paths are from the repository root.
 | File | What it is |
 |---|---|
 | `docker/grafana/dashboards/hs2-dashboard.json` | The health and faults dashboard |
+| `docker/grafana/maps/ground_stations.geojson` | Ground stations on the Ground track map. The Satellite 3D panel keeps its own copy under Locations, so change both |
 | `docker/grafana/custom.css` | UW styling |
 | `docker/grafana/grafana.ini` | Grafana settings, including the home dashboard |
 | `docker/grafana/provisioning/datasources/yamcs.yaml` | Connection from Grafana to Yamcs |
